@@ -50,7 +50,8 @@ cc.onclick=async e=>{
  else{
   /* Restart and Turn off ask once more on the same button. */
   if(k!=='sleep'&&!b.dataset.sure){for(const x of cc.querySelectorAll('[data-sure]'))drawCc();const y=$(`[data-c=${k}]`,cc);y.dataset.sure=1;y.classList.add('sure');y.lastChild.textContent='Sure?';return y.focus({preventScroll:true})}
-  stamp();await flush();closeCc();api('power',{do:k});
+  closeCc();if(k!=='sleep')return leave(k);
+  stamp();await flush();api('power',{do:k});
  }
 };
 cc.oninput=e=>{

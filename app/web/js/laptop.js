@@ -55,7 +55,7 @@ function lapClick(d,b){
   join(){if(n.locked&&!n.known){LAP.ask=d.n;LAP.bad='';redraw();$('#wpass')?.focus()}else join(d.n,'')},
   async forget(){await api('wifi',{do:'forget',name:d.n});await look();scan()},
   async zone(){LAP.zones=LAP.zones?null:(await api('zone')).zones;redraw()},
-  async restart(){await flush();toast('Restarting…');api('power',{do:'restart'})},
+  restart(){leave('restart')},
   async take(){const r=await api('receive',{on:!LAP.take?.code});if(r.status===200)LAP.take=r;redraw()},
   async fetch(){b.disabled=true;b.textContent='Getting it…';const r=await api('update',{do:'fetch'}).catch(()=>({}));if(r.status===200){LAP.take.update=r.update;toast('It is here. Update when you like.')}else toast(`Not done: ${r.error||'try again'}.`);redraw()},
   async update(){b.disabled=true;b.textContent='Updating…';await flush();api('update')},

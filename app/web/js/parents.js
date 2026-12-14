@@ -1,5 +1,5 @@
 /* Parents: Today, Learning, Time, Apps, Web, Settings. Everything shown comes from what was really played. */
-const CATS=[['Learn','#1c5fe0'],['Play','#f08a12'],['Create','#d6246a']];
+const CATS=[['Learn','#1c5fe0'],['Programming','#0c9a86'],['Play','#f08a12'],['Create','#d6246a']];
 /* Days back from today: 0 is today. */
 const ago=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-n);return d};
 let dayList=[];const setDays=()=>{dayList=Array.from({length:7},(_,i)=>ago(6-i))};setDays();
@@ -38,7 +38,7 @@ const weekend=()=>[0,6].includes(new Date().getDay()), hr=h=>`${h%12||12} ${h<12
 let tab='today',day=6,subj='c-math',fil='All';
 
 /* Settings that change the rest of IchuOs */
-function dock(){$('#dock').innerHTML=[...['math','clock','calendar','spelling','dot-to-dot','coloring'].map(id=>'c-'+id).filter(id=>owned().some(a=>a.id===id)),'browser','store','all'].filter(id=>!PAR.hide.includes(id)).map((id,i)=>icon(find(id)).replace('class="icon"',`class="icon" style="--i:${i}"`)).join('')}
+/* dock() is in hold.js. */
 const goal=()=>PAR.focus.includes('|')?PAR.focus.split('|')[1]:'';
 function applyPar(){tick();dock();library();say(goal()?`Let’s practice ${goal().toLowerCase()}!`:'Pick a game!')}
 const savePar=()=>{keep();applyPar()};
@@ -91,7 +91,7 @@ const TABS={
   <section class="see"><h3>What stands out</h3>
    ${note2.map(x=>`<article><span class="tag ${x.k}">${ico(x.i)}</span><div><b>${esc(x.h)}</b><p>${esc(x.d)}</p></div>${x.b}</article>`).join('')||`<p>Nothing yet. After a few games, this shows what ${esc(PAR.name)} is good at and what needs practice.</p>`}</section>
   <section class="wide"><div class="top"><div><h3>${week} ${week===1?'minute':'minutes'} this week</h3>${last?`<p>${week===last?'The same as':`${Math.abs(week-last)} min ${week>last?'more':'less'} than`} last week</p>`:''}</div><div class="key3">${CATS.map(([n,k])=>`<span><i style="background:${k}"></i>${n} <b>${sumOf(dayList.map((_,i)=>catMin(n,i)))} min</b></span>`).join('')}</div></div>
-   <div class="week"><div class="bars">${dayList.map((_,i)=>`<button data-day="${i}" aria-pressed="${i===day}" aria-label="${dayName(i,1)}, ${dayMin(i)} minutes"><em>${dayMin(i)}</em><span style="height:${dayMin(i)/high*88}%">${[...CATS].reverse().map(([n,k])=>catMin(n,i)?`<i style="flex:${catMin(n,i)};background:${k}"></i>`:'').join('')}</span><b>${dayName(i)}</b></button>`).join('')}</div><div id="dayinfo">${dayInfo()}</div></div></section>`;
+   <div class="week"><div class="bars">${dayList.map((_,i)=>`<button data-day="${i}" aria-pressed="${i===day}" aria-label="${dayName(i,1)}, ${dayMin(i)} minutes"><em>${dayMin(i)}</em><span style="height:${dayMin(i)/high*88}%">${[...CATS].reverse().map(([n,k])=>catMin(n,i)?`<i style="flex:${catMin(n,i)};background:${k}"></i>`:'').join('')}</span><b>${dayName(i)}</b></button>`).join('')}</div><div id="dayinfo">${dayInfo()}</div></div><div id="dayall">${dayAll()}</div></section>`;
  },
  learning(){
   const list=subjects();if(!list.length)return'<section class="wide"><h3>No learning apps yet</h3><p>Get one in the AppStore, and its answers show up here.</p></section>';if(!list.some(a=>a.id===subj))subj=list[0].id;
@@ -113,7 +113,7 @@ const TABS={
  apps(){
   const list=owned().filter(a=>a.cat!=='IchuOs'&&(fil==='All'||a.cat===fil)),min=a=>sumOf(mins(a.id)),top=Math.max(1,...played().map(min));
   return`${given.drafts&&tab==="today"?`<section class="ask1"><div><h3>${given.drafts===1?"A question is":given.drafts+" questions are"} waiting</h3><p>${esc(PAR.name)} asked something. Read it before the answer goes out.</p></div><button class="pill on" data-tab="ai">Look</button></section>`:""}<section class="wide">${sw('ask','Ask me before new apps','The AppStore shows “Ask” in place of “Get”, and the request comes to you here.')}</section>
-  <div class="wide">${seg('fil',['All','Learn','Play','Create'].map(x=>[x,x]),fil,'App group')}</div>
+  <div class="wide">${seg('fil',['All','Learn','Programming','Play','Create'].map(x=>[x,x]),fil,'App group')}</div>
   <section class="wide alist"><h3>Minutes this week</h3>${list.sort((a,b)=>min(b)-min(a)).map(a=>{const off=PAR.hide.includes(a.id);return`<article class="${off?'off':''}">${art(a)}<div class="nm"><b>${esc(a.n)}</b><div class="meter"><i style="width:${min(a)/top*100}%"></i></div></div><span class="mins">${min(a)} min</span>${dd('cap-'+a.id,'cap',a.id,[[0,'No limit'],[10,'10 min a day'],[15,'15 min a day'],[20,'20 min a day'],[30,'30 min a day'],[45,'45 min a day']],PAR.cap[a.id]||0,`Daily limit for ${a.n}`,off)}<button class="sw" role="switch" aria-checked="${!off}" aria-label="Show ${esc(a.n)}" data-hide="${esc(a.id)}"></button></article>`}).join('')||'<p>No apps in this group yet.</p>'}</section>${makeCard()}`;
  },
  settings(){
@@ -123,10 +123,14 @@ const TABS={
   <section><h3>Share progress</h3><p>A short summary of the week, ready to paste to a teacher or a grandparent.</p><button class="pill on" data-act="copy">Copy the summary</button></section>`;
  }
 };
+/* The box next to the bars keeps one size, so nothing on the page moves when another day is picked. The rest opens below. */
+let allDay=0;
+const dayApps=()=>played().map(a=>[a,mins(a.id)[day]]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]),dayRow=([a,m])=>`<div>${art(a)}<span>${esc(a.n)}</span><b>${m} min</b></div>`;
 function dayInfo(){
- const l=played().map(a=>[a,mins(a.id)[day]]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
- return`<h4>${dayName(day,1)}, ${dayMin(day)} min</h4>${l.map(([a,m])=>`<div>${art(a)}<span>${esc(a.n)}</span><b>${m} min</b></div>`).join('')}`;
+ const l=dayApps(),more=l.length>5;
+ return`<h4>${dayName(day,1)}, ${dayMin(day)} min</h4>${l.slice(0,more?4:5).map(dayRow).join('')||'<p>Nothing played.</p>'}${more?`<button class="pill" data-allday="1" aria-expanded="${!!allDay}">${allDay?'Show less':`All ${l.length} apps`}</button>`:''}`;
 }
+const dayAll=()=>allDay?dayApps().slice(4).map(dayRow).join(''):'';
 const lineRO=new ResizeObserver(()=>drawLine());
 function drawLine(){
  const el=$('#line');if(!el)return;
@@ -188,6 +192,7 @@ VIEW.parents=()=>{
   else if(s.tab){tab=s.tab;draw(1);if(tab==='ai')aiOpen();else if(tab==='settings')phoneOpen();if(tab==='laptop')lapOpen();else if(tab==='today'||tab==='apps')lookForNew()}
   else if(growClick(s,b)||aiClick(s,b)||studioClick(s)){}
   else if(s.day){day=+s.day;pickDay()}
+  else if(s.allday){allDay=!allDay;$('#dayinfo').innerHTML=dayInfo();$('#dayall').innerHTML=dayAll();$('#dayinfo [data-allday]')?.focus({preventScroll:true})}
   else if(s.subj){subj=s.subj;const jump=tab!=='learning';tab='learning';draw(jump);sheet.querySelector(`[data-subj="${subj}"]`).focus({preventScroll:true})}
   else if(s.focus){PAR.focus=PAR.focus===s.focus?'':s.focus;savePar();re(`[data-focus="${CSS.escape(s.focus)}"]`);toast(PAR.focus?'The robot will suggest this on the home screen':'Goal removed')}
   else if(s.lvl){PAR.lvl[subj]=s.lvl;keep();re(`[data-lvl=${s.lvl}]`)}
@@ -208,8 +213,7 @@ VIEW.parents=()=>{
   else if(s.act==='copy'){try{await navigator.clipboard.writeText(report());toast('Summary copied')}catch{b.insertAdjacentHTML('afterend',`<textarea rows="7" readonly aria-label="Summary">${esc(report())}</textarea>`);b.remove()}}
  };
  const setLim=(l,v)=>{PAR[l]=v;$('#v-'+l).textContent=v;keep();beat()};
- const pickDay=()=>{sheet.querySelectorAll('[data-day]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.day===day));$('#dayinfo').innerHTML=dayInfo()};
- stage.onpointerover=e=>{const b=e.pointerType==='mouse'&&e.target.closest('[data-day]');if(b&&+b.dataset.day!==day){day=+b.dataset.day;pickDay()}};
+ const pickDay=()=>{allDay=0;sheet.querySelectorAll('[data-day]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.day===day));$('#dayinfo').innerHTML=dayInfo();$('#dayall').innerHTML=dayAll()};
  stage.onsubmit=e=>{e.preventDefault();if(e.target.dataset.form==='key')aiSubmit(e.target);else if(e.target.dataset.form==='wifi'){const p=$('#wpass').value;if(p)join(LAP.ask,p)}else siteSubmit(()=>draw())};
  stage.onchange=e=>{if(LAP)lapChange(e.target)};
  stage.oninput=e=>{

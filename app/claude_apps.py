@@ -7,7 +7,7 @@ import hashlib, json, pathlib, re, shutil
 
 KINDS = {".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png",
          ".jpg": "image/jpeg", ".webp": "image/webp", ".mp3": "audio/mpeg", ".ogg": "audio/ogg", ".wav": "audio/wav", ".woff2": "font/woff2"}
-OS = "6.2.1"  # this IchuOs
+OS = "6.3.0"  # this IchuOs
 MAX_FILES, MAX_BYTES = 200, 20_000_000
 ID = re.compile(r"[a-z][a-z0-9-]{1,29}")
 PLAIN = re.compile(r"[^<>&\"`\\\x00-\x1f]+")  # these texts are shown inside IchuOs's own pages
@@ -85,14 +85,14 @@ def check(folder):
     colors = d.get("colors")
     if not (isinstance(colors, list) and len(colors) == 2 and all(isinstance(c, str) and re.fullmatch(r"#[0-9a-f]{6}", c) for c in colors)):
         raise Broken('"colors" in app.json must be two colors such as "#3fd08a"')
-    if d.get("group") not in ("Learn", "Play", "Create"):
-        raise Broken('"group" in app.json must be Learn, Play or Create')
+    if d.get("group") not in ("Learn", "Programming", "Play", "Create"):
+        raise Broken('"group" in app.json must be Learn, Programming, Play or Create')
     skills = d.get("skills", [])
     if not isinstance(skills, list) or len(skills) > 8:
         raise Broken('"skills" in app.json must be a list of at most 8')
     skills = [text({"skills": s}, "skills", 40) for s in skills]
-    if d["group"] == "Learn" and not skills:
-        raise Broken("a Learn app must name the skills it teaches")
+    if d["group"] in ("Learn", "Programming") and not skills:
+        raise Broken("a Learn or Programming app must name the skills it teaches")
     if not re.search(r"/kit/(\d+/)?ichu\.js", (folder / "index.html").read_text(encoding="utf8")):
         raise Broken("index.html does not load /kit/6/ichu.js")
     version, needs = d.get("version", "0.0.0"), d.get("needs", "6.0")  # apps from before the AppStore had versions say nothing

@@ -10,7 +10,7 @@ from receive import unpack
 
 HOME = "https://raw.githubusercontent.com/IchuOs/AppStore/main/store/"
 KEY = "5b61db4b588c5eeb226f95f4698455586d998c164247b831d5896e3cb801cba2"  # AppStore/tools/store.pub
-MAX_LIST, MAX_APP, STALE = 8_000_000, 30_000_000, 600
+MAX_LIST, MAX_APP, MAX_PICTURE, STALE = 8_000_000, 30_000_000, 600_000, 600
 STARTERS = json.loads((pathlib.Path(__file__).parent / "starter" / "list.json").read_text())  # on every computer from the start
 USES = ()  # what an app may ask for beyond its box
 
@@ -133,6 +133,7 @@ class Market:
         """What the AppStore shows. The store's lock is held."""
         off = self.store.data.get("declined", {})
         return [{k: a[k] for k in ("id", "name", "about", "group", "skills", "colors", "new")} | {"version": v["version"], "size": v["size"]}
+                | {"ages": a.get("ages"), "date": a.get("date"), "more": a.get("more", ""), "shots": len(a.get("shots", [])), "pic": "".join(s["sha256"][:4] for s in a.get("shots", []))}
                 for a in self.list["apps"] if a["id"] not in off and (v := self.best(a))]
 
     def system(self, build):
@@ -151,6 +152,36 @@ class Market:
 
     def icon(self, name):
         return next((a["icon"].encode() for a in self.list["apps"] if a["id"] == name), None)
+
+    def picture(self, name, n):
+        """Picture n of an app's page, counted from 1, or None. It is downloaded once and then kept here."""
+        app = next((a for a in self.list["apps"] if a["id"] == name), None)
+        shots = app.get("shots", []) if app else []
+        if not 0 < n <= len(shots):
+            return None
+        s = shots[n - 1]
+        good = lambda raw: len(raw) == s["size"] and hashlib.sha256(raw).hexdigest() == s["sha256"] and raw[:4] == b"RIFF" and raw[8:12] == b"WEBP"
+        kept = self.file.parent / "pictures" / f"{name}-{n}.webp"
+        try:
+            raw = kept.read_bytes()
+            if good(raw):
+                return raw
+        except OSError:
+            pass
+        try:
+            raw = self.get(self.home + s["file"], MAX_PICTURE)
+        except OSError:
+            return None  # no internet: the page shows the app's drawing
+        if not good(raw):
+            return None
+        try:
+            kept.parent.mkdir(exist_ok=True)
+            part = kept.with_suffix(f".{threading.get_ident()}")
+            part.write_bytes(raw)
+            part.replace(kept)
+        except OSError:
+            pass  # two windows asked at once, or the disk is full: it can still be shown
+        return raw
 
     def install(self, name):
         """Downloads one app and checks it. The version that is there stays until the new one is complete. Returns its card."""

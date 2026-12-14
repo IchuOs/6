@@ -5,6 +5,7 @@ let fresh={off:[],broken:[]},boxed=null,redraw=()=>{};
 const fromCard=(a,away)=>({id:'c-'+a.id,made1:a.id,v:a.v||a.version,ver:a.version,away,n:a.name,d:a.about,cat:a.group,group:a.group,skills:a.skills,levels:a.levels,store:1,a:a.colors[0],b:a.colors[1],art:`<image href="${away?`/store/${a.id}.svg?${a.version}`:`/apps/${a.id}/icon.svg?${a.v}`}" width="100" height="100"/>`,made:{kind:'frame',src:`/apps/${a.id}/index.html?${a.v}`}});
 function shelve({apps,store=[]}){
  for(let i=APPS.length;i--;)if(APPS[i].made1)APPS.splice(i,1);
+ for(const a of store)INFO['c-'+a.id]=a;
  const here=new Set(apps.map(a=>a.id));APPS.push(...apps.map(a=>fromCard(a)),...store.filter(a=>!here.has(a.id)).map(a=>fromCard(a,true)));
 }
 shelve({apps:given.apps||[],store:given.store});
@@ -41,10 +42,10 @@ VIEW.made=m=>{const a=find(cur);stage.innerHTML='<div class="boxed"></div>';box(
 
 /* Tells the parent what is there now. */
 async function lookForNew(){const r=await api('newapps').catch(()=>null);if(r?.status===200)takeIn(r)}
-const signed=()=>JSON.stringify([fresh,APPS.filter(a=>a.made1).map(a=>[a.id,a.v,a.away])]);
+const signed=()=>JSON.stringify([fresh,Object.values(INFO).map(a=>a.pic+a.version),APPS.filter(a=>a.made1).map(a=>[a.id,a.v,a.away])]);
 function takeIn(r){
  const was=signed();shelve(r);if(r.off)fresh={off:r.off,broken:r.broken};if(signed()===was)return;
- library();if(unlocked&&cur==='parents')redraw();else if(cur==='store'&&$('.front')&&!$('.front .load')){const t=stage.scrollTop;storeView();stage.scrollTop=t}
+ library();if(unlocked&&cur==='parents')redraw();else if(cur==='store'&&$('.front')&&!$('.front .load')&&!$('#big9')&&document.activeElement?.id!=='sfind')drawStore(true)
 }
 /* Looks on the internet. The child's apps are brought up to date only while none is open. */
 async function market(more={}){const r=await api('market',{update:!cur||cur==='store'||cur==='parents',...more}).catch(()=>({}));if(r.status===200)takeIn(r);return r}

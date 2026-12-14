@@ -83,13 +83,14 @@ TABS.web=()=>{
  <section class="wide"><h3>Allow a website</h3><form class="addsite"><input id="newsite" aria-label="Website address" placeholder="For example pbskids.org" autocomplete="off" spellcheck="false"><button class="pill on">Allow</button></form><p class="bad" id="sitebad" role="alert"></p>${more.length?`<div class="ideas"><span>Ideas to check out</span>${more.map(([u,n])=>`<button class="pill" data-allow="${u}">+ ${n}</button>`).join('')}</div>`:''}</section>
  <section class="sites"><h3>${PAR.sites.length} allowed ${PAR.sites.length===1?'website':'websites'}</h3><p>Everything else is blocked, including links that lead away from these.</p>${PAR.sites.map(s=>`<article>${fav(s.u,s.n)}<div><b>${esc(s.n)}</b><p>${esc(s.u)}</p></div><button class="pill" data-drop="${esc(s.u)}" aria-label="Remove ${esc(s.n)}">Remove</button></article>`).join('')}</section>
  <div class="stack2"><section><div class="set"><div><b>Browser</b><p>${off?'Hidden from the home screen.':'Shown on the home screen.'}</p></div><button class="sw" role="switch" aria-checked="${!off}" aria-label="Show Browser" data-hide="browser"></button></div><div class="set"><div><b>Time in the browser</b><p>${mins('browser')[6]} min today</p></div>${dd('cap-browser','cap','browser',[[0,'No limit'],[10,'10 min a day'],[15,'15 min a day'],[20,'20 min a day'],[30,'30 min a day']],PAR.cap.browser||0,'Daily limit for the browser')}</div></section>
- <section class="sites"><h3>Blocked tries</h3>${stopped.length?stopped.slice(0,6).map(x=>`<article>${fav(x.u,siteName(x.u))}<div><b>${esc(x.u)}</b><p>${x.c} ${x.c===1?'try':'tries'}, last ${new Date(x.t).toLocaleString([],{weekday:'short',hour:'numeric',minute:'2-digit'})}</p></div><button class="pill" data-allow="${esc(x.u)}">Allow</button></article>`).join(''):'<p>None so far. Any blocked site shows up here.</p>'}</section></div>`;
+ <section class="sites"><div class="hd1"><h3>Blocked tries</h3>${stopped.length?'<button class="pill" data-clearstops="1">Clear all</button>':''}</div>${stopped.length?stopped.map(x=>`<article>${fav(x.u,siteName(x.u))}<div><b>${esc(x.u)}</b><p>${x.c} ${x.c===1?'try':'tries'}, last ${new Date(x.t).toLocaleString([],{weekday:'short',hour:'numeric',minute:'2-digit'})}</p></div><button class="pill" data-allow="${esc(x.u)}">Allow</button></article>`).join(''):'<p>None so far. Any blocked site shows up here.</p>'}</section></div>`;
 };
 function allowSite(h){my.siteAsks=my.siteAsks.filter(x=>x!==h);if(!allowedSite(h))PAR.sites.push({u:h,n:siteName(h)});keep();toast(`${siteName(h)} is allowed`)}
 /* Returns true when the click was about a website. */
 function siteClick(d,redraw){
  if(d.allow)allowSite(d.allow);
  else if(d.deny){my.siteAsks=my.siteAsks.filter(x=>x!==d.deny);keep()}
+ else if(d.clearstops){my.stopped=[];keep();toast('The list is empty. These sites stay blocked.')}
  else if(d.drop){PAR.sites=PAR.sites.filter(s=>s.u!==d.drop);keep();toast(`${siteName(d.drop)} is blocked again`)}
  else return false;
  redraw();return true;

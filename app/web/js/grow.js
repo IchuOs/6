@@ -30,7 +30,7 @@ VIEW.review=()=>{const x=dueNow()[0];$('#score').style.display='';if(x)return as
 const upBefore=upNext;upNext=()=>{upBefore();const n=dueNow().length;if(goal()||n<2)return;const a=find('review'),b=$('#next');b.dataset.open='review';b.querySelector('i').outerHTML=art(a);b.querySelector('b').textContent=a.n;b.querySelector('em').textContent=`${n} from another day`};
 
 /* ---- The real Code.org lessons, in the Browser ---- */
-APPS.push({id:'codeorg',n:'Code Lessons',cat:'Learn',store:1,d:'Coding lessons with puzzles from Code.org. Needs the internet.',a:'#45cdcb',b:'#0b6f8a',art:'<rect x="10" y="16" width="80" height="66" rx="11" fill="#fff"/><path d="M10 34V27a11 11 0 0 1 11-11H79a11 11 0 0 1 11 11v7Z" fill="#ffd23f"/><path d="M42 46L29 58l13 12M58 46l13 12-13 12" stroke="#1b1238" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'});
+APPS.push({id:'codeorg',n:'Code Lessons',cat:'Programming',store:1,d:'Coding lessons with puzzles from Code.org. Needs the internet.',a:'#45cdcb',b:'#0b6f8a',art:'<rect x="10" y="16" width="80" height="66" rx="11" fill="#fff"/><path d="M10 34V27a11 11 0 0 1 11-11H79a11 11 0 0 1 11 11v7Z" fill="#ffd23f"/><path d="M42 46L29 58l13 12M58 46l13 12-13 12" stroke="#1b1238" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'});
 const openBefore=open;open=(id,el)=>{if(id!=='codeorg')return openBefore(id,el);openBefore('browser',el);if(cur==='browser')visit('code.org')};
 
 /* ---- Skill map ---- */

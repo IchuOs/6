@@ -248,3 +248,29 @@ del Base
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PagesTest(MarketCase):
+    def test_pictures(self):
+        """The page of an app: more words and pictures, checked against the seal, and kept for when there is no internet."""
+        pages = self.root / "pages"
+        pages.mkdir()
+        raw = b"RIFF\x10\0\0\0WEBP" + b"x" * 40
+        (pages / "one-1.webp").write_bytes(raw)
+        (pages / "words.json").write_text(json.dumps({"one": "A longer story."}), encoding="utf8")
+        self.assertIn("1 picture", self.tool("publish"))
+        self.assertIn("already published", self.tool("publish"))
+        self.now += 700
+        one = next(a for a in self.post("/api/market", {})[1]["store"] if a["id"] == "one")
+        self.assertEqual((one["shots"], one["more"]), (1, "A longer story."))
+        s, got = self.call("GET", "/store/one/1.webp")[:2]
+        self.assertEqual((s, got), (200, raw))
+        self.online = False
+        self.assertEqual(self.call("GET", "/store/one/1.webp")[:2], (200, raw))
+        for bad in ("one/2", "one/0", "one/x", "two/1", "../1", "one/-1"):
+            self.assertEqual(self.call("GET", f"/store/{bad}.webp")[0], 404, bad)
+        (self.srv.store.path.parent / "pictures" / "one-1.webp").write_bytes(b"RIFF\x10\0\0\0WEBPbroken")
+        self.assertEqual(self.call("GET", "/store/one/1.webp")[0], 404)  # damaged, and no internet to get it again
+        self.online = True
+        next((self.root / "store" / "pictures").iterdir()).write_bytes(raw + b"!")
+        self.assertEqual(self.call("GET", "/store/one/1.webp")[0], 404)  # somebody changed it on the way

@@ -19,7 +19,7 @@ from receive import Receiver, new_code
 WEB = pathlib.Path(__file__).parent / "web"
 MAX_BODY = 4_000_000
 SESSION = 15 * 60  # a parent who walks away is locked out after this many seconds
-TYPES = {".js": "text/javascript", ".css": "text/css", ".html": "text/html", ".woff2": "font/woff2", ".svg": "image/svg+xml"}
+TYPES = {".js": "text/javascript", ".css": "text/css", ".html": "text/html", ".woff2": "font/woff2", ".svg": "image/svg+xml", ".webp": "image/webp"}
 HEADERS = {
     "Content-Security-Policy": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
     "Permissions-Policy": "camera=(), microphone=(), geolocation=(), display-capture=()",
@@ -216,6 +216,10 @@ def make_server(folder, host="127.0.0.1", port=4780, guard=None, apps=None, lapt
                 p = store.data["parent"]  # shut until the parent switches them on
                 media = f"camera=({'self' if p.get('cam') == 1 else ''}), microphone=({'self' if p.get('mic') == 1 else ''}), geolocation=(), display-capture=()"
                 return self.reply(200, page.encode(), "text/html", extra={"Permissions-Policy": media})
+            if path.startswith("/store/") and path.endswith(".webp"):
+                name, _, n = path[7:-5].partition("/")
+                pic = market.picture(name, int(n)) if n.isdecimal() and len(n) < 3 else None
+                return self.reply(200, pic, "image/webp", extra={"Cache-Control": "max-age=86400"}) if pic else self.reply(404, {"error": "not found"})
             if path.startswith("/store/"):
                 icon = market.icon(path[7:].removesuffix(".svg"))
                 return self.reply(200, icon, "image/svg+xml", extra={"Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; sandbox"}) if icon else self.reply(404, {"error": "not found"})

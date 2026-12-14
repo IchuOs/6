@@ -40,11 +40,11 @@ pages.addEventListener('dragstart',e=>e.preventDefault());
 let touch0=null;
 pages.addEventListener('touchstart',e=>{const t=e.touches[0];touch0=e.touches.length===1&&!e.target.closest('input')?{x:t.clientX,y:t.clientY,from:pages.scrollLeft}:null},{passive:true});
 pages.addEventListener('touchend',e=>{if(!touch0)return;const t=e.changedTouches[0],dx=t.clientX-touch0.x;if(Math.abs(dx)>=60&&Math.abs(dx)>Math.abs(t.clientY-touch0.y)*1.5)letGo(dx,touch0.from);touch0=null},{passive:true});
-/* Like the App Library on an iPad: six boxes of one size. A box shows its first apps; the small ones in the corner, or the name, open all of it. */
-const KINDS=['New','Learn','Play','Create','IchuOs'],shown=()=>owned().filter(a=>!PAR.hide.includes(a.id));
+/* Like the App Library on an iPad: eight boxes of one size. A box shows its first apps; the small ones in the corner, or the name, open all of it. */
+const KINDS=['Favorites','New','Learn','Programming','Play','Create','IchuOs'],shown=()=>owned().filter(a=>!PAR.hide.includes(a.id));
 const mini=a=>`<button class="big3" data-open="${esc(a.id)}" aria-label="${esc(a.n)}" title="${esc(a.n)}">${art(a)}</button>`;
 function inFolder(k){
- const l=shown();if(k==='New')return my.got.toReversed().map(id=>l.find(a=>a.id===id)).filter(Boolean).slice(0,4);if(k!=='Lately')return l.filter(a=>a.cat===k);
+ const l=shown();if(k==='New')return my.got.toReversed().map(id=>l.find(a=>a.id===id)).filter(Boolean).slice(0,4);if(k==='Favorites')return l.filter(a=>rated(a.id)>=4).sort((a,b)=>rated(b.id)-rated(a.id));if(k!=='Lately')return l.filter(a=>a.cat===k);
  const used=my.last.map(id=>l.find(a=>a.id===id)).filter(Boolean);return[...used,...l.filter(a=>a.cat!=='IchuOs'&&!used.includes(a))].slice(0,4);
 }
 function library(){

@@ -14,7 +14,7 @@ Tap the Wi-Fi and battery sign at the top right. It works like the control cente
 | **Turn picture** | The picture turns along with the laptop |
 | **Brightness, Sound** | Drag. The sound never gets louder than the limit a parent set |
 | **Sleep** | The screen goes dark. Open the lid or press a key to go on |
-| **Restart, Turn off** | Tap twice: the first tap asks *Sure?* |
+| **Restart, Turn off** | Tap twice: the first tap asks *Sure?* Then the sun sets and the robot goes to sleep. A tap skips that |
 
 On Windows, where IchuOs is a window, Controls shows only what it can really change.
 

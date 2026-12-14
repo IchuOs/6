@@ -14,7 +14,7 @@ The sun is the progress bar: it rises as far as the computer really is.
 
 ## [See everything in IchuOs](Everything-in-IchuOs.md)
 
-All 43 apps, Controls, Parents and the laptop system, with pictures.
+All 44 apps, Controls, Parents and the laptop system, with pictures.
 
 ## Where do you want to start?
 

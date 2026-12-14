@@ -2,6 +2,12 @@
 
 <img src="../images/appstore.jpg" alt="The AppStore" width="720">
 
+- **Tap an app** to see its page, with pictures and everything about it. **Get** brings it to the computer.
+- **Stars** are your child's own. They stay on the computer, and nobody else sees them. Apps with four or five stars show up under **Favorites**.
+- **Keep a finger on an app** on the home screen to pin it to the bar at the bottom, or to take it off.
+
+<img src="../images/app-page.jpg" alt="The page of an app" width="720">
+
 Seven apps are there from the start, also without the internet: **Math, Clock, Calendar, Spelling, Dot to dot, Coloring** and **Baby Animals**. More are in the AppStore. Tap **Get**, and from then on the app works offline. Everything is free.
 
 The full list, with pictures and versions, is on the [AppStore page](https://github.com/IchuOs/AppStore#readme).

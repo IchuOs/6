@@ -27,7 +27,7 @@ function stamp(){
  const d=my.days[dateKey()]??={};d[cur]=Math.round(((d[cur]||0)+gap)*10)/10;sinceWiggle+=gap;
 }
 document.addEventListener('visibilitychange',stamp);
-function earn(){if(!PAR.earn||group(find(cur))!=='Learn')return;if(my.bonus.day!==dateKey())my.bonus={day:dateKey(),min:0};if(my.bonus.min<15){my.bonus.min+=5;toast('Five stars! 5 more minutes to play.')}}
+function earn(){if(!PAR.earn||!['Learn','Programming'].includes(group(find(cur))))return;if(my.bonus.day!==dateKey())my.bonus={day:dateKey(),min:0};if(my.bonus.min<15){my.bonus.min+=5;toast('Five stars! 5 more minutes to play.')}}
 
 const REST={paused:()=>['Taking a break','A grown-up paused play. Back soon!'],bed:()=>['Time to sleep','The world is sleeping. See you tomorrow!'],done:()=>['All done for today','That was a lot of fun. See you tomorrow!'],
  early:()=>['Not open yet',`IchuOs opens at ${hr(PAR[weekend()?'hwe':'hwk'][0])}.`],late:()=>['Closed for today','See you tomorrow!']};

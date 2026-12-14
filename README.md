@@ -4,9 +4,9 @@
 
 <br><br>
 
-![IchuOs](https://img.shields.io/badge/IchuOs-6.2-f0343c?style=for-the-badge)
+![IchuOs](https://img.shields.io/badge/IchuOs-6.3-f0343c?style=for-the-badge)
 ![Ages](https://img.shields.io/badge/ages-5_to_8-ffd23f?style=for-the-badge&labelColor=1b1238)
-![Apps](https://img.shields.io/badge/apps-43_in_the_store-1c5fe0?style=for-the-badge&labelColor=1b1238)
+![Apps](https://img.shields.io/badge/apps-44_in_the_store-1c5fe0?style=for-the-badge&labelColor=1b1238)
 ![No ads](https://img.shields.io/badge/adverts-none-15915c?style=for-the-badge&labelColor=1b1238)
 ![No accounts](https://img.shields.io/badge/accounts-none-8a4fd0?style=for-the-badge&labelColor=1b1238)
 
@@ -29,7 +29,7 @@ The sun is the progress bar. It rises exactly as far as the computer is.
 | | |
 |:---:|:---:|
 | <img src="docs/images/home.jpg" alt="Home screen"><br>**Home.** A robot friend, play time as a setting sun, and what to practice next | <img src="docs/images/controls.jpg" alt="Controls"><br>**Controls.** Wi-Fi, camera, brightness, sound, sleep and off, in one panel |
-| <img src="docs/images/all-apps.jpg" alt="All apps"><br>**All apps.** Six tidy boxes, like on an iPad | <img src="docs/images/appstore.jpg" alt="AppStore"><br>**AppStore.** Free, checked, and it works offline once fetched |
+| <img src="docs/images/all-apps.jpg" alt="All apps"><br>**All apps.** Eight tidy boxes, like on an iPad | <img src="docs/images/appstore.jpg" alt="AppStore"><br>**AppStore.** Free, checked, and it works offline once fetched |
 | <img src="docs/images/clock.jpg" alt="Clock"><br>**Clock.** "Five fifteen", "quarter past 5", "15 after 5": every way to say it | <img src="docs/images/robo-coder.jpg" alt="Robo Coder"><br>**Robo Coder.** First steps in coding, with arrows |
 | <img src="docs/images/learning.jpg" alt="Learning page"><br>**Learning.** What went well, what needs practice | <img src="docs/images/about.jpg" alt="About"><br>**About.** What is inside the laptop, and a test for every part |
 
@@ -49,7 +49,7 @@ The sun is the progress bar. It rises exactly as far as the computer is.
 - **Privacy.** No accounts, no adverts, no tracking. What your child does stays on your computer. An AI helper for questions exists, but it is off until you switch it on, and it never gets your child's name.
 - **Your phone as a remote.** See the time left, give ten more minutes or say dinner is ready, over your own Wi-Fi.
 
-### 👉 [See everything, with a picture of all 43 apps](docs/wiki/Everything-in-IchuOs.md)
+### 👉 [See everything, with a picture of all 44 apps](docs/wiki/Everything-in-IchuOs.md)
 
 ## 📚 Guides
 

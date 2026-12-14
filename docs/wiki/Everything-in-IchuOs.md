@@ -2,7 +2,7 @@
 
 A tour of all of it, with real pictures. The child on them is made up.
 
-[Starting](#starting) · [Home](#the-home-screen) · [Controls](#controls) · [About](#about-this-computer) · [All 43 apps](#all-the-apps) · [Browser](#the-browser) · [Parents](#for-parents) · [The laptop system](#the-laptop-system) · [Under the hood](#under-the-hood)
+[Starting](#starting) · [Home](#the-home-screen) · [Controls](#controls) · [About](#about-this-computer) · [All 44 apps](#all-the-apps) · [Browser](#the-browser) · [Parents](#for-parents) · [The laptop system](#the-laptop-system) · [Under the hood](#under-the-hood)
 
 ## Starting
 
@@ -17,11 +17,13 @@ Four blocks fall into the logo and the sun rises. It is the progress bar, and fo
 - **The robot** talks, and suggests what to do next
 - **Play time** is a sun that goes down, so a child who cannot read a clock still sees it coming
 - **Up next** picks something that needs a little practice
-- **The bar at the bottom** holds the favorite apps. Swipe, or tap the dots, for all of them in six boxes
+- **The bar at the bottom** holds the favorite apps. Swipe, or tap the dots, for all of them in eight boxes. **Keep a finger on an app** to pin it to the bar or take it off; the bar holds nine
 - **Wallpapers** to choose from, with day, sunset and night
 - Works wide and upright, with fingers, a mouse or keys
 
-<img src="../images/all-apps.jpg" alt="All apps in six boxes" width="720">
+<img src="../images/all-apps.jpg" alt="All apps in eight boxes" width="720">
+
+<img src="../images/pin-to-dock.jpg" alt="Pin an app to the dock" width="720">
 
 ## Controls
 
@@ -45,6 +47,17 @@ Memory, storage, processor, battery and its health, with live numbers, and a tes
 All free, without adverts, and they work offline once they are on the computer. Seven are there from the start. The others are in the **AppStore**.
 
 <img src="../images/appstore.jpg" alt="The AppStore" width="720">
+
+Tap an app for its own page: real pictures, what your child practices, the ages, and five stars to give.
+
+<img src="../images/app-page.jpg" alt="The page of an app" width="720">
+
+### Programming
+
+**Python for Kids** teaches real Python with Monty the snake. Ten chapters, 78 small steps, everything read aloud: look, tap pieces of code,
+type a word, guess what happens, find the bug. In **My programs** children write their own. The plain programs also run in the Python that grown-ups use.
+
+<img src="../images/python.jpg" alt="Python for Kids" width="720">
 
 Every app has these in common: questions are read aloud, a miss wiggles and lets you try again, it gets harder and easier by itself, and nothing ever counts down.
 
