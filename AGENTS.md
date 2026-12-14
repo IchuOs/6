@@ -15,7 +15,7 @@ agents alike. `CLAUDE.md` points here.
 | `app/web/kit/`, `app/starter/` | Copies from the AppStore repository. **Never edit them here**: change them there, then `node shell/bring.mjs` | |
 | `shell/` | The window, and the rules for what a website may load | `shell/README.md` |
 | `system/` | The bootable system and the pretend laptop | `system/Dockerfile` |
-| `stick/` | The stick maker for Windows. `write.mjs` is the only thing here that writes to a drive | `stick/main.cjs` |
+| `stick/` | The stick maker for Windows. `node stick/pack.mjs` packs it with everything in it. `write.mjs` is the only thing here that writes to a drive | `stick/main.cjs` |
 | `docs/wiki/` | The guides, read right here on GitHub. `node docs/wiki.mjs` also sends them to the Wiki tab | |
 
 Apps are in their own repository, https://github.com/IchuOs/AppStore. Clone it as `AppStore/` inside this folder; git ignores it here.

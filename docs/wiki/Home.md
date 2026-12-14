@@ -8,9 +8,13 @@ IchuOs turns a computer into a calm place for a young child, about 5 to 8 years 
 
 ## What happens when you switch it on
 
-<img src="../images/start.gif" alt="Blocks fall, the sun rises, IchuOs opens" width="640">
+<img src="../images/start.webp" alt="Blocks fall, the sun rises, IchuOs opens" width="640">
 
 The sun is the progress bar: it rises as far as the computer really is.
+
+## [See everything in IchuOs](Everything-in-IchuOs.md)
+
+All 43 apps, Controls, Parents and the laptop system, with pictures.
 
 ## Where do you want to start?
 

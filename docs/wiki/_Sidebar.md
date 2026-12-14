@@ -1,6 +1,7 @@
 ### IchuOs 6
 
 [Home](Home.md)
+[Everything in IchuOs](Everything-in-IchuOs.md)
 
 **Start**
 - [Try it on Windows](Try-it-on-Windows.md)

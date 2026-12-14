@@ -11,6 +11,7 @@ AppStore/
 node_modules/
 __pycache__/
 system/out/
+stick/out/
 system/laptop.json
 system/build.log
 

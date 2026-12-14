@@ -1,0 +1,8 @@
+{
+  "name": "ichuos-stick-maker",
+  "private": true,
+  "description": "Only needed to pack the stick maker for others: node stick/pack.mjs",
+  "devDependencies": {
+    "resedit": "3.1.1"
+  }
+}

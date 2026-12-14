@@ -63,10 +63,21 @@ test('Windows works out the same mark, so the last look before erasing compares 
 
 test('the bar counts the steps Docker really did', () => {
   const file = 'FROM a AS root\nRUN x\nFROM a AS maker\nCOPY y /\nFROM scratch\nCOPY z /\n', seen = []
-  assert.equal(total(file), 11)
+  assert.equal(total(file), 7)
   const eat = counter(total(file), (x) => seen.push(x))
   eat('#1 [internal] load\n#1 DONE 0.0s\n#2 [root 1/2] FROM a\n#2 DO'); eat('NE 0.1s\n#3 [root 2/2] RUN x\n'); eat('#3 12.0 DONE talking\n')
-  assert.deepEqual(seen.at(-1), { done: 1 / 11, words: 'Putting the system together' })
+  assert.deepEqual(seen.at(-1), { done: 1 / 7, words: 'Putting the system together' })
   eat('#3 DONE 60s\n#4 [maker 2/2] COPY y /\n#4 CACHED\n#5 [stage-2 1/1] COPY z /\n#5 DONE 0s\n#6 exporting to client\n')
   assert.deepEqual(seen.at(-1), { done: .99, words: 'Saving the file' })
+})
+
+test('a long download moves the bar too', () => {
+  const run = 'RUN apt-get install -y -q a \\\n && apt-get install -y -q b', seen = [], all = total('FROM a\n' + run)
+  assert.equal(all, 25)
+  const eat = counter(all, (x) => seen.push(x)), at = () => Math.round(seen.at(-1).done * all * 100) / 100
+  eat('#3 [root 2/2] RUN apt-get install -y -q a  && apt-get install -y -q b\n#3 1.0 0 upgraded, 2 newly installed, 0 to remove.\n#3 1.1 Need to get 1,000 MB of archives.\n#3 9.5 Get:1 http://x trixie/main amd64 a amd64 1-1 [500 MB]\n')
+  assert.equal(seen.at(-1).words, 'Downloading, 500 of 1000 MB'); assert.equal(at(), 4.2)
+  eat('#3 12.0 Get:2 http://x trixie/main amd64 b amd64 1 [500 MB]\n#3 13 Unpacking a (1) ...\n#3 13 Unpacking b (1) ...\n#3 13 Setting up a (1) ...\n#3 13 Setting up b (1) ...\n')
+  assert.equal(at(), 12)
+  eat('#3 14 0 upgraded, 1 newly installed, 0 to remove.\n'); assert.equal(at(), 12)
 })

@@ -2,7 +2,7 @@
 
 This takes you from a laptop with Windows (or with nothing at all on it) to a laptop that starts straight into IchuOs. You need no Linux, no commands and no second operating system.
 
-<img src="../images/start.gif" alt="The blocks fall, the sun rises and IchuOs opens" width="640">
+<img src="../images/start.webp" alt="The blocks fall, the sun rises and IchuOs opens" width="640">
 
 | | Step | Time | Erased |
 |---|---|---|---|
@@ -54,12 +54,14 @@ Use another stick than the one for IchuOs.
 
    <img src="../images/stick-2.jpg" alt="Found your stick" width="640">
 
-6. Check the name and the size, tick the box and **hold** the button. Windows asks if this may change your PC. Choose **Yes**.
+6. Check the name and the size, tick the box and **hold** the button. Windows asks if this may change your PC. Choose **Yes**. The writing is done by *Windows PowerShell*, so that is the name you see.
 7. Watch it fill up. Every block is read back and checked.
 
    <img src="../images/stick-4.jpg" alt="Filling the stick" width="640">
 
 8. Does Windows ask to **format** the stick? Choose **Cancel**. Windows cannot read it, and that is fine.
+
+**Why Docker and Node.js?** IchuOs for laptops is not a finished download yet, so your PC puts it together itself, and Docker is the closed-off workshop for that. Node.js starts the window. They are needed only on the PC that makes the stick, never on the laptop. One stick works for every laptop, so this is done once.
 
 Want to do it with Rufus or balenaEtcher? See [Make a USB stick](Make-a-USB-stick.md#by-hand).
 

@@ -8,16 +8,19 @@ const root = path.join(import.meta.dirname, '..'), FILE = 'system/Dockerfile', O
 export const LOG = path.join(root, 'system', 'build.log')
 // What each part of the Dockerfile is for, in plain words
 const WORDS = { window: 'Getting the window program', libs: 'Getting the listening parts', splash: 'Drawing the start screen', root: 'Putting the system together', maker: 'Packing it all into one file' }
-const heavy = (what) => /^RUN/.test(what) ? 8 : 1 // a step that installs something takes far longer than a copy
+const installs = (what) => what.match(/apt-get install/g)?.length || 0
+// Roughly how long a step takes: a copy is quick, installing is slow, and the one with the drivers is by far the longest
+const heavy = (what) => /^RUN/.test(what) ? 4 + 10 * installs(what) + (/linux-image/.test(what) ? 60 : 0) : 1
+const MB = { B: 1e-6, kB: 1e-3, MB: 1, GB: 1e3 }, mb = (n, u) => +n.replace(/,/g, '') * MB[u]
 
 /** How much work there is: every step in the Dockerfile. The same beginning (FROM) in two parts is done only once. */
 export function total(text) {
   const seen = new Set()
-  return text.split('\n').reduce((n, l) => {
+  return text.replace(/\\\r?\n/g, ' ').split('\n').reduce((n, l) => {
     const [, what, rest = ''] = l.match(/^(FROM|RUN|COPY|ADD|WORKDIR)\s+(\S+)/) || []
     if (!what || (what === 'FROM' && (rest === 'scratch' || seen.has(rest)))) return n
     if (what === 'FROM') seen.add(rest)
-    return n + heavy(what)
+    return n + heavy(l)
   }, 0)
 }
 
@@ -28,14 +31,22 @@ export function counter(all, say) {
     const lines = (rest + text).split('\n'); rest = lines.pop()
     for (const l of lines) {
       const [, id, stage, what] = l.match(/^#(\d+) \[(\S+)\s+\d+\/\d+\] (.*)/) || []
-      if (id && !steps.has(id)) steps.set(id, { stage, size: heavy(what), done: false })
+      if (id && !steps.has(id)) steps.set(id, { stage, size: heavy(what), all: installs(what), at: 0, part: 0, done: false })
       const end = l.match(/^#(\d+) (?:DONE|CACHED)/)?.[1]
       if (steps.has(end)) steps.get(end).done = true
+      // Inside a step: apt says how much it gets, then unpacks and sets up every package
+      const [, of, t] = l.match(/^#(\d+) [\d.]+ (.*)/) || [], s = steps.get(of)
+      if (s?.all) {
+        const need = t.match(/^Need to get ([\d.,]+) (\w+)/), got = t.match(/^Get:\d+ .* \[([\d.,]+) (\w+)\]$/), many = t.match(/(\d+) newly installed/)
+        if (many) { if (s.many) s.at++; Object.assign(s, { many: +many[1], need: 0, got: 0, put: 0 }) } else if (need) s.need = mb(need[1], need[2])
+        else if (got && s.need) s.got = Math.min(s.need, s.got + mb(got[1], got[2])); else if (/^(Unpacking|Setting up) /.test(t)) s.put++
+        if (s.many) s.part = Math.min(0.98, (s.at + 0.7 * (s.need ? s.got / s.need : 0) + 0.3 * Math.min(1, s.put / 2 / s.many)) / s.all)
+      }
       if (/^#\d+ exporting/.test(l)) steps.saving = true
     }
-    const list = [...steps.values()], n = list.filter((s) => s.done).reduce((a, s) => a + s.size, 0)
+    const list = [...steps.values()], n = list.reduce((a, s) => a + s.size * (s.done ? 1 : s.part), 0)
     const now = list.filter((s) => !s.done).sort((a, b) => b.size - a.size)[0]
-    say({ done: Math.min(0.99, n / all), words: steps.saving ? 'Saving the file' : WORDS[now?.stage] || 'Getting ready' })
+    say({ done: Math.min(0.99, n / all), words: steps.saving ? 'Saving the file' : now?.need && !now.put ? `Downloading, ${Math.round(now.got)} of ${Math.round(now.need)} MB` : WORDS[now?.stage] || 'Getting ready' })
   }
 }
 

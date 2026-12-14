@@ -23,12 +23,13 @@ ENV DEBIAN_FRONTEND=noninteractive
 RUN sed -i 's/^Components: .*/Components: main non-free-firmware/' /etc/apt/sources.list.d/debian.sources \
  && echo 'deb http://deb.debian.org/debian trixie-backports main non-free-firmware' > /etc/apt/sources.list.d/backports.list \
  && echo 'APT::Install-Recommends "0";' > /etc/apt/apt.conf.d/90small
+# (-q and not -qq: then apt says what it downloads, and system/build.mjs can show it)
 # The machine: kernel and drivers for a new laptop, from backports
-RUN apt-get update -qq && apt-get install -y -qq systemd systemd-sysv udev dbus dbus-user-session polkitd libpam-systemd initramfs-tools zstd kmod fdisk e2fsprogs parted nftables systemd-timesyncd tzdata plymouth ca-certificates iproute2 dosfstools efibootmgr \
+RUN apt-get update -qq && apt-get install -y -q systemd systemd-sysv udev dbus dbus-user-session polkitd libpam-systemd initramfs-tools zstd kmod fdisk e2fsprogs parted nftables systemd-timesyncd tzdata plymouth ca-certificates iproute2 dosfstools efibootmgr \
  && echo 'MODULES=most' > /etc/initramfs-tools/conf.d/ichuos && printf 'squashfs\noverlay\nuas\nusb_storage\nvirtio_gpu\ni915\nxe\n' >> /etc/initramfs-tools/modules \
- && apt-get install -y -qq -t trixie-backports linux-image-amd64 firmware-iwlwifi firmware-realtek firmware-mediatek firmware-atheros firmware-intel-graphics firmware-intel-misc firmware-misc-nonfree intel-microcode firmware-sof-signed
+ && apt-get install -y -q -t trixie-backports linux-image-amd64 firmware-iwlwifi firmware-realtek firmware-mediatek firmware-atheros firmware-intel-graphics firmware-intel-misc firmware-misc-nonfree intel-microcode firmware-sof-signed
 # The screen, sound and Wi-Fi, and what the window program needs
-RUN apt-get install -y -qq cage wlr-randr swayidle iio-sensor-proxy brightnessctl network-manager wpasupplicant wireless-regdb pipewire pipewire-pulse pipewire-alsa wireplumber alsa-ucm-conf \
+RUN apt-get install -y -q cage wlr-randr swayidle iio-sensor-proxy brightnessctl network-manager wpasupplicant wireless-regdb pipewire pipewire-pulse pipewire-alsa wireplumber alsa-ucm-conf \
     speech-dispatcher speech-dispatcher-espeak-ng espeak-ng python3 mesa-vulkan-drivers libgl1-mesa-dri libegl1 libgles2 intel-media-va-driver \
     libnss3 libatk1.0-0t64 libatk-bridge2.0-0t64 libcups2t64 libgtk-3-0t64 libgbm1 libasound2t64 libxkbcommon0 libxcomposite1 libxdamage1 libxrandr2 libxfixes3 libpango-1.0-0 libcairo2 libatspi2.0-0t64 libnotify4 libxss1 fonts-noto-core fonts-noto-color-emoji
 COPY --from=window /w/node_modules/electron/dist /opt/ichuos/electron

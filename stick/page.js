@@ -49,7 +49,7 @@ const GO = {
     })
   },
   sure() {
-    put(2, `<div class="one"><h1>This erases the stick</h1><p>Everything on <b>${esc(stick.name || 'the USB stick')}, ${gb(stick.size)}</b>${stick.letters.length ? ` (in Windows ${inWindows(stick)})` : ''} will be gone for good.</p><p>After you hold the button, Windows asks if this may change your PC. Choose <b>Yes</b>.</p><button class="agree" role="checkbox" aria-checked="false"><i>${TICK}</i>There is nothing on it that I want to keep</button><div class="row"><button class="b hold" disabled><i></i><span>Hold to erase and make it</span></button><button class="b alt" data-g="plug">Back</button></div></div>`, 'hot')
+    put(2, `<div class="one"><h1>This erases the stick</h1><p>Everything on <b>${esc(stick.name || 'the USB stick')}, ${gb(stick.size)}</b>${stick.letters.length ? ` (in Windows ${inWindows(stick)})` : ''} will be gone for good.</p><p>After you hold the button, Windows asks if PowerShell may change your PC. Choose <b>Yes</b>.</p><button class="agree" role="checkbox" aria-checked="false"><i>${TICK}</i>There is nothing on it that I want to keep</button><div class="row"><button class="b hold" disabled><i></i><span>Hold to erase and make it</span></button><button class="b alt" data-g="plug">Back</button></div></div>`, 'hot')
     const h = $('.hold'), a = $('.agree'); let raf = 0
     a.onclick = () => { const on = a.getAttribute('aria-checked') !== 'true'; a.setAttribute('aria-checked', on); h.disabled = !on }
     const off = () => { cancelAnimationFrame(raf); raf = 0; h.style.setProperty('--h', 0) }
@@ -62,7 +62,7 @@ const GO = {
     h.onkeydown = (e) => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); on() } }; h.onkeyup = off
   },
   write() {
-    put(3, `<div class="two"><div><div class="pct">0%</div><h2 id="w">Waiting for your yes</h2><div class="bar"><i></i></div><p id="l">Windows asks if this may change your PC. Choose Yes.</p></div><div class="art">${STICK}</div></div>`)
+    put(3, `<div class="two"><div><div class="pct">0%</div><h2 id="w">Waiting for your yes</h2><div class="bar"><i></i></div><p id="l">Windows asks if PowerShell may change your PC. Choose Yes.</p></div><div class="art">${STICK}</div></div>`)
     const WORDS = { ask: 'Waiting for your yes', room: 'Making the stick empty', write: 'Filling it with toy blocks', check: 'Checking every block', start: 'Teaching it to start', ready: 'Ready' }
     let p = 0, t0 = 0, seen = 0, drop = 0, speed = 0
     ask('go', stick)

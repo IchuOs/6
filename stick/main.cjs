@@ -5,7 +5,7 @@ const fs = require('node:fs'), path = require('node:path'), os = require('node:o
 
 const root = path.join(__dirname, '..'), out = path.join(root, 'system', 'out'), image = path.join(out, 'ichuos.img')
 const read = (f) => { try { return fs.readFileSync(f, 'utf8').trim() } catch { return '' } }
-const node = process.env.ICHU_NODE || 'node', pretend = process.env.ICHU_STICK_PRETEND // a file to write into, to try it without a stick
+const pretend = process.env.ICHU_STICK_PRETEND // a file to write into, to try it without a stick
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ichuos-stick-'))
 let win, find, making = null, writing = null, note = {}
 
@@ -45,9 +45,11 @@ function go(stick) {
     powerSaveBlocker.stop(writing.stay); writing = null
     note = ['ready', 'trouble'].includes(s.step) ? s : { step: 'trouble', say: s.step ? 'The writing stopped before it was done. Try again.' : 'Windows needs your yes before a stick can be written. Nothing was changed.' }
   }
-  const w = path.join(__dirname, 'write.mjs'), q = (s) => `'${s.replace(/'/g, "''")}'`
-  const p = pretend ? spawn(node, [w, job, '--into', pretend], { windowsHide: true, stdio: 'ignore' })
-    : spawn('powershell.exe', ['-NoProfile', '-NonInteractive', '-EncodedCommand', Buffer.from(`Start-Process -FilePath ${q(node)} -ArgumentList ${q(`"${w}" "${job}"`)} -Verb RunAs -WindowStyle Hidden -Wait`, 'utf16le').toString('base64')], { windowsHide: true, stdio: 'ignore' })
+  // The writer runs in this same program, as plain Node. Only the first PowerShell can ask Windows for an administrator, and it waits until the writer is done.
+  const ps = (c) => Buffer.from(c, 'utf16le').toString('base64'), q = (x) => `'${x.replace(/'/g, "''")}'`
+  const args = [path.join(__dirname, 'write.mjs'), job, ...(pretend ? ['--into', pretend] : [])].map((x) => `"${x}"`).join(' ')
+  const inner = `$env:ELECTRON_RUN_AS_NODE='1';Start-Process -FilePath ${q(process.execPath)} -ArgumentList ${q(args)} -WindowStyle Hidden -Wait`
+  const p = spawn('powershell.exe', ['-NoProfile', '-NonInteractive', '-EncodedCommand', ps(`Start-Process -FilePath powershell.exe -ArgumentList '-NoProfile -NonInteractive -EncodedCommand ${ps(inner)}' ${pretend ? '' : '-Verb RunAs'} -WindowStyle Hidden -Wait`)], { windowsHide: true, stdio: 'ignore' })
   p.on('error', closed); p.on('close', closed)
 }
 

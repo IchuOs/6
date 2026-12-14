@@ -21,6 +21,8 @@ flowchart LR
 - **The laptop** (`system/`) is Debian with a read-only system, built in Docker as one disk image.
 - **The AppStore** is [its own repository](https://github.com/IchuOs/AppStore).
 
+- **The stick maker** (`stick/`) shows the pages; `write.mjs` does the writing. `node stick/pack.mjs` packs it with the system into one download for Windows that needs no Docker and no Node.js.
+
 ## Work on it
 
 ```

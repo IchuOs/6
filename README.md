@@ -20,7 +20,7 @@
 
 ## 🌅 It starts with a sunrise
 
-<div align="center"><img src="docs/images/start.gif" alt="Blocks fall, the sun rises, IchuOs opens" width="720"></div>
+<div align="center"><img src="docs/images/start.webp" alt="Blocks fall, the sun rises, IchuOs opens" width="720"></div>
 
 The sun is the progress bar. It rises exactly as far as the computer is.
 
@@ -48,6 +48,8 @@ The sun is the progress bar. It rises exactly as far as the computer is.
 - **An honest picture.** What was played, what was right on the first try, and what to practice together this week.
 - **Privacy.** No accounts, no adverts, no tracking. What your child does stays on your computer. An AI helper for questions exists, but it is off until you switch it on, and it never gets your child's name.
 - **Your phone as a remote.** See the time left, give ten more minutes or say dinner is ready, over your own Wi-Fi.
+
+### 👉 [See everything, with a picture of all 43 apps](docs/wiki/Everything-in-IchuOs.md)
 
 ## 📚 Guides
 

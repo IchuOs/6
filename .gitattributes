@@ -3,5 +3,6 @@
 *.sh text eol=lf
 *.ichu binary
 *.woff2 binary
+*.webp binary
 *.png binary
 *.jpg binary
