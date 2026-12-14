@@ -7,7 +7,7 @@ This takes you from a laptop with Windows (or with nothing at all on it) to a la
 | | Step | Time | Erased |
 |---|---|---|---|
 | 1 | [Save what is on the laptop](#1-save-what-is-on-the-laptop) | 30 to 60 min | Nothing |
-| 2 | [Make the stick on a Windows PC](#2-make-the-stick) | 10 to 30 min | The stick |
+| 2 | [Make the stick on a Windows PC](#2-make-the-stick) | 10 to 20 min | The stick |
 | 3 | [Start the laptop from the stick](#3-start-the-laptop-from-the-stick) | 5 min | Nothing |
 | 4 | [Try it](#4-try-it-first) | As long as you like | Nothing |
 | 5 | [Install](#5-install) | About 5 min | **Windows and everything on that laptop** |
@@ -18,7 +18,7 @@ This takes you from a laptop with Windows (or with nothing at all on it) to a la
 ## What you need
 
 - **The laptop.** A 64-bit Intel or AMD processor, 4 GB of memory, a drive of 8 GB or more, and UEFI (nearly everything since 2013). Laptops with an ARM or Snapdragon processor do not work
-- **A PC with Windows 10 or 11** to make the stick. This may be the same laptop. It needs about 10 GB free, [Docker Desktop](https://www.docker.com/products/docker-desktop/) and [Node.js](https://nodejs.org)
+- **A PC with Windows 10 or 11** to make the stick. This may be the same laptop. It needs about 3 GB free, and nothing else has to be installed
 - **A USB stick of 16 GB or more.** Everything on it is erased. USB 3 is much faster
 - **A second stick or drive** for your copies from step 1
 
@@ -43,13 +43,13 @@ Use another stick than the one for IchuOs.
 
 ## 2. Make the stick
 
-1. Install **Docker Desktop** and **Node.js** with the standard choices. Open Docker once and wait until it runs.
-2. On the [IchuOs page](https://github.com/IchuOs/6), press **Code → Download ZIP**. Right-click the file and choose **Extract all**.
-3. Open the folder and double-click **Make a stick**.
+1. Download **[IchuOs-Stick-Maker.zip](https://github.com/IchuOs/6/releases/latest/download/IchuOs-Stick-Maker.zip)** (985 MB). Right-click it and choose **Extract all**.
+2. Open the folder and double-click **IchuOs Stick Maker**.
+3. Windows may say it protected your PC, because the program is not signed. Choose **More info**, then **Run anyway**.
 
    <img src="../images/stick-1.jpg" alt="The stick maker" width="640">
 
-4. Press **Start**. The first time, IchuOs itself is made on your PC. That takes 5 to 20 minutes.
+4. Press **Start**.
 5. Plug in the stick. It appears by itself. Only USB sticks are shown, never the drive of your PC, and a very big one is left alone because it may be a backup drive.
 
    <img src="../images/stick-2.jpg" alt="Found your stick" width="640">
@@ -61,9 +61,7 @@ Use another stick than the one for IchuOs.
 
 8. Does Windows ask to **format** the stick? Choose **Cancel**. Windows cannot read it, and that is fine.
 
-**Why Docker and Node.js?** IchuOs for laptops is not a finished download yet, so your PC puts it together itself, and Docker is the closed-off workshop for that. Node.js starts the window. They are needed only on the PC that makes the stick, never on the laptop. One stick works for every laptop, so this is done once.
-
-Want to do it with Rufus or balenaEtcher? See [Make a USB stick](Make-a-USB-stick.md#by-hand).
+One stick works for as many laptops as you like. Want to do it with Rufus or balenaEtcher? See [Make a USB stick](Make-a-USB-stick.md#by-hand).
 
 ## 3. Start the laptop from the stick
 

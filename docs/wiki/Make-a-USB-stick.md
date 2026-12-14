@@ -6,10 +6,10 @@ A laptop can start from the stick and become IchuOs. Take the stick out, start a
 
 ## With the stick maker
 
-You need Windows 10 or 11, [Docker Desktop](https://www.docker.com/products/docker-desktop/), [Node.js](https://nodejs.org), about 10 GB free, and a stick of **16 GB or more**.
+You need Windows 10 or 11, about 3 GB free, and a stick of **16 GB or more**. Nothing else has to be installed.
 
-1. Get the IchuOs folder: **Code → Download ZIP** on the [IchuOs page](https://github.com/IchuOs/6), then **Extract all**.
-2. Double-click **Make a stick** and press **Start**.
+1. Download **[IchuOs-Stick-Maker.zip](https://github.com/IchuOs/6/releases/latest/download/IchuOs-Stick-Maker.zip)** (985 MB), right-click it and choose **Extract all**.
+2. Double-click **IchuOs Stick Maker** and press **Start**. If Windows says it protected your PC, choose **More info**, then **Run anyway**. The program is not signed.
 3. Plug in the stick, check its name and size, and hold the button. Windows asks for your **Yes**.
 4. Wait until it says **Your stick is ready**. It also shows which key to press on your laptop.
 
@@ -27,10 +27,12 @@ How it keeps you safe:
 
 ## By hand
 
-1. Start Docker Desktop. Open the IchuOs folder in File Explorer, click the address bar, type `powershell` and press Enter. Then type:
+The system is in the download too: `resources\app\system\out\ichuos.img`. Go to step 2 with that file. Or make it yourself:
+
+1. Install [Docker Desktop](https://www.docker.com/products/docker-desktop/) and [Node.js](https://nodejs.org), and get the IchuOs folder with **Code → Download ZIP** on the [IchuOs page](https://github.com/IchuOs/6). Open it in File Explorer, click the address bar, type `powershell` and press Enter. Then type:
 
    ```powershell
-   docker build -f system/Dockerfile --output system/out .
+   node system/build.mjs
    ```
 
    After 5 to 20 minutes the file is `system\out\ichuos.img`.

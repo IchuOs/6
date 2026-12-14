@@ -82,7 +82,11 @@ Turn an old laptop into an IchuOs computer. It works on a laptop with Windows, a
 | 1. Make the stick | 2. Start the laptop from it | 3. Try it, or install |
 |:---:|:---:|:---:|
 | <img src="docs/images/stick-4.jpg" alt="The stick fills with blocks"> | <img src="docs/images/stick-5.jpg" alt="Which key to press"> | <img src="docs/images/install-1.jpg" alt="Shall we make this an IchuOs computer?"> |
-| On a Windows PC, double-click **Make a stick** and plug in a USB stick of 16 GB or more | Plug it in, switch on and tap `F12` (Lenovo, Dell, Acer), `F9` (HP) or `Esc` (Asus) | **Try it first** changes nothing. **Install IchuOs** takes the place of Windows, in about 5 minutes |
+| [**Download the stick maker**](https://github.com/IchuOs/6/releases/latest/download/IchuOs-Stick-Maker.zip) for Windows, open it and plug in a USB stick of 16 GB or more | Plug it in, switch on and tap `F12` (Lenovo, Dell, Acer), `F9` (HP) or `Esc` (Asus) | **Try it first** changes nothing. **Install IchuOs** takes the place of Windows, in about 5 minutes |
+
+### ⬇️ [Download the stick maker for Windows](https://github.com/IchuOs/6/releases/latest/download/IchuOs-Stick-Maker.zip)
+
+985 MB, with everything in it. No Docker and no Node.js needed.
 
 ### 👉 [The whole guide, from Windows to IchuOs](docs/wiki/Install-on-a-computer.md)
 
