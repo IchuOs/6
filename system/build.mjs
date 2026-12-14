@@ -46,7 +46,7 @@ export function counter(all, say) {
     }
     const list = [...steps.values()], n = list.reduce((a, s) => a + s.size * (s.done ? 1 : s.part), 0)
     const now = list.filter((s) => !s.done).sort((a, b) => b.size - a.size)[0]
-    say({ done: Math.min(0.99, n / all), words: steps.saving ? 'Saving the file' : now?.need && !now.put ? `Downloading, ${Math.round(now.got)} of ${Math.round(now.need)} MB` : WORDS[now?.stage] || 'Getting ready' })
+    say({ done: Math.min(0.99, n / all), words: steps.saving ? 'Saving the file' : now?.need && !now.put ? `Downloading, ${Math.round(now.got)} of ${Math.round(now.need)} MB` : WORDS[now?.stage] || (n > all / 2 ? 'Packing it all into one file' : 'Getting ready') })
   }
 }
 
