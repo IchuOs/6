@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 POWER = pathlib.Path("/sys/class/power_supply")
 ZONES = pathlib.Path("/usr/share/zoneinfo")
+LIGHTS = pathlib.Path("/sys/class/backlight")
 LIVE = pathlib.Path("/run/ichuos/live")  # there only when the laptop was started from a USB stick
 DOOR = "/run/ichuos/install.sock"  # the installer, which is there only then too
 
@@ -37,6 +38,7 @@ def number(path):
 class Laptop:
     def __init__(self, data):
         self.data, self.zone_file, self.ticks = pathlib.Path(data), pathlib.Path(data) / "zone", None
+        self.dark = 0  # how often in a row the brightness did not want to change
 
     def battery(self):
         for b in sorted(POWER.glob("BAT*")) if POWER.is_dir() else []:
@@ -146,18 +148,39 @@ class Laptop:
 
     def status(self):
         with ThreadPoolExecutor(4) as all_at_once:  # each of these takes a moment, so they are not asked one after another
-            level, light, wifi, net = [x.result() for x in [
-                all_at_once.submit(run, "wpctl", "get-volume", "@DEFAULT_AUDIO_SINK@"), all_at_once.submit(run, "brightnessctl", "-m", "-c", "backlight"),
+            level, wifi, net = [x.result() for x in [
+                all_at_once.submit(run, "wpctl", "get-volume", "@DEFAULT_AUDIO_SINK@"),
                 all_at_once.submit(self.wifi), all_at_once.submit(run, "nmcli", "-t", "networking", "connectivity")]]
-        level, light = re.search(r"([\d.]+)", level or ""), re.search(r",(\d+)%", light or "")
+        level = re.search(r"([\d.]+)", level or "")
         return {"battery": self.battery(), "wifi": wifi, "online": (net or "").strip() == "full",
-                "sound": round(float(level[1]) * 100) if level else None, "light": int(light[1]) if light else None, "zone": self.zone()}
+                "sound": round(float(level[1]) * 100) if level else None, "light": self.lit(), "zone": self.zone()}
 
     def sound(self, pct):
         run("wpctl", "set-volume", "@DEFAULT_AUDIO_SINK@", f"{max(0, min(100, pct)) / 100:.2f}")
 
+    def lamp(self):
+        """The folder of the light behind the screen, or None. With more than one, the order is the one Linux recommends."""
+        order = {"firmware": 0, "platform": 1, "raw": 2}
+        all_of_them = sorted(LIGHTS.glob("*"), key=lambda d: (order.get(word(d / "type"), 3), d.name))
+        return next((d for d in all_of_them if int(word(d / "max_brightness", "0") or 0) > 0), None)
+
+    def lit(self):
+        """How bright the screen is, or None when it cannot be changed here, so there is no slider that does nothing."""
+        d = self.lamp()
+        return round(int(word(d / "brightness", "0")) / int(word(d / "max_brightness")) * 100) if d and self.dark < 3 else None
+
     def light(self, pct):
-        run("brightnessctl", "-q", "-c", "backlight", "set", f"{max(5, min(100, pct))}%")  # never fully dark
+        """Only root may write the brightness, but whoever sits at the screen may ask the login service to do it."""
+        d = self.lamp()
+        if not d:
+            return False
+        want = round(max(5, min(100, pct)) / 100 * int(word(d / "max_brightness")))  # never fully dark
+        who = (run("loginctl", "show-seat", "seat0", "-p", "ActiveSession", "--value") or "").strip()
+        where = (run("busctl", "--json=short", "call", "org.freedesktop.login1", "/org/freedesktop/login1", "org.freedesktop.login1.Manager", "GetSession", "s", who) or "") if who else ""
+        path = re.search(r"/org/freedesktop/login1/session/\w+", where)
+        done = path and run("busctl", "call", "org.freedesktop.login1", path[0], "org.freedesktop.login1.Session", "SetBrightness", "ssu", "backlight", d.name, str(max(1, want))) is not None
+        self.dark = 0 if done else self.dark + 1
+        return bool(done)
 
     def power(self, what):
         do = {"sleep": "suspend", "off": "poweroff", "restart": "reboot"}.get(what)

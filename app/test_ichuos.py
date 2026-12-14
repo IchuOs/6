@@ -1,5 +1,5 @@
-import shutil, http.client, json, pathlib, tempfile, threading, unittest
-import ichuos, market, receive
+import shutil, http.client, json, pathlib, tempfile, threading, unittest, unittest.mock
+import device, ichuos, market, receive
 
 STARTERS, market.STARTERS = market.STARTERS, ()  # no apps but the ones a test makes
 
@@ -335,6 +335,29 @@ class LaptopCase(Case):
         self.assertEqual(self.post("/api/install", go)[0], 200)
         self.assertEqual(self.post("/api/install", {"do": "go", "drive": 1})[0], 400)
         self.assertEqual(self.post("/api/install", go, Origin="http://evil.example")[0], 403)
+
+    def test_brightness_goes_through_the_login_service(self):
+        did = []
+        with tempfile.TemporaryDirectory() as t, unittest.mock.patch.object(device, "LIGHTS", pathlib.Path(t)):
+            lap = device.Laptop(t)
+            self.assertIsNone(lap.lit())  # no light, no slider
+            for name, kind, most in (("a_raw", "raw", 400), ("z_acpi", "firmware", 200)):
+                (pathlib.Path(t) / name).mkdir()
+                for f, v in (("type", kind), ("max_brightness", most), ("brightness", most // 2)):
+                    (pathlib.Path(t) / name / f).write_text(f"{v}\n")
+            self.assertEqual(lap.lit(), 50)
+
+            def run(*c, wait=15):
+                did.append(c)
+                return "3\n" if c[0] == "loginctl" else '{"type":"o","data":["/org/freedesktop/login1/session/_33"]}' if "GetSession" in c else ""
+            with unittest.mock.patch.object(device, "run", run):
+                self.assertTrue(lap.light(0))
+            self.assertEqual(did[-1][3:6], ("/org/freedesktop/login1/session/_33", "org.freedesktop.login1.Session", "SetBrightness"))
+            self.assertEqual(did[-1][-3:], ("backlight", "z_acpi", "10"))  # 5 of 100, never fully dark
+            with unittest.mock.patch.object(device, "run", lambda *c, wait=15: None):
+                for _ in range(3):
+                    self.assertFalse(lap.light(80))
+            self.assertIsNone(lap.lit())  # it does not work here, so the slider goes away
 
     def test_about(self):
         d = json.loads(self.call("GET", "/api/about")[1])

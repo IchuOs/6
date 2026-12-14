@@ -22,6 +22,7 @@ Every app says which IchuOs it needs. A computer always gets the newest version 
 ## New in 6.2.1
 
 - Controls opens right away. It used to wait until the laptop had answered everything
+- The brightness slider and keys work on laptops where they did nothing before
 
 ## New in 6.2
 
