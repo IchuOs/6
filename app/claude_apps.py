@@ -7,7 +7,7 @@ import hashlib, json, pathlib, re, shutil
 
 KINDS = {".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png",
          ".jpg": "image/jpeg", ".webp": "image/webp", ".mp3": "audio/mpeg", ".ogg": "audio/ogg", ".wav": "audio/wav", ".woff2": "font/woff2"}
-OS = "6.2.0"  # this IchuOs
+OS = "6.2.1"  # this IchuOs
 MAX_FILES, MAX_BYTES = 200, 20_000_000
 ID = re.compile(r"[a-z][a-z0-9-]{1,29}")
 PLAIN = re.compile(r"[^<>&\"`\\\x00-\x1f]+")  # these texts are shown inside IchuOs's own pages

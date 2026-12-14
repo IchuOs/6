@@ -15,11 +15,13 @@ if(LAP){
 }
 function setLevel(k,v){
  LAP.now[k]=Math.max(k==='light'?5:0,Math.min(k==='light'?100:PAR.vol,Math.round(v)));
- clearTimeout(LAP.t);LAP.t=setTimeout(()=>{api(k,{pct:LAP.now[k]});if(k==='sound')setTimeout(()=>note(660,.15),120)},80);
+ LAP.set=Date.now();clearTimeout(LAP.t);LAP.t=setTimeout(()=>{api(k,{pct:LAP.now[k]});if(k==='sound')setTimeout(()=>note(660,.15),120)},80);
 }
 async function look(){
+ const t0=Date.now();
  const s=await fetch('/api/device').then(r=>r.ok?r.json():null).catch(()=>null);if(!s)return;
- const low=s.battery&&!s.battery.charging&&s.battery.pct<=10&&!(LAP.now?.battery?.pct<=10);LAP.now=s;
+ const low=s.battery&&!s.battery.charging&&s.battery.pct<=10&&!(LAP.now?.battery?.pct<=10);if(LAP.now&&(LAP.set||0)>t0-300){s.sound=LAP.now.sound;s.light=LAP.now.light} // a finger moved a slider meanwhile
+ LAP.now=s;
  document.dispatchEvent(new Event('laptop'));
  if(low)toast('I am getting sleepy. Please plug me in!');
 }

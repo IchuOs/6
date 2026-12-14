@@ -24,17 +24,19 @@ const round=([k,n,t,on,lock])=>`<button class="rb" data-c="${k}" aria-pressed="$
 const slide=(k,name,v,max,i,min=0)=>`<label class="sl1" style="--v:${(v-min)/(max-min)}"><span>${name}</span><div><i>${ico(i)}</i><input type="range" data-slide="${k}" min="${min}" max="${max}" value="${v}" aria-label="${name}"></div></label>`;
 function drawCc(){
  const t=tiles(),s=LAP?.now,b=s?.battery;
- ccBox.innerHTML=`<div class="cm two1"><div class="cm1">${[...t.net,...t.eye].map(round).join('')}</div><div class="cm1">${t.own.map(round).join('')}</div></div>
+ const h=`<div class="cm two1"><div class="cm1">${[...t.net,...t.eye].map(round).join('')}</div><div class="cm1">${t.own.map(round).join('')}</div></div>
  ${s?.light!=null?`<div class="cm1">${slide('light','Brightness',s.light,100,'sun',5)}</div>`:''}
  ${s&&s.sound==null?'':`<div class="cm1">${slide('sound','Sound',s?Math.min(s.sound,PAR.vol):Math.min(my.vol,PAR.vol),PAR.vol,'sound')}</div>`}
  ${b?`<div class="cm1 bat1">${batPic(b)}<b>${b.pct}%</b><span>${hoursLeft(b)}</span></div>`:''}
  <div class="pw1"><button data-c="about"><i>${ico('info')}</i>About</button>${LAP?`<button data-c="sleep"><i>${ico('moon')}</i>Sleep</button><button data-c="restart"><i>${ico('redo')}</i>Restart</button><button data-c="off"><i>${ico('off')}</i>Turn off</button>`:''}<button data-c="close"><i>${ico('x1')}</i>Close</button></div>`;
+ if(h===cc.last&&!cc.querySelector('[data-sure]'))return;cc.last=h;ccBox.innerHTML=h;
 }
 IC.x1='M6.500 6.500l11 11M17.500 6.500l-11 11';
-async function openCc(){
- if(LAP)await look();drawCc();cc.hidden=false;ccBox.style.setProperty('--at',innerWidth-$('#ctl').getBoundingClientRect().right+'px');ccBox.focus({preventScroll:true});
+/* Shows at once with what is known. The laptop needs a moment to answer, and the panel takes that in by itself. */
+function openCc(){
+ drawCc();cc.hidden=false;document.body.classList.add('still');ccBox.style.setProperty('--at',innerWidth-$('#ctl').getBoundingClientRect().right+'px');ccBox.focus({preventScroll:true});if(LAP)look();
 }
-function closeCc(){if(cc.hidden)return;cc.hidden=true;$('#ctl').focus({preventScroll:true})}
+function closeCc(){if(cc.hidden)return;cc.hidden=true;document.body.classList.remove('still');$('#ctl').focus({preventScroll:true})}
 $('#ctl').onclick=openCc;
 addEventListener('keydown',e=>{if(e.key==='Escape')closeCc()});
 /* Opens Parents, which asks for the PIN, on the page where this is decided. */
@@ -55,7 +57,8 @@ cc.oninput=e=>{
  const i=e.target,k=i.dataset.slide;if(!k)return;i.closest('label').style.setProperty('--v',(i.value-i.min)/(i.max-i.min));
  if(LAP)setLevel(k,+i.value);else{my.vol=+i.value;keep();clearTimeout(cc.t);cc.t=setTimeout(()=>note(660,.15),120)}
 };
-ctlFace();document.addEventListener('laptop',ctlFace);setInterval(()=>{if(!cc.hidden&&!cc.matches(':active')&&!cc.querySelector('[data-sure]'))drawCc()},4000);
+const freshCc=()=>{if(!cc.hidden&&!cc.matches(':active')&&!cc.querySelector('[data-sure]'))drawCc()};
+ctlFace();document.addEventListener('laptop',()=>{ctlFace();freshCc()});setInterval(freshCc,4000);
 
 /* ---- The robot says hello ---- */
 const helloAll=()=>{

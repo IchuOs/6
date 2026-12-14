@@ -13,7 +13,7 @@ This takes you from a laptop with Windows (or with nothing at all on it) to a la
 | 5 | [Install](#5-install) | About 5 min | **Windows and everything on that laptop** |
 
 > [!IMPORTANT]
-> IchuOs is young. Installing was tested from start to finish in a **pretend laptop**: over Windows, on an empty drive, on a drive that is too small, and with the power cut in the middle. Very few real laptops have tried it, if any. So do steps 3 and 4 first. If something does not work on your laptop, you take out the stick and Windows is still there.
+> IchuOs is young. Installing was tested from start to finish in a **pretend laptop**: over Windows, on an empty drive, on a drive that is too small, and with the power cut in the middle. It is also installed on one real laptop, a Lenovo. Other makes have not been tried yet, so do steps 3 and 4 first. If something does not work on your laptop, you take out the stick and Windows is still there.
 
 ## What you need
 

@@ -6,7 +6,7 @@
 |---|---|---|
 | **IchuOs** | 6.2 | It can do something new. 6 is for children of about six, and 7 will come for older ones |
 | **An app** | Clock 6.1.0 | That app gets something new (6.**2**.0) or a fix (6.1.**1**) |
-| **The laptop system** | 9 | A new build is made for laptops. Just a number that counts up |
+| **The laptop system** | 10 | A new build is made for laptops. Just a number that counts up |
 
 Every app says which IchuOs it needs. A computer always gets the newest version that fits, so a laptop that stays on IchuOs 6 keeps working when 7 comes. Published versions never change.
 
@@ -18,6 +18,10 @@ Every app says which IchuOs it needs. A computer always gets the newest version 
 | **IchuOs on Windows** | Get the new folder or `git pull`, then **Start IchuOs** |
 | **IchuOs on a laptop** | When a newer one is in the AppStore, **Parents → Laptop** shows **Get it**. It is checked against the seal first. Or bring it from your PC: in **Parents → Laptop**, switch on **Receive from my computer**. On your PC, double-click **Send to laptop**, type the address and the code, and choose the newest IchuOs. Then press **Update now** on the laptop. If it does not start, the laptop goes back to the old one by itself |
 | **The system under it** | Make a new stick and install again. **That erases progress**, so only when there is a reason |
+
+## New in 6.2.1
+
+- Controls opens right away. It used to wait until the laptop had answered everything
 
 ## New in 6.2
 

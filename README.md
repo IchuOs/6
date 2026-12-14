@@ -93,7 +93,7 @@ Turn an old laptop into an IchuOs computer. It works on a laptop with Windows, a
 With how to save your files, how to get back to Windows, and what to do when something does not work.
 
 > [!IMPORTANT]
-> The laptop part is young. Starting, installing over Windows or on an empty drive, sleep, restart and off were all tested in a **pretend laptop**, with Secure Boot on. Very few real laptops have tried it, if any. Try it from the stick before you install: **installing erases everything on that laptop.**
+> The laptop part is young. Starting, installing over Windows or on an empty drive, sleep, restart and off were all tested in a **pretend laptop**, with Secure Boot on. It is also installed and running on one real laptop, a Lenovo. Other makes have not been tried yet. Try it from the stick before you install: **installing erases everything on that laptop.**
 
 Needs a 64-bit Intel or AMD computer with UEFI (nearly every PC since 2013), 4 GB of memory and 8 GB of storage. Just curious? Double-click **Try the laptop** and a pretend one opens in your web browser.
 

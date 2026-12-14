@@ -23,7 +23,7 @@ How it keeps you safe:
 - It reads everything back. A stick that does not keep what was written is refused.
 - The part that makes a stick startable is written last, so a half-made stick never looks finished.
 
-> The stick maker is new. Its writing and checking were tested with a pretend stick, not yet with many real ones. Does it stop with an error? Use the way below, and [tell us](https://github.com/IchuOs/6/issues).
+> The stick maker is new. It has made a working stick, but few kinds of sticks have been tried. Does it stop with an error? Use the way below, and [tell us](https://github.com/IchuOs/6/issues).
 
 ## By hand
 

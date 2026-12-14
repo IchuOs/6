@@ -1,5 +1,6 @@
 """The laptop under IchuOs: battery, Wi-Fi, sound, brightness, time zone and power. Only used on the laptop (--laptop)."""
 import json, os, pathlib, re, socket, subprocess, time
+from concurrent.futures import ThreadPoolExecutor
 
 POWER = pathlib.Path("/sys/class/power_supply")
 ZONES = pathlib.Path("/usr/share/zoneinfo")
@@ -144,9 +145,12 @@ class Laptop:
         return None
 
     def status(self):
-        level = re.search(r"([\d.]+)", run("wpctl", "get-volume", "@DEFAULT_AUDIO_SINK@") or "")
-        light = re.search(r",(\d+)%", run("brightnessctl", "-m", "-c", "backlight") or "")
-        return {"battery": self.battery(), "wifi": self.wifi(), "online": (run("nmcli", "-t", "networking", "connectivity") or "").strip() == "full",
+        with ThreadPoolExecutor(4) as all_at_once:  # each of these takes a moment, so they are not asked one after another
+            level, light, wifi, net = [x.result() for x in [
+                all_at_once.submit(run, "wpctl", "get-volume", "@DEFAULT_AUDIO_SINK@"), all_at_once.submit(run, "brightnessctl", "-m", "-c", "backlight"),
+                all_at_once.submit(self.wifi), all_at_once.submit(run, "nmcli", "-t", "networking", "connectivity")]]
+        level, light = re.search(r"([\d.]+)", level or ""), re.search(r",(\d+)%", light or "")
+        return {"battery": self.battery(), "wifi": wifi, "online": (net or "").strip() == "full",
                 "sound": round(float(level[1]) * 100) if level else None, "light": int(light[1]) if light else None, "zone": self.zone()}
 
     def sound(self, pct):

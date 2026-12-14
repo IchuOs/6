@@ -39,7 +39,7 @@ All 43 apps, Controls, Parents and the laptop system, with pictures.
 | **Works without any system on it** | No | Yes | Yes |
 | **The child can leave IchuOs** | Yes, it is a window | No | No |
 | **Time to set up** | 10 minutes | 30 minutes | 1 hour, mostly copying your files |
-| **Tried by us** | Yes | In a pretend laptop | In a pretend laptop |
+| **Tried by us** | Yes | On one real laptop | On one real laptop |
 | **Good for** | A first look | Testing a laptop | The child's own laptop |
 
-> **An honest note.** IchuOs is young. On Windows it is used and tested all the time. The laptop version starts, runs and keeps its data in a pretend laptop, both from a USB stick and from the inside drive, but only a few real computers have tried it, if any. Wi-Fi, sound, touch and sleep can differ from laptop to laptop. Try the stick before you erase anything, and [tell us](https://github.com/IchuOs/6/issues) how it went.
+> **An honest note.** IchuOs is young. On Windows it is used and tested all the time. The laptop version starts, runs and keeps its data in a pretend laptop, both from a USB stick and from the inside drive, and it is installed on one real laptop, a Lenovo. Other makes have not been tried yet. Wi-Fi, sound, touch and sleep can differ from laptop to laptop. Try the stick before you erase anything, and [tell us](https://github.com/IchuOs/6/issues) how it went.
