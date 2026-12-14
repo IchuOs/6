@@ -359,6 +359,7 @@ class LaptopCase(Case):
                     self.assertFalse(lap.light(80))
             self.assertIsNone(lap.lit())  # it does not work here, so the slider goes away
 
+    @unittest.mock.patch.object(market.Market, "system", lambda self, build: None)  # and not what the real store has today
     def test_about(self):
         d = json.loads(self.call("GET", "/api/about")[1])
         self.assertEqual((d["memory"], d["os"], d["system"], d["new"]), (1, ichuos.OS, 3, None))
