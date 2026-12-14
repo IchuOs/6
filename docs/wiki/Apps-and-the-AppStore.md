@@ -1,6 +1,6 @@
 # Apps and the AppStore
 
-<img src="https://raw.githubusercontent.com/IchuOs/6/main/docs/images/appstore.jpg" alt="The AppStore" width="720">
+<img src="../images/appstore.jpg" alt="The AppStore" width="720">
 
 Seven apps are there from the start, also without the internet: **Math, Clock, Calendar, Spelling, Dot to dot, Coloring** and **Baby Animals**. More are in the AppStore. Tap **Get**, and from then on the app works offline. Everything is free.
 
@@ -25,4 +25,6 @@ The full list, with pictures and versions, is on the [AppStore page](https://git
 
 ## Are they safe?
 
-Each app runs in a locked box. It has no internet, no camera, and cannot see your files, IchuOs or another app. Every download is checked against a seal before it is used. See [[Safety and privacy]].
+Each app runs in a locked box. It has no internet, no camera, and cannot see your files, IchuOs or another app. Every download is checked against a seal before it is used. See [Safety and privacy](Safety-and-privacy.md).
+
+[Home](Home.md) · [Guide for parents](Guide-for-parents.md) · [Help](Help.md)

@@ -1,0 +1,11 @@
+[Unit]
+Description=Puts IchuOs on the drive inside this laptop
+After=ichuos-live.service
+Requires=ichuos-live.service
+ConditionPathExists=/run/ichuos/live
+[Service]
+ExecStart=/usr/bin/python3 /opt/ichuos/bin/install
+Restart=on-failure
+RestartSec=2
+[Install]
+WantedBy=multi-user.target

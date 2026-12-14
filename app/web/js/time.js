@@ -46,7 +46,7 @@ function beat(){
  stamp();
  if(lastDay!==dateKey()){lastDay=dateKey();setDays();warned='';prune()}
  const r=rest();sky(r);
- if(counts(cur)||cur&&!['parents','setup'].includes(cur)){
+ if(counts(cur)||cur&&!['parents','setup','install'].includes(cur)){
   if(r.why){close();$('#wiggle').hidden=true}
   else if(capped(cur)){const n=find(cur).n;close();toast(`That was all the ${n} for today. Pick another one!`)}
   else if(PAR.wind&&(r.left===10||r.left===2)&&warned!==dateKey()+r.left){warned=dateKey()+r.left;toast(r.left===2?'Two more minutes. Finish up!':'The sun is going down. 10 more minutes!')}

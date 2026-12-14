@@ -1,7 +1,8 @@
 """The AppStore from end to end: AppStore/tools/store.mjs publishes into a pretend store, and IchuOs installs from it."""
-import json, os, pathlib, shutil, subprocess, tempfile, unittest
+import base64, gzip, json, os, pathlib, shutil, subprocess, tempfile, unittest
 
-import ichuos
+import ichuos, receive
+from claude_apps import Broken
 import market
 from market import Market
 from test_ichuos import STARTERS, Case as Base
@@ -197,6 +198,30 @@ class MarketCase(Base):
             self.assertFalse({"lvl", "clk", "look", "dot", "paint", "page", "made"} & set(k))
             self.assertEqual((p["hide"], p["cap"], p["lvl"], p["focus"], p["ask"]), (["c-calendar"], {"c-math": 15}, {"c-spelling": "hard"}, "c-math|Adding with a carry", 1))
         self.assertEqual(json.loads((pathlib.Path(self.dir.name) / "before-6.1.json").read_text(encoding="utf8"))["kid"], kid)
+
+    def test_a_new_ichuos_from_the_store(self):
+        parcel = pathlib.Path(self.repo.name) / "ichuos.ichu"
+        files = {"app/ichuos.py": b"1", "app/web/index.html": b"2", "window/main.js": b"3", "version": b"9\n"}
+        parcel.write_bytes(gzip.compress(json.dumps({"files": {k: base64.b64encode(v).decode() for k, v in files.items()}}).encode()))
+        self.tool("system", str(parcel), "6.9.0", "9", "Something new.")
+        self.assertIn("higher number", self.tool("system", str(parcel), "6.9.1", "9", "Again.", ok=False))
+        m = self.srv.market
+        self.assertIsNone(m.system(8))
+        m.look(now=True)
+        self.assertEqual((m.system(8)["version"], m.system(9), m.system(0)["build"]), ("6.9.0", None, 9))
+        rec = receive.Receiver(self.dir.name + "/w", self.dir.name + "/u", 8)
+        rec.take("/update", m.fetch_system(8))
+        self.assertEqual(rec.waiting(), 9)
+        self.assertRaises(Broken, m.fetch_system, 9)
+        f = self.root / "store" / "system" / "ichuos-9.ichu"
+        good = f.read_bytes()
+        f.write_bytes(good[:-1] + b"x")
+        self.assertRaises(Broken, m.fetch_system, 8)
+        self.assertIn("changed after it was published", self.tool("check", ok=False))
+        f.write_bytes(good)
+        self.release("one")  # publishing apps keeps it
+        m.look(now=True)
+        self.assertEqual(m.system(8)["build"], 9)
 
     def test_the_tool_protects_published_versions(self):
         with open(self.root / "apps" / "one" / "index.html", "a", encoding="utf8") as f:

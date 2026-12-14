@@ -37,7 +37,7 @@ let toastT;
 const toast=t=>{$('#toast').textContent=t;$('#toast').classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>$('#toast').classList.remove('on'),2600)};
 
 /* Sound and speech. Only voices on this device are used, so nothing spoken leaves it. */
-let audio,told='';const loud=()=>given.laptop?1:PAR.vol/100;
+let audio,told='';const loud=()=>given.laptop?1:Math.min(PAR.vol,my.vol??PAR.vol)/100;
 const note=(hz,len=.6,at=0)=>{if(!PAR.snd)return;try{audio??=new AudioContext();audio.resume();const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+at;o.type='triangle';o.frequency.value=hz;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.4*loud(),t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+len)}catch{}};
 const tune=(a,gap=.09,len=.24)=>a.forEach((f,i)=>note(f,len,i*gap));
 function voice(){const v=speechSynthesis.getVoices().filter(v=>v.localService&&v.lang.toLowerCase().startsWith('en'));return v.find(x=>x.lang.replace('_','-')==='en-US')||v[0]}
@@ -47,7 +47,7 @@ function talk(t){
  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=.85;u.volume=loud();speechSynthesis.speak(u);
 }
 /* Says the question, and keeps it for the speaker button. */
-function tell(t){told=t;$('#again').hidden=!t;if(t&&PAR.read)talk(t)}
+function tell(t){told=t;$('#again').hidden=!t;if(t&&PAR.read&&!my.quiet)talk(t)}
 if('speechSynthesis'in window)speechSynthesis.getVoices(); // starts loading them
 const hush=()=>{told='';$('#again').hidden=true;if('speechSynthesis'in window)speechSynthesis.cancel()};
 $('#again').onclick=()=>talk(told);
@@ -76,9 +76,9 @@ function record(skill,ok,miss){
 function score(){$('#score').innerHTML=Array.from({length:5},(_,i)=>`<svg viewBox="0 0 24 24" class="${i<stars?'on':''}" aria-hidden="true"><path d="${starPath}"/></svg>`).join('')}
 const clean=()=>{reading++;$('#gear').hidden=true;onkey=stage.onclick=stage.onsubmit=stage.oninput=stage.onchange=stage.onpointerover=null;hush();SITE.close()};
 function open(id,el){
- if(id!=='parents'&&id!=='setup'){const no=blocked(id);if(no)return toast(no)}
- if(cur==='parents'&&id!=='parents')lock();
- if(!['parents','setup','store','wall','all'].includes(id))my.last=[id,...my.last.filter(x=>x!==id)].slice(0,8);
+ if(!['parents','setup','install'].includes(id)){const no=blocked(id);if(no)return toast(no)}
+ if(cur==='parents'&&id!=='parents'&&id!=='install')lock();
+ if(!['parents','setup','install','about','store','walls','all'].includes(id))my.last=[id,...my.last.filter(x=>x!==id)].slice(0,8);
  const a=find(id),r=(el||$('#home1')).getBoundingClientRect();clean();stamp();cur=id;stage.scrollTop=0;
  from=el;stars=0;score();$('#score').style.display=a.made||['review','coach'].includes(id)?'':'none';
  app.style.setProperty('--x',Math.min(innerWidth,Math.max(0,r.x+r.width/2))+'px');app.style.setProperty('--y',Math.min(innerHeight,Math.max(0,r.y+r.height/2))+'px');
@@ -87,7 +87,7 @@ function open(id,el){
  a.made?VIEW.made(a.made):VIEW[id]();app.classList.add('on');$('#home').classList.add('away');if(id!=='setup')$('#back').focus({preventScroll:true});
 }
 function close(){
- if(!cur||cur==='setup')return;
+ if(!cur||cur==='setup'||cur==='install'&&(!ready||$('.ipct')))return;
  stamp();if(cur==='parents')lock();cur=null;clean();setTimeout(()=>{if(!app.classList.contains('on'))stage.innerHTML=''},600);
  app.classList.remove('on');$('#home').classList.remove('away');library();from?.isConnected&&from.focus({preventScroll:true});upNext();beat();
 }

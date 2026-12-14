@@ -1,0 +1,262 @@
+#!/usr/bin/python3
+"""Puts IchuOs on the drive inside the laptop. Runs as root, and only when the laptop was started from a USB stick (see live).
+
+IchuOs talks to it through a socket that only IchuOs may open, one line of JSON each way:
+  {"do": "look"}                          the drives it could use, and why not the others
+  {"do": "go", "drive": name, "mark": m}  starts. mark is what look said about that drive, so a drive that was swapped is not erased
+  {"do": "state"}                         how far it is
+The order is chosen so that a power cut leaves a drive that does not start, never one that starts half: the part that starts the laptop
+comes last. Starting from the stick again and installing once more repairs it.
+"""
+import grp, hashlib, json, os, pathlib, re, shutil, socket, subprocess, threading, time, uuid
+
+DOOR, MB = "/run/ichuos/install.sock", 1 << 20
+ESP, SPARE, LEAST = 256 * MB, 8 * MB, 8_000_000_000
+EFI, ROOT, DATA = "C12A7328-F81F-11D2-BA4B-00A0C93EC93B", "4F68BCE3-E8CD-4DB1-96E7-FBCAF984B709", "0FC63DAF-8483-4772-8E79-3D69D8477DE4"
+MSR = "e3c9e316-0b5c-4db8-817d-f92df00215ae"  # only Windows makes a part like this
+state, lock = {"step": "", "done": 0.0}, threading.Lock()
+
+
+class Trouble(Exception):
+    """Says in plain words why it stopped."""
+
+
+def run(*cmd, put=None, wait=120):
+    r = subprocess.run(cmd, input=put, capture_output=True, text=True, timeout=wait)
+    if r.returncode:
+        print(*cmd, r.returncode, r.stderr.strip(), flush=True)
+        raise Trouble("The drive did not do what it should.")
+    return r.stdout
+
+
+def home():
+    """The partition IchuOs runs from, its drive, and the partition that starts the stick."""
+    at = next(x.split()[2] for x in open("/proc/self/mountinfo") if x.split()[4] == "/run/ichuos/system")
+    part = pathlib.Path("/sys/dev/block", at).resolve()
+    first = next(p for p in sorted(part.parent.iterdir()) if (p / "partition").exists() and (p / "partition").read_text().strip() == "1")
+    return f"/dev/{part.name}", part.parent.name, f"/dev/{first.name}"
+
+
+def outside(name):
+    """A memory card, or a drive in a box on a Thunderbolt cable. They look like inside drives, but may well be somebody's backup."""
+    d = pathlib.Path("/sys/block", name, "device")
+    try:
+        if (d / "type").read_text().strip() == "SD":
+            return True
+    except OSError:
+        pass
+    for p in (d.resolve(), *d.resolve().parents):
+        try:
+            if (p / "removable").read_text().strip() == "removable":
+                return True
+        except OSError:
+            pass
+    return False
+
+
+def look():
+    stick, out = home()[1], []
+    d = json.loads(run("lsblk", "-J", "-b", "-o", "NAME,TYPE,SIZE,MODEL,SERIAL,TRAN,RO,RM,FSTYPE,PARTLABEL,PARTTYPE,PTUUID,MOUNTPOINTS"))
+    for x in d["blockdevices"]:
+        if x["type"] != "disk" or re.search(r"boot\d|rpmb|^(zram|loop|sr|fd|ram)", x["name"]) or not x["size"]:
+            continue
+        parts = x.get("children") or []
+        kinds = {p.get("fstype") for p in parts}
+        what = "ichuos" if any(p.get("partlabel") == "ichuos-system" for p in parts) else "windows" if kinds & {"ntfs", "BitLocker"} or any((p.get("parttype") or "").lower() == MSR for p in parts) else "other" if parts or x.get("fstype") else "empty"
+        why = "stick" if x["name"] == stick else "outside" if x.get("tran") == "usb" or x["rm"] or outside(x["name"]) else "locked" if x["ro"] else "small" if x["size"] < LEAST else "busy" if any(any(p.get("mountpoints") or []) for p in parts) else ""
+        mark = hashlib.sha256(json.dumps([x["name"], x["size"], x.get("model"), x.get("serial"), x.get("ptuuid")]).encode()).hexdigest()[:16]
+        out.append({"drive": x["name"], "size": x["size"], "name": (x.get("model") or "").strip(), "has": what, "why": why, "mark": mark})
+    return sorted(out, key=lambda x: (x["why"] != "", x["why"] == "stick", -x["size"]))
+
+
+def say(step, done):
+    state.update(step=step, done=round(done, 4))
+
+
+def part(drive, n):
+    return f"/dev/{drive}{'p' if drive[-1].isdigit() else ''}{n}"
+
+
+def settle(drive):
+    subprocess.run(["partprobe", f"/dev/{drive}"], capture_output=True)
+    subprocess.run(["udevadm", "settle", "--timeout=10"], capture_output=True)
+
+
+def wait_for(path):
+    for _ in range(60):
+        if os.path.exists(path):
+            return
+        time.sleep(0.25)
+    raise Trouble("The drive did not do what it should.")
+
+
+def copy(src, to, size, a, b, step):
+    """Copies the system and returns its fingerprint. a and b are where the bar starts and ends."""
+    h, n = hashlib.sha256(), 0
+    with open(src, "rb", buffering=0) as i, open(to, "r+b", buffering=0) as o:
+        while n < size:
+            c = i.read(min(4 * MB, size - n))
+            if not c:
+                raise Trouble("The stick could not be read. Make a new one and try again.")
+            h.update(c)
+            o.write(c)
+            n += len(c)
+            if n % (32 * MB) == 0:
+                os.fdatasync(o.fileno())  # so the bar shows what is on the drive, and not what is on its way
+                os.posix_fadvise(i.fileno(), 0, n, os.POSIX_FADV_DONTNEED)
+            say(step, a + (b - a) * n / size)
+        os.fsync(o.fileno())
+    return h.hexdigest()
+
+
+def read_back(dev, size, a, b):
+    h, n = hashlib.sha256(), 0
+    with open(dev, "rb", buffering=0) as i:
+        os.posix_fadvise(i.fileno(), 0, 0, os.POSIX_FADV_DONTNEED)
+        while n < size:
+            c = i.read(min(4 * MB, size - n))
+            if not c:
+                break
+            h.update(c)
+            n += len(c)
+            say("check", a + (b - a) * n / size)
+    return h.hexdigest()
+
+
+def square(path):
+    """How long the packed system really is: squashfs writes its own length at byte 40."""
+    with open(path, "rb") as f:
+        head = f.read(48)
+    if head[:4] != b"hsqs":
+        raise Trouble("The stick could not be read. Make a new one and try again.")
+    return -(-int.from_bytes(head[40:48], "little") // 4096) * 4096
+
+
+def install(drive):
+    src, _, start = home()
+    size, dev = square(src), f"/dev/{drive}"
+    ids = {k: str(uuid.uuid4()).upper() for k in ("disk", "esp", "root", "data")}  # new ones, so the stick and the drive are never mixed up
+    gone = {p.lower() for p in run("lsblk", "-n", "-r", "-o", "PARTUUID", dev).split()}
+    say("room", 0.01)
+    subprocess.run(["swapoff", "-a"], capture_output=True)
+    for p in sorted(pathlib.Path(f"/sys/block/{drive}").glob(f"{drive}*"), reverse=True):
+        run("wipefs", "-a", "-q", f"/dev/{p.name}")
+    run("wipefs", "-a", "-q", dev)
+    say("room", 0.03)
+    run("sfdisk", "-q", "--wipe", "always", "--wipe-partitions", "always", dev, put=f"label: gpt\nlabel-id: {ids['disk']}\n"
+        f"start=1MiB, size={ESP // MB}MiB, type={EFI}, uuid={ids['esp']}, name=ichuos-start\n"
+        f"size={-(-size // MB) + SPARE // MB}MiB, type={ROOT}, uuid={ids['root']}, name=ichuos-system\n"
+        f"type={DATA}, uuid={ids['data']}, name=ichuos-data\n")
+    settle(drive)
+    for n in (1, 2, 3):
+        wait_for(part(drive, n))
+    say("room", 0.06)
+    was = copy(src, part(drive, 2), size, 0.06, 0.70, "blocks")
+    say("shelf", 0.71)
+    run("mkfs.ext4", "-q", "-F", "-L", "ichuos-data", "-E", "lazy_itable_init=0,lazy_journal_init=0", part(drive, 3), wait=900)
+    at = pathlib.Path("/run/ichuos/new")
+    at.mkdir(parents=True, exist_ok=True)
+    say("shelf", 0.78)
+    if pathlib.Path("/data/ichuos/ichuos.json").exists():  # tried first from the stick: name, PIN, progress, apps and Wi-Fi come along
+        run("mount", part(drive, 3), str(at))
+        try:
+            for d in ("ichuos", "network", "waiting", "update"):
+                if pathlib.Path("/data", d).is_dir():
+                    run("cp", "-a", f"/data/{d}", str(at))
+        finally:
+            run("umount", str(at))
+    if read_back(part(drive, 2), size, 0.80, 0.94) != was:
+        raise Trouble("The drive did not keep what was written. It may be worn out.")
+    # Last of all the part that starts the laptop.
+    say("start", 0.95)
+    run("mkfs.vfat", "-F", "32", "-n", "ICHUOS", part(drive, 1))
+    old = pathlib.Path("/run/ichuos/stick")
+    old.mkdir(parents=True, exist_ok=True)
+    run("mount", "-o", "ro", start, str(old))
+    try:
+        run("mount", part(drive, 1), str(at))
+        try:
+            shutil.copytree(old / "EFI", at / "EFI")
+            (at / "ichuos").mkdir()
+            for f in ("vmlinuz", "initrd.img"):
+                shutil.copyfile(old / "ichuos" / f, at / "ichuos" / f)
+            g = (old / "EFI/debian/grub.cfg").read_text()
+            one, two = re.search(r"root=PARTUUID=(\S+)", g)[1], re.search(r"ichu\.data=(\S+)", g)[1]
+            (at / "EFI/debian/grub.cfg").write_text(g.replace(one, ids["root"].lower()).replace(two, ids["data"].lower()))
+            (at / "ichuos" / ids["root"].lower()).write_text("ichuos\n")
+        finally:
+            run("sync")
+            run("umount", str(at))
+    finally:
+        run("umount", str(old))
+    say("start", 0.98)
+    first(drive, gone)
+    say("ready", 1.0)
+
+
+def first(drive, gone):
+    """Tells the laptop to start from the drive. gone: the parts that were on it, so only their lines go, and a Windows on another drive keeps its own. It also works without, so a laptop that refuses this is no reason to stop."""
+    if not os.path.isdir("/sys/firmware/efi/efivars"):
+        return
+    subprocess.run(["mount", "-o", "remount,rw", "/sys/firmware/efi/efivars"], capture_output=True)
+    for n, line in re.findall(r"^Boot([0-9A-F]{4})\*? (.*)", subprocess.run(["efibootmgr", "-v"], capture_output=True, text=True).stdout, re.M):
+        if any(g in line.lower() for g in gone):
+            subprocess.run(["efibootmgr", "-q", "-b", n, "-B"], capture_output=True)
+    r = subprocess.run(["efibootmgr", "-c", "-d", f"/dev/{drive}", "-p", "1", "-L", "IchuOs", "-l", r"\EFI\BOOT\BOOTX64.EFI"], capture_output=True, text=True)
+    new = re.search(r"^Boot([0-9A-F]{4})\*? IchuOs", r.stdout, re.M)
+    if new:
+        subprocess.run(["efibootmgr", "-q", "-n", new[1]], capture_output=True)
+
+
+def work(drive):
+    # The laptop must not fall asleep or be switched off with its button in the middle.
+    awake = subprocess.Popen(["systemd-inhibit", "--what=sleep:shutdown:idle:handle-lid-switch:handle-power-key", "--who=IchuOs", "--why=Installing", "--mode=block", "sleep", "infinity"])
+    try:
+        install(drive)
+    except Trouble as e:
+        state.update(step="trouble", say=str(e))
+    except Exception as e:  # whatever it is, the parent must see that it stopped
+        print(repr(e), flush=True)
+        state.update(step="trouble", say="Something unexpected happened. Nothing was finished. You can try again.")
+    finally:
+        awake.terminate()
+
+
+def answer(d):
+    do = d.get("do")
+    if do == "look":
+        return {"drives": look()}
+    if do == "state":
+        return dict(state)
+    if do == "go":
+        with lock:
+            if state["step"] not in ("", "trouble"):
+                return {"error": "It is already installing."}
+            x = next((x for x in look() if x["drive"] == d.get("drive")), None)
+            if not x or x["why"] or x["mark"] != d.get("mark"):
+                return {"error": "That drive is not there any more. Look again."}
+            state.clear()
+            state.update(step="room", done=0.0)
+        threading.Thread(target=work, args=(x["drive"],), daemon=True).start()
+        return {"ok": True}
+    return {"error": "What?"}
+
+
+def serve(c):
+    with c:
+        c.settimeout(10)
+        try:
+            c.sendall(json.dumps(answer(json.loads(c.makefile("rb").readline(4096)))).encode() + b"\n")
+        except Exception as e:
+            print(repr(e), flush=True)
+
+
+if __name__ == "__main__":
+    pathlib.Path(DOOR).unlink(missing_ok=True)
+    s = socket.socket(socket.AF_UNIX)
+    s.bind(DOOR)
+    os.chown(DOOR, 0, grp.getgrnam("ichu").gr_gid)
+    os.chmod(DOOR, 0o660)
+    s.listen(4)
+    while True:
+        threading.Thread(target=serve, args=(s.accept()[0],), daemon=True).start()

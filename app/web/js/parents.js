@@ -38,7 +38,7 @@ const weekend=()=>[0,6].includes(new Date().getDay()), hr=h=>`${h%12||12} ${h<12
 let tab='today',day=6,subj='c-math',fil='All';
 
 /* Settings that change the rest of IchuOs */
-function dock(){$('#dock').innerHTML=[...['math','clock','calendar','spelling','dot-to-dot','coloring'].map(id=>'c-'+id).filter(id=>owned().some(a=>a.id===id)),'browser','store','all'].filter(id=>!PAR.hide.includes(id)).map(id=>icon(find(id))).join('')}
+function dock(){$('#dock').innerHTML=[...['math','clock','calendar','spelling','dot-to-dot','coloring'].map(id=>'c-'+id).filter(id=>owned().some(a=>a.id===id)),'browser','store','all'].filter(id=>!PAR.hide.includes(id)).map((id,i)=>icon(find(id)).replace('class="icon"',`class="icon" style="--i:${i}"`)).join('')}
 const goal=()=>PAR.focus.includes('|')?PAR.focus.split('|')[1]:'';
 function applyPar(){tick();dock();library();say(goal()?`Let’s practice ${goal().toLowerCase()}!`:'Pick a game!')}
 const savePar=()=>{keep();applyPar()};

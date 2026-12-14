@@ -3,5 +3,7 @@
 export ICHUOS_KIOSK=1 ICHUOS_DATA_DIR=/data/window
 python3 /opt/ichuos/bin/turn &
 systemd-detect-virt -q || swayidle -w timeout 600 'systemctl suspend' &
+# The last picture of the start screen stays until the IchuOs window is on top of it.
+timeout 45 /opt/ichuos/splash/splash /opt/ichuos/splash/last.raw &
 d=$(/opt/ichuos/bin/which)/window; [ -f "$d/main.js" ] || d=/opt/ichuos/window
 exec /opt/ichuos/electron/electron "$d" --ozone-platform=wayland --enable-speech-dispatcher --touch-events=enabled --password-store=basic

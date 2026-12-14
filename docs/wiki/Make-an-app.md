@@ -31,3 +31,5 @@ node AppStore/tools/store.mjs check
 Only the owner of the AppStore has the key to publish. Send your app as a [pull request](https://github.com/IchuOs/AppStore/pulls). Leave out names, photos and anything private.
 
 You can also use an app just at home: on a laptop, switch on **Parents → Laptop → Receive from my computer**, then double-click **Send to laptop** on your PC.
+
+[Home](Home.md) · [Guide for parents](Guide-for-parents.md) · [Help](Help.md)

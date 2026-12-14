@@ -1,0 +1,8 @@
+#!/bin/sh
+# Started from something that can be pulled out? Only then is there an installer, and nothing else in IchuOs can write to a drive.
+mkdir -p /run/ichuos
+at=$(awk '$5 == "/run/ichuos/system" {print $3}' /proc/self/mountinfo)
+disk=$(readlink -f "/sys/dev/block/$at/.." 2>/dev/null) || exit 0
+case "$disk" in */usb[0-9]*) touch /run/ichuos/live;; esac
+[ "$(cat "$disk/removable" 2>/dev/null)" = 1 ] && touch /run/ichuos/live
+exit 0

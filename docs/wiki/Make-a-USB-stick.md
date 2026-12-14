@@ -1,79 +1,52 @@
 # Make a USB stick
 
-A laptop can start from the stick and become IchuOs. Take the stick out, start again, and Windows is back. Nothing is written to the laptop's own drive.
+A laptop can start from the stick and become IchuOs. Take the stick out, start again, and whatever was on the laptop is back. The same stick can also [install IchuOs](Install-on-a-computer.md), and one stick is enough for as many laptops as you like.
 
 > **The stick is erased.** Copy anything you want to keep first.
 
-## You need
+## With the stick maker
 
-- A USB stick of **16 GB or more**. USB 3 makes a big difference. IchuOs itself needs 1.3 GB, and the rest is for your child's things
-- A PC with Windows, with [Docker Desktop](https://www.docker.com/products/docker-desktop/), about 10 GB free, and the IchuOs folder from [[Try it on Windows]]
-- [Rufus](https://rufus.ie) (free, nothing to install) or [balenaEtcher](https://etcher.balena.io)
-- A laptop with a 64-bit Intel or AMD processor, UEFI (nearly all since 2013) and 4 GB of memory. Tablets and laptops with an ARM or Snapdragon processor do not work
+You need Windows 10 or 11, [Docker Desktop](https://www.docker.com/products/docker-desktop/), [Node.js](https://nodejs.org), about 10 GB free, and a stick of **16 GB or more**.
 
-## Step 1. Make the system file
+1. Get the IchuOs folder: **Code → Download ZIP** on the [IchuOs page](https://github.com/IchuOs/6), then **Extract all**.
+2. Double-click **Make a stick** and press **Start**.
+3. Plug in the stick, check its name and size, and hold the button. Windows asks for your **Yes**.
+4. Wait until it says **Your stick is ready**. It also shows which key to press on your laptop.
 
-1. Start Docker Desktop.
-2. Open the IchuOs folder in File Explorer. Click the address bar, type `powershell` and press Enter.
-3. Type this and press Enter:
+<img src="../images/stick-4.jpg" alt="The stick fills with blocks" width="640">
+<img src="../images/stick-5.jpg" alt="Your stick is ready" width="640">
+
+How it keeps you safe:
+
+- It shows only USB sticks between 14 and 300 GB. The drive with Windows can never be chosen.
+- Right before it erases, it checks again that this is still the stick you chose.
+- It reads everything back. A stick that does not keep what was written is refused.
+- The part that makes a stick startable is written last, so a half-made stick never looks finished.
+
+> The stick maker is new. Its writing and checking were tested with a pretend stick, not yet with many real ones. Does it stop with an error? Use the way below, and [tell us](https://github.com/IchuOs/6/issues).
+
+## By hand
+
+1. Start Docker Desktop. Open the IchuOs folder in File Explorer, click the address bar, type `powershell` and press Enter. Then type:
 
    ```powershell
    docker build -f system/Dockerfile --output system/out .
    ```
 
-It takes 5 to 20 minutes. When it is done, the file is `system\out\ichuos.img`.
+   After 5 to 20 minutes the file is `system\out\ichuos.img`.
+2. Open [Rufus](https://rufus.ie) or [balenaEtcher](https://etcher.balena.io).
+   - **Rufus:** check the name and size under **Device**, press **SELECT**, choose `ichuos.img`, then **START**.
+   - **balenaEtcher:** **Flash from file**, choose `ichuos.img`, **Select target**, then **Flash**.
+3. If Windows asks to **format** the stick, choose **Cancel**.
 
-Want to see it first? Double-click **Try the laptop**. A pretend laptop opens in your web browser.
+Want to see it first, without a stick? Double-click **Try the laptop**. A pretend laptop opens in your web browser.
 
-## Step 2. Put it on the stick
+## Use it
 
-**With Rufus**
+Plug it into a laptop that is switched off, switch on, and keep tapping the key for the boot menu: `F12` on Lenovo, Dell and Acer, `F9` on HP, `Esc` on Asus. The [whole table is here](Install-on-a-computer.md#3-start-the-laptop-from-the-stick).
 
-1. Plug in the stick. Unplug other sticks and outside drives, so you cannot pick the wrong one.
-2. Open Rufus. Under **Device**, check the name and the size of the stick.
-3. Press **SELECT** and choose `ichuos.img`.
-4. Press **START**. Rufus warns that everything on the stick is erased. Check the name once more, then press **OK**.
-5. Wait for **READY**, then close Rufus.
+If the laptop uses BitLocker, find your key first at [account.microsoft.com/devices/recoverykey](https://account.microsoft.com/devices/recoverykey). Windows may ask for it later.
 
-**With balenaEtcher:** Flash from file → `ichuos.img` → Select target → the stick → Flash.
+A stick is slower than a real drive, so IchuOs gets faster once it is installed.
 
-Windows now may ask to **format** the stick, because it cannot read it. Choose **Cancel**. Then eject the stick.
-
-## Step 3. Start the laptop from it
-
-1. **If the laptop uses BitLocker or device encryption, find your recovery key first** at [account.microsoft.com/devices/recoverykey](https://account.microsoft.com/devices/recoverykey). Windows may ask for it later, above all if you change a setting in the BIOS.
-2. Shut Windows down completely: hold **Shift** while you choose **Shut down**.
-3. Plug in the stick.
-4. Switch on and tap the boot menu key again and again:
-
-   | Make | Boot menu | BIOS settings |
-   |---|---|---|
-   | Lenovo | `F12`, or the small Novo button | `F2` |
-   | HP | `F9` (after `Esc`) | `F10` |
-   | Dell | `F12` | `F2` |
-   | Acer | `F12` (may need switching on in the BIOS) | `F2` |
-   | Asus | `Esc` | `F2` |
-   | Microsoft Surface | Hold volume down and switch on | Hold volume up |
-
-   No luck? In Windows, hold **Shift** while you choose **Restart**, then **Use a device**.
-5. Choose the stick. It may be called *USB*, *UEFI: …* or the name of its maker.
-
-The logo appears, and then **Welcome to IchuOs**. The first start is slower, because the free space on the stick is made ready. Go on with [[First start]].
-
-**Secure Boot can stay on.** If the laptop says the stick is not allowed, open the BIOS settings, find Secure Boot and allow the **Microsoft 3rd Party UEFI CA**. Some newer laptops have that switched off.
-
-## Back to Windows
-
-Switch IchuOs off with the power button at the top right of the home screen, pull out the stick, and switch on.
-
-## Before you think about installing
-
-Use the stick for a few days and check:
-
-- [ ] Wi-Fi connects (**Parents → Laptop**)
-- [ ] Touch works everywhere, also when the laptop is turned
-- [ ] You can hear it, and the sound and brightness sliders work
-- [ ] It sleeps and wakes up
-- [ ] The battery lasts about as long as you expect
-
-A stick is slower than a real drive, so it gets faster once installed. Something not working? See [[Help]], and please [tell us the laptop's model](https://github.com/IchuOs/6/issues).
+[Home](Home.md) · [Install on a computer](Install-on-a-computer.md) · [Help](Help.md)

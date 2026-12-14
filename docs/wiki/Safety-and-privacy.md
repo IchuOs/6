@@ -32,3 +32,5 @@ Nothing else. With Wi-Fi off, all fetched apps keep working.
 - Security fixes for the system under IchuOs come with a new system image, not with the small updates. Make a new one now and then.
 
 Found a hole? Please [report it privately](https://github.com/IchuOs/6/security/policy).
+
+[Home](Home.md) · [Guide for parents](Guide-for-parents.md) · [Help](Help.md)

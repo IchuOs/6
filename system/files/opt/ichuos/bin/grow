@@ -9,4 +9,9 @@ if [ "$free" -gt 204800 ]; then # more than 100 MB left over
   echo ', +' | sfdisk --no-reread --force -N "$n" /dev/$disk
   partx -u /dev/$disk; udevadm settle
 fi
-e2fsck -fp /dev/$part; resize2fs /dev/$part
+if [ "$(blkid -p -s LABEL -o value /dev/$part)" = ichuos-new ]; then
+  # As it came from the image, never used. After this it is called ichuos-data, so it happens once. Making it new takes a second, and growing it up to a minute on a slow stick.
+  mkfs.ext4 -q -F -L ichuos-data /dev/$part
+else
+  e2fsck -fp /dev/$part; resize2fs /dev/$part
+fi

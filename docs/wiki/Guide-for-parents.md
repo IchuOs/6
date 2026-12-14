@@ -2,7 +2,7 @@
 
 Everything is in **Parents**, behind your PIN. It locks itself when you leave it, and after 15 minutes.
 
-<img src="https://raw.githubusercontent.com/IchuOs/6/main/docs/images/parents.jpg" alt="Parents, Today" width="720">
+<img src="../images/parents.jpg" alt="Parents, Today" width="720">
 
 ## Today
 
@@ -21,7 +21,7 @@ How much was right on the first try, skill by skill, with the mistakes worth a l
 
 Do not worry about one bad day. Look at the line over a few weeks.
 
-<img src="https://raw.githubusercontent.com/IchuOs/6/main/docs/images/learning.jpg" alt="Learning" width="720">
+<img src="../images/learning.jpg" alt="Learning" width="720">
 
 ## Skill map
 
@@ -65,7 +65,7 @@ Name, wallpaper, sound, loudest volume, PIN, on-screen keyboard.
 
 ## Laptop
 
-Only shown when IchuOs runs a laptop: Wi-Fi, sound, brightness, turning the picture, time zone, and receiving a new IchuOs from your PC.
+Only shown when IchuOs runs a laptop: Wi-Fi, sound, brightness, turning the picture, time zone, a newer IchuOs, and receiving things from your PC. When it runs from a stick, **Install** is here too.
 
 ## Some things that help
 
@@ -73,3 +73,5 @@ Only shown when IchuOs runs a laptop: Wi-Fi, sound, brightness, turning the pict
 - Sit next to your child for the first game of something new.
 - A hard skill gets easier with ten minutes a day, not with an hour on Sunday.
 - Ask your child to teach **you** a game. Explaining is the best practice there is.
+
+[Home](Home.md) · [Guide for parents](Guide-for-parents.md) · [Help](Help.md)

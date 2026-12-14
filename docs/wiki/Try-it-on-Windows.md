@@ -43,3 +43,5 @@ What your child did is not in that folder, so it is safe. Apps update by themsel
 1. Double-click **Stop IchuOs**.
 2. To erase your child's progress as well, open a terminal in the folder and type `docker compose down --volumes`. **This cannot be undone.**
 3. Delete the folder. Remove Docker Desktop and Node.js in Windows' Settings if you do not need them for anything else.
+
+[Home](Home.md) · [Guide for parents](Guide-for-parents.md) · [Help](Help.md)

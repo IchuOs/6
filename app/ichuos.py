@@ -120,6 +120,7 @@ class Guard:
 
 def make_server(folder, host="127.0.0.1", port=4780, guard=None, apps=None, laptop=None, receiver=None, phone=None, client=None, market=None):
     store, guard = Store(folder), guard or Guard()
+    grown = {}  # the sum that stands in for a PIN while a new stick has none
     helper, ear, phone = Helper(store, client), Ear(), phone or Phone(store)
     if phone.store is None:
         phone.store = store
@@ -173,7 +174,7 @@ def make_server(folder, host="127.0.0.1", port=4780, guard=None, apps=None, lapt
 
         def state(self):
             d = store.data
-            return {"ready": bool(d["pin"]), "parent": {"sites": FIRST_SITES} | d["parent"], "kid": d["kid"], "apps": shelf.ready(), "store": market.offers(), "starters": STARTERS, "os": OS, "rev": d.get("rev", 0), "laptop": bool(laptop),
+            return {"ready": bool(d["pin"]), "parent": {"sites": FIRST_SITES} | d["parent"], "kid": d["kid"], "apps": shelf.ready(), "store": market.offers(), "starters": STARTERS, "os": OS, "rev": d.get("rev", 0), "laptop": bool(laptop), "live": bool(laptop and laptop.live()),
                     "library": d.get("library", []), "drafts": len(d.get("drafts", [])), "ear": ear.ready(), "ai": bool(d.get("ai", {}).get("key"))}
 
         def sites(self):
@@ -200,7 +201,11 @@ def make_server(folder, host="127.0.0.1", port=4780, guard=None, apps=None, lapt
                 p = store.data["parent"]  # the window asks before it lets IchuOs use the camera or the microphone
                 return self.reply(200, {"camera": p.get("cam") == 1, "microphone": p.get("mic") == 1})
             if path == "/api/turn":
-                return self.reply(200, {"on": store.data["parent"].get("rot", 1) != 0})
+                return self.reply(200, {"on": store.data["parent"].get("rot", 1) != 0 and store.data["kid"].get("turn", 1) != 0})
+            if path == "/api/about":
+                mine = [f for f in pathlib.Path(folder).rglob("*") if f.is_file()]
+                new = market.system(receiver.version if receiver else 0)
+                return self.reply(200, (laptop.about() if laptop else {}) | {"os": OS, "system": receiver.version if receiver else None, "new": new, "own": sum(f.stat().st_size for f in mine), "apps": len(store.data.get("apps", {}))})
             if path == "/api/device":
                 return self.reply(200, laptop.status()) if laptop else self.reply(404, {"error": "not a laptop"})
             if path in ("/", "/index.html"):
@@ -385,11 +390,44 @@ def make_server(folder, host="127.0.0.1", port=4780, guard=None, apps=None, lapt
                     store.data["receive"] = ""
                     store.save()
                 code = store.data.get("receive", "")
-            self.reply(200, {"code": code, "addresses": laptop.addresses() if code else [], "version": receiver.version, "update": receiver.waiting()})
+            self.reply(200, {"code": code, "addresses": laptop.addresses() if code else [], "version": receiver.version, "update": receiver.waiting(), "new": market.system(receiver.version)})
+
+        def laptop_check(self, d):
+            """Tests the drive or the internet, for About this computer."""
+            r = laptop.check(d.get("what"))
+            self.reply(200, r) if r else self.reply(400, {"error": "bad request"})
+
+        def laptop_install(self, d):
+            """The installer. It exists only when the laptop runs from a USB stick. Once there is a PIN, only the parent can start it."""
+            do = d.get("do")
+            if not laptop.live():
+                return self.reply(404, {"error": "not from a stick"})
+            if do == "look" or do == "state":
+                return self.reply(200, laptop.installer(do=do))
+            if not store.data["pin"]:  # a new stick: no PIN yet, so a sum keeps a young child from erasing the laptop
+                if do == "ask":
+                    grown.update(a=secrets.randbelow(7) + 13, b=secrets.randbelow(6) + 4, ok=False)
+                    return self.reply(200, {"a": grown["a"], "b": grown["b"]})
+                if do == "sum":
+                    grown["ok"] = d.get("is") == grown.get("a", 0) * grown.get("b", 0) > 0
+                    return self.reply(200 if grown["ok"] else 403, {"ok": grown["ok"]})
+            if not (self.parent() if store.data["pin"] else grown.get("ok")):
+                return self.reply(401, {"error": "locked"})
+            if do == "go" and isinstance(d.get("drive"), str) and isinstance(d.get("mark"), str):
+                r = laptop.installer(do="go", drive=d["drive"], mark=d["mark"])
+                grown.clear()
+                return self.reply(409 if "error" in r else 200, r)
+            self.reply(400, {"error": "bad request"})
 
         def laptop_update(self, d):
             if not self.parent():
                 return self.reply(401, {"error": "locked"})
+            if d.get("do") == "fetch":
+                try:
+                    receiver.take("/update", market.fetch_system(receiver.version))
+                    return self.reply(200, {"update": receiver.waiting()})
+                except (Broken, OSError) as e:
+                    return self.reply(409, {"error": str(e) if isinstance(e, Broken) else "no internet"})
             if d.get("do") == "no":
                 shutil.rmtree(receiver.update / "next", ignore_errors=True)
                 return self.reply(200, {"ok": True})

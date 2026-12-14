@@ -1,6 +1,7 @@
 // Sends apps from AppStore/apps/ and the newest IchuOs to the laptop over the home network. The laptop's parent page shows the address and code.
 //   node system/send.mjs            asks what to send
 //   node system/send.mjs dino-dinner update     sends these
+//   node system/send.mjs pack <file>           puts the newest IchuOs in a file, for node AppStore/tools/store.mjs system
 import { createHash, createHmac } from 'node:crypto'
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
@@ -48,6 +49,9 @@ async function send(to, what, body) {
   return r.ok ? { got: j.got } : j.error
 }
 
+if (process.argv[2] === 'pack') { // only puts the newest IchuOs in a file, for the AppStore
+  writeFileSync(process.argv[3], update()); console.log(`Packed IchuOs in ${process.argv[3]}`); process.exit(0)
+}
 const apps = readdirSync(path.join(root, 'AppStore/apps'), { withFileTypes: true }).filter((e) => e.isDirectory() && !/^[_.]/.test(e.name)).map((e) => e.name)
 let pick = process.argv.slice(2)
 if (!pick.length) {

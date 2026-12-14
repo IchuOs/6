@@ -1,7 +1,67 @@
-Window.SetBackgroundTopColor(0.91, 0.19, 0.35);
-Window.SetBackgroundBottomColor(0.48, 0.17, 0.82);
-logo = Image("logo.png");
-s = Window.GetHeight() * 0.28;
-logo = logo.Scale(s, s);
-sprite = Sprite(logo);
-sprite.SetPosition(Window.GetWidth() / 2 - s / 2, Window.GetHeight() / 2 - s / 2, 1);
+# The sun rises while the laptop starts. The pictures come from system/boot/draw.cjs, on a page of 1600 by 900 that covers the screen.
+W = Window.GetWidth(); H = Window.GetHeight();
+k = W / 1600; if (H / 900 > k) k = H / 900;
+ox = (W - 1600 * k) / 2; oy = (H - 900 * k) / 2;
+Window.SetBackgroundTopColor(0.03, 0.04, 0.17);
+Window.SetBackgroundBottomColor(0.36, 0.2, 0.53);
+
+fun put(name, x, y, w, h, z) {
+  s.img = Image(name + ".png").Scale(w * k, h * k);
+  s.sprite = Sprite(s.img);
+  s.sprite.SetPosition(ox + x * k, oy + y * k, z);
+  return s;
+}
+
+night = put("night", 0, 0, 1600, 900, 1);
+day = put("day", 0, 0, 1600, 900, 2); day.sprite.SetOpacity(0);
+sun = put("sun", 0, 900, 300, 300, 3);
+dunes = put("dunes", 0, 0, 1600, 900, 4);
+tile = put("tile", 682, 270, 236, 236, 5); tile.sprite.SetOpacity(0);
+L[0] = put("i", 682, -300, 236, 236, 6);
+L[1] = put("c", 682, -300, 236, 236, 6);
+L[2] = put("h", 682, -300, 236, 236, 6);
+L[3] = put("u", 682, -300, 236, 236, 6);
+track = put("track", 530, 546, 540, 14, 5);
+fill = Image("fill.png"); bar = Sprite(); bar.SetPosition(ox + 530 * k, oy + 546 * k, 6);
+for (i = 0; i < 5; i++) { T[i] = put("say" + i, 480, 578, 640, 44, 6); T[i].sprite.SetOpacity(0); }
+
+t = 0;       # pictures shown so far, 50 in a second
+goal = 0;    # how far the start really is, 0 to 1
+at = 0;      # how far the sun is: it follows goal, so it never jumps
+steps = 0;   # things the system has told us it started
+shown = -1;
+
+# A block falls, goes a little too far, and settles.
+fun fall(x) {
+  if (x <= 0) return 0;
+  if (x >= 1) return 1;
+  x = x - 1;
+  return 1 + 2.7 * x * x * x + 1.7 * x * x;
+}
+
+fun tick() {
+  t++;
+  for (i = 0; i < 4; i++) L[i].sprite.SetY(oy + (-300 + 570 * fall((t - 6 - i * 8) / 30)) * k);
+  a = (t - 52) / 16; if (a < 0) a = 0; if (a > 1) a = 1;
+  tile.sprite.SetOpacity(a);
+  at = at + (goal - at) * 0.06;
+  if (at > 0.999) at = 1;
+  day.sprite.SetOpacity(at);
+  sun.sprite.SetPosition(ox + (74 + 960 * at) * k, oy + (534 - 486 * Math.Sin(at * 1.5708)) * k, 3);
+  w = Math.Int(540 * at * k); if (w < 1) w = 1;
+  if (w != wide) { bar.SetImage(fill.Scale(w, 14 * k)); wide = w; }
+  n = Math.Int(at * 4.6); if (n > 4) n = 4;
+  if (n != shown) { if (shown >= 0) T[shown].sprite.SetOpacity(0); T[n].sprite.SetOpacity(1); shown = n; }
+}
+Plymouth.SetRefreshFunction(tick);
+
+# The system names every part it starts. A start has about 52 of them.
+fun told(what) { steps++; g = steps / 54; if (g > 0.97) g = 0.97; if (g > goal) goal = g; }
+Plymouth.SetUpdateStatusFunction(told);
+
+# Between two names the sun creeps on, slower and slower, so it never stands still and never arrives too early.
+fun later(time, progress) { g = 0.9 * time / (time + 22); if (g > goal) goal = g; }
+Plymouth.SetBootProgressFunction(later);
+
+fun done() { goal = 1; at = 1; tick(); }
+Plymouth.SetQuitFunction(done);

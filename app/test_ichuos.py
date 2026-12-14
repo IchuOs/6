@@ -237,10 +237,10 @@ class Case(unittest.TestCase):
 
 class FakeLaptop:
     def __init__(self):
-        self.did = []
+        self.did, self.stick = [], False
 
     def __getattr__(self, name):
-        return lambda *a: (self.did.append((name, *a)), {"networks": [], "addresses": ["192.168.1.9"], "zones": ["Europe/Paris"], "join": "", "status": {"battery": None}}.get(name, True))[1]
+        return lambda *a, **k: (self.did.append((name, *a, *k.values())), {"live": self.stick, "installer": {"ok": True}, "about": {"memory": 1}, "check": {"ok": True, "say": "fine"}, "networks": [], "addresses": ["192.168.1.9"], "zones": ["Europe/Paris"], "join": "", "status": {"battery": None}}.get(name, True))[1]
 
 
 class LaptopCase(Case):
@@ -311,6 +311,34 @@ class LaptopCase(Case):
             self.assertEqual(self.send("/app/dino", self.APP | {bad: b"x"}, code)[0], 409, bad)
         self.assertEqual(self.send("/app/dino", {"app.json": b"{}"}, code)[0], 409)
         self.assertFalse((self.dir2 / "new" / "dino").exists())
+
+    def test_only_a_stick_has_an_installer_and_only_the_parent_starts_it(self):
+        go = {"do": "go", "drive": "nvme0n1", "mark": "abc"}
+        for d in ({"do": "look"}, {"do": "state"}, go):
+            self.assertEqual(self.post("/api/install", d)[0], 404)
+        self.assertNotIn("installer", [x[0] for x in self.lap.did])
+        self.lap.stick = True
+        self.assertEqual(self.post("/api/install", {"do": "look"})[0], 200)
+        self.assertEqual(self.post("/api/install", go)[0], 401)  # a new stick has no PIN yet, so it asks a sum first
+        a = self.post("/api/install", {"do": "ask"})[1]
+        self.assertEqual(self.post("/api/install", {"do": "sum", "is": a["a"] * a["b"] + 1})[0], 403)
+        self.assertEqual(self.post("/api/install", go)[0], 401)
+        self.post("/api/install", {"do": "ask"})
+        a = self.post("/api/install", {"do": "ask"})[1]
+        self.assertEqual(self.post("/api/install", {"do": "sum", "is": a["a"] * a["b"]})[0], 200)
+        self.assertEqual(self.post("/api/install", go)[0], 200)
+        self.assertEqual(self.lap.did[-1], ("installer", "go", "nvme0n1", "abc"))
+        self.setup_pin()
+        self.assertEqual(self.post("/api/install", go)[0], 401)
+        self.assertEqual(self.post("/api/install", {"do": "state"})[0], 200)
+        self.post("/api/unlock", {"pin": "2580"})
+        self.assertEqual(self.post("/api/install", go)[0], 200)
+        self.assertEqual(self.post("/api/install", {"do": "go", "drive": 1})[0], 400)
+        self.assertEqual(self.post("/api/install", go, Origin="http://evil.example")[0], 403)
+
+    def test_about(self):
+        d = json.loads(self.call("GET", "/api/about")[1])
+        self.assertEqual((d["memory"], d["os"], d["system"], d["new"]), (1, ichuos.OS, 3, None))
 
     def test_update_waits_for_the_parent(self):
         self.unlock()

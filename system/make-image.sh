@@ -32,7 +32,7 @@ mcopy -i $T/esp /usr/lib/grub/x86_64-efi-signed/grubx64.efi.signed ::/EFI/BOOT/g
 mcopy -i $T/esp $T/grub.cfg ::/EFI/debian/grub.cfg
 mcopy -i $T/esp $R/opt/vmlinuz $R/opt/initrd.img ::/ichuos/
 echo ichuos > $T/mark; mcopy -i $T/esp $T/mark ::/ichuos/$ROOT
-truncate -s ${D}M $T/data.ext4; mkfs.ext4 -q -L ichuos-data $T/data.ext4
+truncate -s ${D}M $T/data.ext4; mkfs.ext4 -q -L ichuos-new $T/data.ext4
 
 I=$O/ichuos.img; truncate -s $((E + S + D + 2))M $I
 sfdisk -q $I <<P
@@ -44,5 +44,5 @@ size=${D}MiB, type=L, uuid=$DATA, name=ichuos-data
 P
 put() { dd if="$1" of=$I bs=1M seek="$2" conv=notrunc,sparse status=none; }
 put $T/esp 1; put $T/root.sqfs $((1 + E)); put $T/data.ext4 $((1 + E + S))
-cp $R/opt/vmlinuz $R/opt/initrd.img $O/; echo "$LINE" > $O/cmdline
+cp $R/opt/vmlinuz $R/opt/initrd.img $R/opt/ichuos/version $O/; echo "$LINE" > $O/cmdline
 sfdisk -l $I; ls -lh $O

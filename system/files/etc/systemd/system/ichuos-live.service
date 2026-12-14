@@ -1,0 +1,9 @@
+[Unit]
+Description=Does IchuOs run from a stick?
+Before=ichuos-install.service ichuos.service
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/opt/ichuos/bin/live
+[Install]
+WantedBy=multi-user.target

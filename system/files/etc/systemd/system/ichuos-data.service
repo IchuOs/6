@@ -1,7 +1,7 @@
 [Unit]
 Description=Places IchuOs keeps things
 RequiresMountsFor=/data
-Before=NetworkManager.service ichuos.service systemd-timesyncd.service
+Before=NetworkManager.service ichuos.service
 [Service]
 Type=oneshot
 RemainAfterExit=yes

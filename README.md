@@ -4,7 +4,7 @@
 
 <br><br>
 
-![IchuOs](https://img.shields.io/badge/IchuOs-6.1-f0343c?style=for-the-badge)
+![IchuOs](https://img.shields.io/badge/IchuOs-6.2-f0343c?style=for-the-badge)
 ![Ages](https://img.shields.io/badge/ages-5_to_8-ffd23f?style=for-the-badge&labelColor=1b1238)
 ![Apps](https://img.shields.io/badge/apps-43_in_the_store-1c5fe0?style=for-the-badge&labelColor=1b1238)
 ![No ads](https://img.shields.io/badge/adverts-none-15915c?style=for-the-badge&labelColor=1b1238)
@@ -12,17 +12,26 @@
 
 **Games that teach, a clock that says "quarter past", a browser that opens only what you allow,<br>and a calm end to play time. You decide everything from one page.**
 
-[**Try it on Windows**](#-try-it-in-ten-minutes) · [**Install it on a laptop**](https://github.com/IchuOs/6/wiki/Install-on-a-computer) · [**Guide for parents**](https://github.com/IchuOs/6/wiki/Guide-for-parents) · [**AppStore**](https://github.com/IchuOs/AppStore) · [**Wiki**](https://github.com/IchuOs/6/wiki)
+[**Try it on Windows**](#-try-it-in-ten-minutes) · [**Install it on a laptop**](docs/wiki/Install-on-a-computer.md) · [**Guide for parents**](docs/wiki/Guide-for-parents.md) · [**AppStore**](https://github.com/IchuOs/AppStore) · [**All guides**](docs/wiki/Home.md)
 
 </div>
 
 <br>
 
+## 🌅 It starts with a sunrise
+
+<div align="center"><img src="docs/images/start.gif" alt="Blocks fall, the sun rises, IchuOs opens" width="720"></div>
+
+The sun is the progress bar. It rises exactly as far as the computer is.
+
+## 📸 Have a look
+
 | | |
 |:---:|:---:|
-| <img src="docs/images/home.jpg" alt="Home screen"><br>**Home.** A robot friend, play time as a setting sun, and what to practice next | <img src="docs/images/all-apps.jpg" alt="All apps"><br>**All apps.** Six tidy boxes, like on an iPad |
+| <img src="docs/images/home.jpg" alt="Home screen"><br>**Home.** A robot friend, play time as a setting sun, and what to practice next | <img src="docs/images/controls.jpg" alt="Controls"><br>**Controls.** Wi-Fi, camera, brightness, sound, sleep and off, in one panel |
+| <img src="docs/images/all-apps.jpg" alt="All apps"><br>**All apps.** Six tidy boxes, like on an iPad | <img src="docs/images/appstore.jpg" alt="AppStore"><br>**AppStore.** Free, checked, and it works offline once fetched |
 | <img src="docs/images/clock.jpg" alt="Clock"><br>**Clock.** "Five fifteen", "quarter past 5", "15 after 5": every way to say it | <img src="docs/images/robo-coder.jpg" alt="Robo Coder"><br>**Robo Coder.** First steps in coding, with arrows |
-| <img src="docs/images/learning.jpg" alt="Learning page"><br>**Learning.** What went well, what needs practice | <img src="docs/images/appstore.jpg" alt="AppStore"><br>**AppStore.** Free, checked, and it works offline once fetched |
+| <img src="docs/images/learning.jpg" alt="Learning page"><br>**Learning.** What went well, what needs practice | <img src="docs/images/about.jpg" alt="About"><br>**About.** What is inside the laptop, and a test for every part |
 
 ## 🌈 What a child gets
 
@@ -40,6 +49,16 @@
 - **Privacy.** No accounts, no adverts, no tracking. What your child does stays on your computer. An AI helper for questions exists, but it is off until you switch it on, and it never gets your child's name.
 - **Your phone as a remote.** See the time left, give ten more minutes or say dinner is ready, over your own Wi-Fi.
 
+## 📚 Guides
+
+| Start | For parents | Make |
+|---|---|---|
+| [Try it on Windows](docs/wiki/Try-it-on-Windows.md) | [Guide for parents](docs/wiki/Guide-for-parents.md) | [Make an app](docs/wiki/Make-an-app.md) |
+| [**From Windows to IchuOs**](docs/wiki/Install-on-a-computer.md) | [Controls and About](docs/wiki/Controls-and-About.md) | [For developers](docs/wiki/For-developers.md) |
+| [Make a USB stick](docs/wiki/Make-a-USB-stick.md) | [Apps and the AppStore](docs/wiki/Apps-and-the-AppStore.md) | [AGENTS.md](AGENTS.md) |
+| [First start](docs/wiki/First-start.md) | [Safety and privacy](docs/wiki/Safety-and-privacy.md) | [Versions and updates](docs/wiki/Versions-and-updates.md) |
+| | [Help](docs/wiki/Help.md) | |
+
 ## 🚀 Try it in ten minutes
 
 Your Windows stays exactly as it is.
@@ -52,26 +71,29 @@ Your Windows stays exactly as it is.
 3. Double-click **Start IchuOs**. The first time takes a few minutes.
 4. Type your child's name and choose a PIN. That PIN opens **Parents**.
 
-`F11` fills the screen. **Stop IchuOs** stops it, and everything is kept. More in [Try it on Windows](https://github.com/IchuOs/6/wiki/Try-it-on-Windows).
+`F11` fills the screen. **Stop IchuOs** stops it, and everything is kept. More in [Try it on Windows](docs/wiki/Try-it-on-Windows.md).
 
 ## 💻 Make it the whole computer
 
-IchuOs can also be the only thing on a laptop: switch it on, and it is there. It can run from a USB stick without touching Windows, or take Windows' place.
+Turn an old laptop into an IchuOs computer. It works on a laptop with Windows, and on one with **no system at all**.
+
+| 1. Make the stick | 2. Start the laptop from it | 3. Try it, or install |
+|:---:|:---:|:---:|
+| <img src="docs/images/stick-4.jpg" alt="The stick fills with blocks"> | <img src="docs/images/stick-5.jpg" alt="Which key to press"> | <img src="docs/images/install-1.jpg" alt="Shall we make this an IchuOs computer?"> |
+| On a Windows PC, double-click **Make a stick** and plug in a USB stick of 16 GB or more | Plug it in, switch on and tap `F12` (Lenovo, Dell, Acer), `F9` (HP) or `Esc` (Asus) | **Try it first** changes nothing. **Install IchuOs** takes the place of Windows, in about 5 minutes |
+
+### 👉 [The whole guide, from Windows to IchuOs](docs/wiki/Install-on-a-computer.md)
+
+With how to save your files, how to get back to Windows, and what to do when something does not work.
 
 > [!IMPORTANT]
-> This part is new. The system starts and works in a pretend laptop, but has **not been tried on many real computers yet**. Start with the USB stick. Replacing Windows erases everything on that computer.
+> The laptop part is young. Starting, installing over Windows or on an empty drive, sleep, restart and off were all tested in a **pretend laptop**, with Secure Boot on. Very few real laptops have tried it, if any. Try it from the stick before you install: **installing erases everything on that laptop.**
 
-| | What happens to Windows | Guide |
-|---|---|---|
-| 🧪 **Pretend laptop** | Nothing | Double-click **Try the laptop** |
-| 🔌 **USB stick** | Nothing. Pull out the stick and Windows is back | [Make a USB stick](https://github.com/IchuOs/6/wiki/Make-a-USB-stick) |
-| 💾 **Installed** | It is **erased** | [Install on a computer](https://github.com/IchuOs/6/wiki/Install-on-a-computer) |
-
-It needs a 64-bit Intel or AMD computer with UEFI (nearly every PC since 2013) and 4 GB of memory. Secure Boot can stay on.
+Needs a 64-bit Intel or AMD computer with UEFI (nearly every PC since 2013), 4 GB of memory and 8 GB of storage. Just curious? Double-click **Try the laptop** and a pretend one opens in your web browser.
 
 ## 🧩 Apps
 
-All apps live in the [IchuOs AppStore](https://github.com/IchuOs/AppStore), and IchuOs fetches them from there. Each app runs in a locked box without internet, and every download is checked against a digital seal. Want your own? Open this folder in [Claude Code](https://claude.com/claude-code) and type `/new-app` with your idea, or read [Make an app](https://github.com/IchuOs/6/wiki/Make-an-app).
+All apps live in the [IchuOs AppStore](https://github.com/IchuOs/AppStore), and IchuOs fetches them from there. Each app runs in a locked box without internet, and every download is checked against a digital seal. Want your own? Open this folder in [Claude Code](https://claude.com/claude-code) and type `/new-app` with your idea, or read [Make an app](docs/wiki/Make-an-app.md).
 
 ## 🗂️ What is in this repository
 
@@ -79,14 +101,15 @@ All apps live in the [IchuOs AppStore](https://github.com/IchuOs/AppStore), and 
 |---|---|
 | [`app/`](app) | IchuOs itself: a small Python server and the screens, in plain JavaScript |
 | [`shell/`](shell) | The window. Electron now, made so another engine can take its place |
-| [`system/`](system) | The bootable system for a laptop, and the pretend laptop to test it |
+| [`system/`](system) | The bootable system for a laptop, its start screen and installer, and the pretend laptop to test it |
+| [`stick/`](stick) | The stick maker for Windows |
 | [`design/`](design) | The first designs, the logo, and the list of ideas |
-| [`docs/wiki/`](docs/wiki) | The wiki, so changes to it can be reviewed here |
+| [`docs/wiki/`](docs/wiki) | All the guides |
 | [`AGENTS.md`](AGENTS.md) | How people and AI agents work on IchuOs |
 
 ## 🔢 Versions
 
-IchuOs 6 is for children of about six. Each app has its own version, and a computer on IchuOs 6 keeps its apps when IchuOs 7 comes. See [Versions and updates](https://github.com/IchuOs/6/wiki/Versions-and-updates).
+IchuOs 6 is for children of about six. Each app has its own version, and a computer on IchuOs 6 keeps its apps when IchuOs 7 comes. See [Versions and updates](docs/wiki/Versions-and-updates.md).
 
 ## 🤝 Help
 

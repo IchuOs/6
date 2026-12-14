@@ -1,20 +1,21 @@
 ### IchuOs 6
 
-[[Home]]
+[Home](Home.md)
 
 **Start**
-- [[Try it on Windows]]
-- [[Make a USB stick]]
-- [[Install on a computer]]
-- [[First start]]
+- [Try it on Windows](Try-it-on-Windows.md)
+- [Make a USB stick](Make-a-USB-stick.md)
+- [Install on a computer](Install-on-a-computer.md)
+- [First start](First-start.md)
 
 **For parents**
-- [[Guide for parents]]
-- [[Apps and the AppStore]]
-- [[Safety and privacy]]
-- [[Versions and updates]]
-- [[Help]]
+- [Controls and About](Controls-and-About.md)
+- [Guide for parents](Guide-for-parents.md)
+- [Apps and the AppStore](Apps-and-the-AppStore.md)
+- [Safety and privacy](Safety-and-privacy.md)
+- [Versions and updates](Versions-and-updates.md)
+- [Help](Help.md)
 
 **Make**
-- [[Make an app]]
-- [[For developers]]
+- [Make an app](Make-an-app.md)
+- [For developers](For-developers.md)

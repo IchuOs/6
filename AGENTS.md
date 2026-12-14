@@ -15,7 +15,8 @@ agents alike. `CLAUDE.md` points here.
 | `app/web/kit/`, `app/starter/` | Copies from the AppStore repository. **Never edit them here**: change them there, then `node shell/bring.mjs` | |
 | `shell/` | The window, and the rules for what a website may load | `shell/README.md` |
 | `system/` | The bootable system and the pretend laptop | `system/Dockerfile` |
-| `docs/wiki/` | The wiki. `node docs/wiki.mjs` sends it to GitHub | |
+| `stick/` | The stick maker for Windows. `write.mjs` is the only thing here that writes to a drive | `stick/main.cjs` |
+| `docs/wiki/` | The guides, read right here on GitHub. `node docs/wiki.mjs` also sends them to the Wiki tab | |
 
 Apps are in their own repository, https://github.com/IchuOs/AppStore. Clone it as `AppStore/` inside this folder; git ignores it here.
 
@@ -43,6 +44,7 @@ Use American English. Look at your work as a picture, at 1366x768 and 768x1366, 
 python -m unittest discover -s app -p "test_*.py"     the server, the AppStore and the laptop (needs: pip install anthropic==2.20.0, Node.js, AppStore/)
 node --test app/test_rules.mjs                        play time
 node shell/contract/test.mjs                          the window: what may open and what may not
+node --test stick/test.mjs                            the stick maker, without a stick
 node shell/try-app.mjs <app> [steps]                  play an app in the real window, with throwaway data and pictures
 ```
 

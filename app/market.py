@@ -77,7 +77,7 @@ def fetch(address, most):
 
 class Market:
     def __init__(self, store, shelf, home=HOME, key=KEY, get=fetch, system=OS, clock=time.time, box=None):
-        self.store, self.shelf, self.home, self.key, self.get, self.system, self.clock = store, shelf, home, key, get, system, clock
+        self.store, self.shelf, self.home, self.key, self.get, self.system_now, self.clock = store, shelf, home, key, get, system, clock
         self.file, self.busy = store.path.parent / "market.json", threading.Lock()
         self.list, self.looked = {"serial": 0, "apps": []}, 0.0
         self.box = pathlib.Path(box or pathlib.Path(__file__).parent / "starter")  # a small part of the store that came with IchuOs
@@ -125,7 +125,7 @@ class Market:
     def best(self, app):
         """The newest version that runs on this IchuOs."""
         for v in app["versions"]:
-            if parts(v["needs"]) <= parts(self.system) and all(u in USES for u in v["uses"]):
+            if parts(v["needs"]) <= parts(self.system_now) and all(u in USES for u in v["uses"]):
                 return v
         return None
 
@@ -134,6 +134,20 @@ class Market:
         off = self.store.data.get("declined", {})
         return [{k: a[k] for k in ("id", "name", "about", "group", "skills", "colors", "new")} | {"version": v["version"], "size": v["size"]}
                 for a in self.list["apps"] if a["id"] not in off and (v := self.best(a))]
+
+    def system(self, build):
+        """A newer IchuOs in the sealed list, or None. build is the one that runs now, 0 when this is not a laptop."""
+        s = self.list.get("ichuos")
+        return {k: s[k] for k in ("version", "build", "size", "new")} if s and (s["build"] > build if build else parts(s["version"]) > parts(self.system_now)) else None
+
+    def fetch_system(self, build):
+        s = self.list.get("ichuos")
+        if not s or s["build"] <= build:
+            raise Broken("there is no newer IchuOs")
+        raw = self.get(self.home + s["file"], MAX_APP)
+        if len(raw) != s["size"] or hashlib.sha256(raw).hexdigest() != s["sha256"]:
+            raise Broken("it did not arrive in one piece")
+        return raw
 
     def icon(self, name):
         return next((a["icon"].encode() for a in self.list["apps"] if a["id"] == name), None)

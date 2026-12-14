@@ -31,3 +31,5 @@ python app/ichuos.py --port 4781 --data app/data/dev
 ```
 
 Then open http://localhost:4781. Never test on port 4780: that is the family's.
+
+[Home](Home.md) · [Guide for parents](Guide-for-parents.md) · [Help](Help.md)
