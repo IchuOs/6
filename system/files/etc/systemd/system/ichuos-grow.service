@@ -1,0 +1,11 @@
+[Unit]
+Description=Give IchuOs the whole disk it started from
+DefaultDependencies=no
+After=systemd-udevd.service systemd-udev-trigger.service
+Before=data.mount
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=-/opt/ichuos/bin/grow
+[Install]
+WantedBy=local-fs.target

@@ -1,0 +1,7 @@
+[Plymouth Theme]
+Name=IchuOs
+Description=The IchuOs logo
+ModuleName=script
+[script]
+ImageDir=/usr/share/plymouth/themes/ichuos
+ScriptFile=/usr/share/plymouth/themes/ichuos/ichuos.script

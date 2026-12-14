@@ -1,0 +1,29 @@
+
+/* Touch and tablet mode */
+:root{--kb:0px}html,body{overscroll-behavior:none}
+#app{bottom:max(0px,var(--kb) - 30px);transition:clip-path .55s cubic-bezier(.6,0,.2,1),visibility 0s .55s,bottom .25s}#app.on{transition:clip-path .65s cubic-bezier(.5,0,.2,1),bottom .25s}
+#two{padding-bottom:calc(var(--kb) + 12px)}#toast{bottom:calc(28px + var(--kb))}
+#board{position:fixed;z-index:11;inset:auto 0 0;padding:12px 10px max(12px,env(safe-area-inset-bottom));background:#dcd3f3;box-shadow:0 -18px 50px #140c3347;border-radius:30px 30px 0 0;transform:translateY(110%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.9,.3,1),visibility 0s .28s;touch-action:none;color:var(--ink)}
+#board.on{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.2,.9,.3,1)}
+.rows{display:grid;gap:8px;max-width:980px;margin:auto}.rows>div{display:flex;gap:7px}.rows .in{padding-inline:4.6%}
+.rows button{flex:1 1 0;min-width:0;height:clamp(48px,8vh,64px);border-radius:15px;background:#fff;font-size:23px;font-weight:500;display:grid;place-items:center;box-shadow:0 2px 0 #b9aedd;touch-action:none}
+.rows button:active{background:#c9bdec;transform:scale(.95)}.rows .fn{background:#c9bdec;font-size:17px;font-weight:600;flex-grow:1.3}.rows .wide{flex-grow:1.6}.rows .space{flex-grow:4.5;font-size:16px;color:#544a78}.rows .go{background:#1c5fe0;color:#fff;font-size:18px;font-weight:600;flex-grow:2;box-shadow:0 2px 0 #12429f}.rows .lit{background:var(--ink);color:#fff}
+.rows svg{width:25px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.maze svg{touch-action:none}
+.row3>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,60px)}.row3 .set{padding-bottom:0}
+@media(max-width:760px){.row3>div{grid-template-columns:minmax(0,1fr)}}
+/* No hover on a touchscreen: nothing sticks after a tap, and values that show on hover are always shown */
+@media(hover:none){.key:hover:not(.no):not(.yes),.spots button:hover{transform:none}.pt .v,.bars em{opacity:1!important}}
+@media(pointer:coarse){.pill,.seg button,.dd,.acts button{min-height:50px}}
+input[type=range]{min-height:48px}
+/* The laptop turned on its side: its own layout, not a squeezed one */
+@media(orientation:portrait) and (min-width:621px){
+ #time{font-size:clamp(130px,23vw,190px)}#greet{font-size:30px}#date{font-size:22px}
+ .dock{display:flex;flex-wrap:wrap;justify-content:center;max-width:680px;gap:18px 0;padding:24px 14px 20px}.dock .icon{width:20%}.dock .icon i{width:92px}.dock .icon b{font-size:17px}
+ #bud{height:min(100%,46vw)}
+ .arena{max-width:700px;height:min(100%,1080px)}.arena .key{min-height:130px}.eq .rods{scale:1.25;margin-block:34px}.eq .cap{font-size:18px}
+ .arena.side{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:center;justify-items:center;gap:40px}.arena.side .face{width:min(100%,620px)}.arena.side .told{width:100%}
+ .arena.cal{height:min(100%,900px)}
+ .paint{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto;align-content:center;gap:30px}.paint .card{aspect-ratio:4/3;height:auto;width:100%}.paint:has(canvas) .card{aspect-ratio:3/4}.paint .tins{grid-template-columns:repeat(8,minmax(0,1fr));width:100%;gap:14px}
+ .see article{grid-template-columns:46px minmax(0,1fr)}.see .pill{grid-column:2;justify-self:start}
+}

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IchuOs</title>
+<style>
+:root{--ink:#1b1238}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(170deg,#2cc3cb,#0b6f8a);color:var(--ink);font:500 17px/1.4 system-ui,sans-serif;padding:20px 16px 40px;display:grid;gap:14px;align-content:start;max-width:480px;margin:auto}
+html{background:#0b6f8a}h1{margin:0;color:#fff;font-size:24px}section{background:#fff;border-radius:28px;padding:20px;display:grid;gap:14px}.big{text-align:center}.big b{font-size:76px;line-height:1;display:block;font-weight:800;letter-spacing:-.04em}.big p{margin:6px 0 0;color:#544a78}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}button{font:700 17px system-ui,sans-serif;min-height:60px;border:0;border-radius:20px;background:#ece7f6;color:var(--ink)}button.go{background:#15915c;color:#fff}button.on{background:var(--ink);color:#fff}button:active{transform:scale(.97)}button:disabled{opacity:.45}
+input{font:inherit;border:2px solid #d5cdea;border-radius:18px;min-height:56px;padding:0 16px;width:100%}h2{margin:0;font-size:19px}#st{color:#fff;min-height:1.5em;margin:0;text-align:center}
+</style></head><body>
+<h1>IchuOs</h1><section class="big"><div><b id="left">…</b><p id="how">Looking for IchuOs</p></div><div class="two"><button data-do="less">10 min less</button><button data-do="more" class="go">10 min more</button><button data-do="pause" id="pause">Pause</button><button data-do="bed" id="bed">Bedtime</button></div></section>
+<section><h2>Send a message</h2><div class="two"><button data-say="Dinner is ready!">Dinner is ready!</button><button data-say="Time to go. Shoes on!">Shoes on!</button><button data-say="Please come to me.">Come to me</button><button data-say="I love you!">I love you!</button></div><form><input id="t" maxlength="80" placeholder="Or write your own" aria-label="Your message" autocomplete="off"></form><p id="seen" style="margin:0;color:#544a78"></p></section><p id="st" role="status"></p>
+<script>{
+const $=s=>document.querySelector(s),key=location.hash.slice(1);
+/* SHA-256, because browsers only offer theirs on https pages. */
+const K=[],H0=[];{let n=2;const f=x=>(x-Math.floor(x))*2**32|0;while(K.length<64){let p=1;for(let i=2;i*i<=n;i++)if(n%i===0)p=0;if(p){if(H0.length<8)H0.push(f(Math.sqrt(n)));K.push(f(Math.cbrt(n)))}n++}}
+const sha=b=>{const l=b.length,m=new Uint8Array(((l+8>>6)+1)*64);m.set(b);m[l]=128;new DataView(m.buffer).setUint32(m.length-4,l*8);const H=[...H0],w=new Int32Array(64),r=(x,n)=>x>>>n|x<<32-n;for(let o=0;o<m.length;o+=64){const v=new DataView(m.buffer,o,64);for(let i=0;i<64;i++)w[i]=i<16?v.getInt32(i*4):(r(w[i-2],17)^r(w[i-2],19)^w[i-2]>>>10)+w[i-7]+(r(w[i-15],7)^r(w[i-15],18)^w[i-15]>>>3)+w[i-16]|0;let[a,b,c,d,e,f,g,h]=H;for(let i=0;i<64;i++){const t=h+(r(e,6)^r(e,11)^r(e,25))+(e&f^~e&g)+K[i]+w[i]|0,u=(r(a,2)^r(a,13)^r(a,22))+(a&b^a&c^b&c)|0;h=g;g=f;f=e;e=d+t|0;d=c;c=b;b=a;a=t+u|0}[a,b,c,d,e,f,g,h].forEach((x,i)=>{H[i]=H[i]+x|0})}const o=new Uint8Array(32),d=new DataView(o.buffer);H.forEach((x,i)=>d.setInt32(i*4,x));return o};
+const enc=s=>new TextEncoder().encode(s),cat=(a,b)=>{const c=new Uint8Array(a.length+b.length);c.set(a);c.set(b,a.length);return c},hmac=(k,t)=>{const p=new Uint8Array(64);p.set(enc(k));return[...sha(cat(p.map(x=>x^92),sha(cat(p.map(x=>x^54),enc(t)))))].map(x=>x.toString(16).padStart(2,'0')).join('')};
+let busy=false;
+async function ask(d){
+ const{ticket}=await(await fetch('/ticket')).json(),body=JSON.stringify(d),r=await fetch('/do',{method:'POST',headers:{'X-Ticket':ticket,'X-Seal':hmac(key,ticket+'\n'+body)},body}),j=await r.json();
+ if(!r.ok)throw Error(j.error);show(j);
+}
+function show(j){
+ $('#left').textContent=j.here?j.left:'–';$('#how').textContent=!j.here?'IchuOs is not open right now':j.bed?'Asleep until tomorrow':j.paused?'Play is paused':`${j.left===1?'minute':'minutes'} left${j.app?`. Playing ${j.app}`:''}`;
+ const p=$('#pause'),b=$('#bed');p.textContent=j.paused?'Resume':'Pause';p.dataset.do=j.paused?'resume':'pause';p.classList.toggle('on',j.paused);b.textContent=j.bed?'Wake up':'Bedtime';b.dataset.do=j.bed?'wake':'bed';b.classList.toggle('on',j.bed);
+ $('#seen').textContent=j.note?`“${j.note.text}” ${j.note.seen?'was seen.':'is on the screen.'}`:'';
+ document.querySelectorAll('button').forEach(x=>{x.disabled=!j.here});$('#st').textContent='';
+}
+const tell=e=>{$('#st').textContent=e.message.includes('fetch')||e.name==='TypeError'?'Not connected. Is your phone on the home Wi-Fi?':e.message};
+async function go(d){if(busy)return;busy=true;try{await ask(d)}catch(e){tell(e)}busy=false}
+document.body.onclick=e=>{const b=e.target.closest('button');if(!b)return;navigator.vibrate?.(10);go(b.dataset.say?{do:'say',text:b.dataset.say}:{do:b.dataset.do})};
+$('form').onsubmit=e=>{e.preventDefault();const t=$('#t').value.trim();if(t){go({do:'say',text:t});$('#t').value=''}};
+if(!key)tell(Error('Scan the picture in Parents again.'));else{go({do:'look'});setInterval(()=>document.hidden||go({do:'look'}),4000)}
+}</script></body></html>

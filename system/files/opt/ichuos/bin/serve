@@ -1,0 +1,8 @@
+#!/bin/sh
+d=$(/opt/ichuos/bin/which)
+if [ "$d" != /opt/ichuos ]; then
+  echo $(( $(cat /data/update/tries 2>/dev/null || echo 0) + 1 )) > /data/update/tries
+  # Still answering after 20 seconds: this update is good.
+  (sleep 20; python3 -c 'import urllib.request as u; u.urlopen("http://localhost:4780/api/health", timeout=5)' && echo 0 > /data/update/tries) &
+fi
+exec python3 "$d/app/ichuos.py" --data /data/ichuos --apps /data/waiting --laptop

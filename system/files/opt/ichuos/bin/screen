@@ -1,0 +1,4 @@
+#!/bin/sh
+# A pretend laptop has no graphics chip. The usual stand-in shows pictures before they are finished, so draw in the simplest way there.
+systemd-detect-virt -q && export WLR_RENDERER=pixman
+exec /usr/bin/cage -d -- /opt/ichuos/bin/window

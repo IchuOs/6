@@ -1,0 +1,7 @@
+#!/bin/sh
+# Runs inside the screen: turning, sleeping when nobody is there, and the IchuOs window.
+export ICHUOS_KIOSK=1 ICHUOS_DATA_DIR=/data/window
+python3 /opt/ichuos/bin/turn &
+systemd-detect-virt -q || swayidle -w timeout 600 'systemctl suspend' &
+d=$(/opt/ichuos/bin/which)/window; [ -f "$d/main.js" ] || d=/opt/ichuos/window
+exec /opt/ichuos/electron/electron "$d" --ozone-platform=wayland --enable-speech-dispatcher --touch-events=enabled --password-store=basic

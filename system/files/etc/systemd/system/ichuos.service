@@ -1,0 +1,14 @@
+[Unit]
+Description=IchuOs
+After=ichuos-data.service dbus.service user@1000.service
+Requires=ichuos-data.service
+Wants=user@1000.service
+[Service]
+User=ichu
+Environment=HOME=/data/ichuos XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/ichuos/bin/serve
+Restart=always
+RestartSec=1
+NoNewPrivileges=yes
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,10 @@
+[Unit]
+Description=Places IchuOs keeps things
+RequiresMountsFor=/data
+Before=NetworkManager.service ichuos.service systemd-timesyncd.service
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/opt/ichuos/bin/places
+[Install]
+WantedBy=multi-user.target NetworkManager.service

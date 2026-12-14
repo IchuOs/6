@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>IchuOs laptop (pretend)</title>
+<style>html,body{margin:0;height:100%;background:#15102b;color:#d9d2f3;font:15px system-ui,sans-serif;overflow:hidden}#s{height:calc(100% - 34px)}p{margin:0;height:34px;display:flex;align-items:center;justify-content:center;gap:18px}button{font:inherit;color:#fff;background:#34276a;border:0;border-radius:99px;padding:4px 14px;cursor:pointer}</style>
+<p><span id="t">Starting…</span><button id="f">Full screen</button></p><div id="s"></div>
+<script type="module">
+import RFB from './core/rfb.js'
+const t = document.querySelector('#t')
+let left = true
+function go() {
+  const r = new RFB(document.querySelector('#s'), `ws://${location.host}/websockify`)
+  r.scaleViewport = true
+  r.addEventListener('connect', () => { t.textContent = 'This is a pretend laptop running the real IchuOs system.'; r.focus() })
+  r.addEventListener('disconnect', () => { t.textContent = 'The laptop is off. Waiting for it to start…'; setTimeout(go, 1500) })
+}
+go()
+document.querySelector('#f').onclick = () => document.querySelector('#s').requestFullscreen()
+</script></html>

@@ -1,0 +1,24 @@
+# Versions and updates
+
+## Three kinds of versions
+
+| | Example | Changes when |
+|---|---|---|
+| **IchuOs** | 6.1 | It can do something new. 6 is for children of about six, and 7 will come for older ones |
+| **An app** | Clock 6.1.0 | That app gets something new (6.**2**.0) or a fix (6.1.**1**) |
+| **The laptop system** | 8 | A new build is made for laptops. Just a number that counts up |
+
+Every app says which IchuOs it needs. A computer always gets the newest version that fits, so a laptop that stays on IchuOs 6 keeps working when 7 comes. Published versions never change.
+
+## How to update
+
+| | |
+|---|---|
+| **Apps** | By themselves, when there is internet and no app is open |
+| **IchuOs on Windows** | Get the new folder or `git pull`, then **Start IchuOs** |
+| **IchuOs on a laptop** | In **Parents → Laptop**, switch on **Receive from my computer**. On your PC, double-click **Send to laptop**, type the address and the code, and choose the newest IchuOs. Then press **Update now** on the laptop. If it does not start, the laptop goes back to the old one by itself |
+| **The system under it** | Write a new image to the stick or drive. **That erases progress**, so only when there is a reason |
+
+## From 6.0 to 6.1
+
+Math, Clock, Calendar, Spelling, Dot to dot, Coloring, Piano, Memory, Balloon Pop, Doodle, Robo Maze, Baby Animals and Times Two moved into the AppStore. Progress, levels, goals and limits come along, and a copy from before the move is kept.

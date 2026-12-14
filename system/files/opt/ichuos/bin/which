@@ -1,0 +1,5 @@
+#!/bin/sh
+# Prints the folder of the IchuOs version to run: an update the parent installed, or the one the laptop came with.
+# An update that did not come up three times in a row is set aside.
+u=/data/update/now
+if [ -f $u/app/ichuos.py ] && [ "$(cat /data/update/tries 2>/dev/null || echo 0)" -lt 3 ]; then echo $u; else echo /opt/ichuos; fi

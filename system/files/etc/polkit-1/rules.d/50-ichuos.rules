@@ -1,0 +1,5 @@
+// IchuOs itself may join Wi-Fi, set the clock, sleep and turn off. It asks for the parent's PIN where that matters.
+polkit.addRule(function (action, subject) {
+  if (subject.user !== "ichu") return polkit.Result.NOT_HANDLED;
+  if (/^org\.freedesktop\.(NetworkManager\.|timedate1\.set-timezone|login1\.(power-off|reboot|suspend))/.test(action.id) || action.id.indexOf("net.hadess.SensorProxy.") === 0) return polkit.Result.YES;
+});

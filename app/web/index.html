@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IchuOs</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="world" aria-hidden="true">
+  <div class="day"></div><div class="dusk"></div><div class="night"></div>
+  <svg id="stars" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMin slice" width="100%" height="100%"></svg>
+  <div id="sunball"></div>
+  <svg id="moon" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#fff3d1"/><path d="M50 4a46 46 0 0 1 0 92a60 60 0 0 0 0-92" fill="#e6cfae"/><g fill="#e0c8a6"><circle cx="34" cy="34" r="9"/><circle cx="46" cy="66" r="12"/><circle cx="22" cy="58" r="5"/></g></svg>
+  <svg id="land" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+      </svg>
+<div id="shade"></div></div>
+
+<main id="home">
+  <div class="bar">
+    <button class="logo" id="home1" aria-label="IchuOs, home"><i class="mark"><svg viewBox="0 0 200 200" aria-hidden="true"></svg></i>IchuOs</button>
+    <div class="right">
+      <button class="glass" data-open="walls" aria-label="Wallpapers"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="4" fill="#0aa5b5"/><circle cx="16.5" cy="9" r="2.2" fill="#ffd23f"/><path d="M2 16q5-7 9-3t11 0v3a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4Z" fill="#f0343c"/></svg><span class="t">Wallpapers</span></button>
+      <button class="glass" id="parents" data-open="parents" aria-label="Parents"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 11V7.500a4.5 4.5 0 0 1 9 0V11" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="4" y="10.5" width="16" height="11" rx="3.5" fill="currentColor"/></svg><span class="t">Parents</span></button>
+    </div>
+  </div>
+  <div id="pages" tabindex="-1"><section id="one" aria-label="Home">
+  <div class="mid">
+    <div class="hello">
+      <h1 id="greet">Hello!</h1>
+      <div id="time" class="num">9:41</div>
+      <p id="date"></p>
+      <div class="play"><label for="sun"><span>Play time</span><span id="left">36 min left</span></label><input id="sun" type="range" min="0" max="45" value="45" disabled></div>
+    </div>
+    <div class="pal">
+      <p id="say">Pick a game!</p>
+      <button id="bud" aria-label="Robot buddy">
+        <svg viewBox="0 0 260 330">
+          <ellipse cx="130" cy="318" rx="92" ry="12" fill="#1b1238" opacity=".28"/>
+          <path d="M92 262h28v40a12 12 0 0 1-12 12H84a10 10 0 0 1-4-18q12-6 12-14ZM168 262h-28v40a12 12 0 0 0 12 12h24a10 10 0 0 0 4-18q-12-6-12-14Z" fill="#f0343c"/>
+          <path d="M66 196q-34 14-30 52" fill="none" stroke="#dfe4f5" stroke-width="22" stroke-linecap="round"/><circle cx="36" cy="254" r="17" fill="#f0343c"/>
+          <g class="arm"><path d="M194 196q36-14 38-58" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round"/><circle cx="232" cy="130" r="18" fill="#f0343c"/></g>
+          <path d="M70 176h120q10 54-8 84q-10 18-52 18t-52-18q-18-30-8-84Z" fill="#fff"/><path d="M190 176q10 54-8 84q-10 18-52 18q40-30 40-102Z" fill="#cfd6ee"/>
+          <circle cx="126" cy="226" r="20" fill="#ffd23f"/><path d="M126 213l4 8.5 9 1-6.5 6.5 1.5 9-8-4.5-8 4.5 1.5-9-6.5-6.5 9-1Z" fill="#f0343c"/>
+          <path d="M130 34V14" stroke="#cfd6ee" stroke-width="8"/><circle cx="130" cy="12" r="11" fill="#f0343c"/>
+          <rect x="14" y="84" width="24" height="50" rx="12" fill="#f0343c"/><rect x="222" y="84" width="24" height="50" rx="12" fill="#b81637"/>
+          <rect x="26" y="30" width="208" height="156" rx="72" fill="#fff"/><path d="M162 30a72 72 0 0 1 72 72v12a72 72 0 0 1-72 72H98q96-10 96-92q0-46-32-64Z" fill="#cfd6ee"/>
+          <rect x="46" y="54" width="168" height="108" rx="50" fill="#1b1238"/><path d="M62 92q6-28 40-30" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".35"/>
+          <g id="eyes" class="eye" fill="#5ff0ee"><rect x="86" y="84" width="22" height="34" rx="11"/><rect x="152" y="84" width="22" height="34" rx="11"/><path d="M116 130q14 14 28 0" fill="none" stroke="#5ff0ee" stroke-width="7" stroke-linecap="round"/></g>
+          <g class="lid" fill="none" stroke="#5ff0ee" stroke-width="7" stroke-linecap="round"><path d="M84 102q13 11 26 0M150 102q13 11 26 0M122 132h16"/></g>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <nav class="dock" id="dock" aria-label="Apps"></nav></section>
+  <section id="two" aria-label="All apps"><div class="lib"><input id="find" type="search" placeholder="Find an app" aria-label="Find an app" autocomplete="off"><div id="groups"></div></div></section></div>
+  <div id="dots"><button aria-label="Home page" aria-pressed="true"></button><button aria-label="All apps page" aria-pressed="false"></button></div>
+  <div id="folder" role="dialog" aria-modal="true" tabindex="-1" hidden></div>
+  <div id="sleep"><h2>Time to rest</h2><p>The world is sleeping. See you tomorrow!</p><button class="glass" data-open="parents" style="color:var(--ink)">Parents</button></div>
+</main>
+
+<div id="toast" role="status"></div>
+<div id="boot" aria-hidden="true"><i class="mark"><svg viewBox="0 0 200 200" aria-hidden="true"></svg></i><p>IchuOs</p></div>
+<section id="app" aria-live="polite"><header><button class="round" id="back" aria-label="Home"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 3.200a1.6 1.6 0 0 1 2 0l8 6.800a1.6 1.6 0 0 1-1 2.800h-1V19a2 2 0 0 1-2 2h-3v-5h-4v5H7a2 2 0 0 1-2-2v-6.200H4A1.6 1.6 0 0 1 3 10Z"/></svg></button><h2 id="name"></h2><button class="round" id="again" aria-label="Hear it again" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500ZM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="score" id="score"></div><button class="round" id="gear" aria-label="Settings of this app" hidden><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.200"/><path d="M19.400 15a1.700 1.700 0 0 0 .34 1.870l.06.06a2 2 0 1 1-2.830 2.830l-.06-.06a1.700 1.700 0 0 0-2.880 1.200V21a2 2 0 1 1-4 0v-.09a1.700 1.700 0 0 0-2.880-1.200l-.06.06a2 2 0 1 1-2.830-2.830l.06-.06a1.700 1.700 0 0 0-1.200-2.880H3a2 2 0 1 1 0-4h.09a1.700 1.700 0 0 0 1.200-2.880l-.06-.06a2 2 0 1 1 2.830-2.830l.06.06a1.700 1.700 0 0 0 2.880-1.200V3a2 2 0 1 1 4 0v.09a1.700 1.700 0 0 0 2.880 1.200l.06-.06a2 2 0 1 1 2.830 2.830l-.06.06a1.700 1.700 0 0 0 1.200 2.880H21a2 2 0 1 1 0 4h-.09a1.700 1.700 0 0 0-1.510 1Z"/></svg></button></header><svg id="scene" viewBox="0 0 1600 420" preserveAspectRatio="none" aria-hidden="true"><path d="M0 190Q200 40 430 140T860 120Q1080 0 1290 110T1600 80V420H0Z" fill="#fff" opacity=".12"/><path d="M0 270Q260 140 540 230T1080 210Q1340 130 1600 230V420H0Z" fill="#1b1238" opacity=".14"/><path d="M0 350Q330 260 720 320T1600 300V420H0Z" fill="#1b1238" opacity=".2"/></svg><div id="peek" aria-hidden="true"></div><div id="stage"></div></section>
+<div id="wiggle" role="dialog" aria-modal="true" aria-labelledby="wig" hidden><div><h2 id="wig">Wiggle time!</h2><p>Stand up, reach for the sky and shake like jelly.</p><button class="get" id="wigdone" disabled>Ready in <span>15</span></button></div></div>
+<script type="application/json" id="state">@@STATE@@</script>
+<script src="js/rules.js"></script>
+<script src="js/window.js"></script>
+<script src="js/core.js"></script>
+<script src="js/pictures.js"></script>
+<script src="js/walls.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/apps.js"></script>
+<script src="js/views.js"></script>
+<script src="js/parents.js"></script>
+<script src="js/browser.js"></script>
+<script src="js/front.js"></script>
+<script src="js/touch.js"></script>
+<script src="js/made.js"></script>
+<script src="js/laptop.js"></script>
+<script src="js/time.js"></script>
+<script src="js/qr.js"></script>
+<script src="js/grow.js"></script>
+<script src="js/ask.js"></script>
+<script src="js/books.js"></script>
+<script src="js/studio.js"></script>
+<script src="js/start.js"></script>
+</body>
+</html>

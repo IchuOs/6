@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IchuOs logo ideas</title>
+<meta name="claude:search" content="Six numbered logo ideas for IchuOs, a children's operating system: a power button, toy letter blocks, a sunrise, a rocket letter, a ringed planet and a comet. Each fills a colored panel with the logo, the name beside it and small sizes for comparison. A logo sheet or brand options board for choosing one.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Unbounded:wght@800&display=swap">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:#1b1238;font:400 17px/1.45 Lexend,system-ui,sans-serif}
+h1,h2,p{margin:0}h1,h2,b{font-family:Unbounded,Lexend,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.03em}
+header{padding:28px max(5vw,18px) 24px;display:flex;flex-wrap:wrap;gap:8px 32px;align-items:baseline;justify-content:space-between}
+h1{font-size:clamp(28px,4vw,44px)}
+main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+section{background:var(--bg);color:var(--fg);padding:clamp(24px,3vw,44px);display:grid;grid-template-rows:auto 1fr auto;gap:26px;min-height:min(86vh,560px)}
+h2{font-size:22px}section p{margin-top:8px;max-width:34ch}
+.hero{display:grid;justify-items:center;align-content:center;gap:24px}
+svg{display:block;overflow:visible}.hero svg{width:min(62%,220px)}.hero b{font-size:clamp(34px,4.4vw,58px)}
+.sm{display:flex;align-items:center;gap:18px}.sm svg:nth-child(1){width:64px}.sm svg:nth-child(2){width:40px}.sm svg:nth-child(3){width:24px}.sm b{font-size:24px;margin-left:auto}
+@media(max-width:1000px){main{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){main{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header><h1>IchuOs logo ideas</h1><p>Tell Claude the number you like, or what to mix.</p></header>
+<main id="m"></main>
+<script>
+{
+/* Logo ideas, each drawn in a 200 by 200 box. LOGO is the one IchuOs uses. */
+const LOGOS=(()=>{
+ const tile=(a,b)=>`<rect y="6" width="200" height="194" rx="58" fill="${b}"/><rect width="200" height="190" rx="56" fill="${a}"/>`;
+ const at=(x,y,r,d)=>{const t=(d-90)*Math.PI/180;return`${(x+r*Math.cos(t)).toFixed(1)} ${(y+r*Math.sin(t)).toFixed(1)}`};
+ const arc=(x,y,r,a,b,c,w)=>`<path d="M${at(x,y,r,a)}A${r} ${r} 0 ${b-a>180?1:0} 1 ${at(x,y,r,b)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+ return{
+ power:tile('#241653','#120a30')+arc(100,104,54,38,120,'#ff4655',28)+arc(100,104,54,112,184,'#ffd23f',28)+arc(100,104,54,176,250,'#2fd3c4',28)+arc(100,104,54,242,322,'#4b8dff',28)+'<rect x="86" y="22" width="28" height="84" rx="14" fill="#fff"/>',
+ blocks:tile('#ffffff','#cfc8e6')+'<circle cx="59" cy="40" r="15" fill="#ffb400"/><rect x="46" y="59" width="26" height="36" rx="5" fill="#f0343c"/>'+arc(142,66,21,142,398,'#1c5fe0',20).replace('round','butt')+'<path d="M36 112h24v22h10a24 24 0 0 1 24 24v18H70v-16a5 5 0 0 0-5-5h-5v21H36Z" fill="#0aa58f"/><path d="M110 126h24v21a7 7 0 0 0 14 0v-21h24v24a31 26 0 0 1-62 0Z" fill="#d6246a"/>',
+ sunrise:'<circle cx="100" cy="103" r="97" fill="#a30d42"/><circle cx="100" cy="97" r="97" fill="#45cdcb"/><path d="M5 78A97 97 0 0 1 195 78L195 120H5Z" fill="#19b3bf"/><circle cx="100" cy="92" r="46" fill="#fff0ad"/><circle cx="100" cy="92" r="35" fill="#ffd23f"/><path d="M4 108Q50 72 98 108T196 104A97 97 0 0 1 4 108Z" fill="#ff7a63"/><path d="M8 130Q70 98 120 134T193 126A97 97 0 0 1 8 130Z" fill="#f0343c"/><path d="M24 157Q90 128 176 157A97 97 0 0 1 24 157Z" fill="#b80f43"/>',
+ rocket:tile('#2f8dff','#1257c0')+'<path d="M76 138q-4 28 24 48q28-20 24-48Z" fill="#ffb01f"/><path d="M88 138q-1 18 12 28q13-10 12-28Z" fill="#fff2b0"/><path d="M72 98Q46 112 48 152l28-14ZM128 98q26 14 24 54l-28-14Z" fill="#f0343c"/><path d="M72 84a12 12 0 0 1 12-12h32a12 12 0 0 1 12 12v58H72Z" fill="#fff"/><path d="M114 72h2a12 12 0 0 1 12 12v58h-14Z" fill="#cfdcf6"/><path d="M100 10l8.5 17 19 2.8-13.8 13.4 3.3 18.800L100 53l-17 9 3.3-18.800L72.5 29.800l19-2.800Z" fill="#ffd23f" stroke="#ffd23f" stroke-width="6" stroke-linejoin="round"/>',
+ planet:tile('#6a35e0','#3f1b9c')+'<circle cx="100" cy="96" r="56" fill="#ffb02e"/><path d="M128 48a56 56 0 0 1-34 104Q150 124 128 48Z" fill="#f07d12"/><path d="M60 58Q96 78 148 68M48 116Q92 138 150 118" stroke="#ffd98a" stroke-width="11" stroke-linecap="round" fill="none"/><path d="M48 76Q6 106 20 124Q40 146 112 116Q186 84 180 60Q175 46 146 54" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round"/><circle cx="160" cy="142" r="10" fill="#2fd3c4"/><circle cx="38" cy="40" r="7" fill="#ff7aa8"/>',
+ comet:tile('#ff4655','#b80f43')+'<path d="M112 70L22 132q-4 14 6 20L128 92Z" fill="#ffd23f"/><path d="M124 84L28 152q4 14 17 15L140 104Z" fill="#fff"/><path d="M138 96L45 167q12 9 24 2L152 112Z" fill="#33d6ca"/><path d="M130 22l16 32 36 5-26 25 6 36-32-17-32 17 6-36-26-25 36-5Z" fill="#fff" stroke="#fff" stroke-width="10" stroke-linejoin="round"/><path d="M130 22l16 32 36 5-26 25 6 36-32-17Z" fill="#ffe9a6"/>'
+ };
+})();
+const LOGO=LOGOS.blocks;
+
+const L=[['power','Power button','The I and the O of IchuOs join into a power button.','#ffd23f','#1b1238'],['blocks','Toy blocks','Four chunky letters: i, c, h, u.','#8f1d4f','#fff'],['sunrise','Little world','Sun and red hills, like the home screen.','#fff3d6','#1b1238'],['rocket','Rocket i','The letter i takes off, with a star for its dot.','#0f2c66','#fff'],['planet','Planet O','A round, friendly planet with a bright ring.','#33d6ca','#1b1238'],['comet','Comet','A star racing up with three color trails.','#ffe3e6','#1b1238']];
+const pic=k=>`<svg viewBox="0 0 200 200" aria-hidden="true">${LOGOS[k]}</svg>`;
+document.getElementById('m').innerHTML=L.map(([k,n,d,bg,fg],i)=>`<section style="--bg:${bg};--fg:${fg}"><div><h2>${i+1}. ${n}</h2><p>${d}</p></div><div class="hero">${pic(k)}<b>IchuOs</b></div><div class="sm">${pic(k).repeat(3)}</div></section>`).join('');
+}
+</script>
+</body>
+</html>

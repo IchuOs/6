@@ -1,0 +1,36 @@
+#!/usr/bin/python3
+"""Turns the picture when the laptop is turned, if the parent allows it. The sensor says which edge is up."""
+import json, re, subprocess, sys, time, urllib.request
+
+WAYS = {"normal": "normal", "right-up": "90", "bottom-up": "180", "left-up": "270"}
+
+
+def allowed():
+    try:
+        return json.load(urllib.request.urlopen("http://localhost:4780/api/turn", timeout=3))["on"]
+    except (OSError, ValueError, KeyError):
+        return True
+
+
+def turn(way):
+    names = re.findall(r"^(\S+)", subprocess.run(["wlr-randr"], capture_output=True, text=True).stdout, re.M)
+    if names:
+        subprocess.run(["wlr-randr", "--output", names[0], "--transform", WAYS[way]])
+
+
+def main():
+    now = "normal"
+    while True:
+        p = subprocess.Popen(["monitor-sensor", "--accel"], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
+        for line in p.stdout:
+            m = re.search(r"orientation(?: changed)?:\s+\(?(normal|right-up|bottom-up|left-up)", line)
+            way = m and (m[1] if allowed() else "normal")
+            if way and way != now:
+                turn(way)
+                now = way
+        p.wait()
+        time.sleep(30)  # no sensor in this computer, or it went away
+
+
+if __name__ == "__main__":
+    turn(sys.argv[1]) if len(sys.argv) > 1 else main()  # a way on the command line is for testing

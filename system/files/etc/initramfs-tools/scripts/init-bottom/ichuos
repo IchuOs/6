@@ -1,0 +1,12 @@
+#!/bin/sh
+# The system partition is read-only. Changes go to memory and are gone after a restart; only /data is kept.
+case "$1" in prereqs) echo; exit 0;; esac
+. /scripts/functions
+mkdir -p /run/ichuos/system /run/ichuos/changes
+mount -t tmpfs -o size=40%,mode=755 ichuos /run/ichuos/changes || panic "IchuOs could not start (memory)"
+mkdir -p /run/ichuos/changes/up /run/ichuos/changes/work
+mount -n -o move "$rootmnt" /run/ichuos/system
+mount -t overlay -o lowerdir=/run/ichuos/system,upperdir=/run/ichuos/changes/up,workdir=/run/ichuos/changes/work ichuos "$rootmnt" || panic "IchuOs could not start (system)"
+for x in $(cat /proc/cmdline); do case "$x" in ichu.data=*)
+  echo "PARTUUID=${x#ichu.data=} /data ext4 rw,nosuid,nodev,noexec,noatime,x-systemd.requires=ichuos-grow.service,x-systemd.after=ichuos-grow.service 0 0" > "$rootmnt/etc/fstab"
+  echo "${x#ichu.data=}" > "$rootmnt/etc/ichuos-data";; esac; done

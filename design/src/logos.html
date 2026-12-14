@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IchuOs logo ideas</title>
+<meta name="claude:search" content="Six numbered logo ideas for IchuOs, a children's operating system: a power button, toy letter blocks, a sunrise, a rocket letter, a ringed planet and a comet. Each fills a colored panel with the logo, the name beside it and small sizes for comparison. A logo sheet or brand options board for choosing one.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Unbounded:wght@800&display=swap">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:#1b1238;font:400 17px/1.45 Lexend,system-ui,sans-serif}
+h1,h2,p{margin:0}h1,h2,b{font-family:Unbounded,Lexend,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.03em}
+header{padding:28px max(5vw,18px) 24px;display:flex;flex-wrap:wrap;gap:8px 32px;align-items:baseline;justify-content:space-between}
+h1{font-size:clamp(28px,4vw,44px)}
+main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+section{background:var(--bg);color:var(--fg);padding:clamp(24px,3vw,44px);display:grid;grid-template-rows:auto 1fr auto;gap:26px;min-height:min(86vh,560px)}
+h2{font-size:22px}section p{margin-top:8px;max-width:34ch}
+.hero{display:grid;justify-items:center;align-content:center;gap:24px}
+svg{display:block;overflow:visible}.hero svg{width:min(62%,220px)}.hero b{font-size:clamp(34px,4.4vw,58px)}
+.sm{display:flex;align-items:center;gap:18px}.sm svg:nth-child(1){width:64px}.sm svg:nth-child(2){width:40px}.sm svg:nth-child(3){width:24px}.sm b{font-size:24px;margin-left:auto}
+@media(max-width:1000px){main{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){main{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header><h1>IchuOs logo ideas</h1><p>Tell Claude the number you like, or what to mix.</p></header>
+<main id="m"></main>
+<script>
+{
+/*LOGOS*/
+const L=[['power','Power button','The I and the O of IchuOs join into a power button.','#ffd23f','#1b1238'],['blocks','Toy blocks','Four chunky letters: i, c, h, u.','#8f1d4f','#fff'],['sunrise','Little world','Sun and red hills, like the home screen.','#fff3d6','#1b1238'],['rocket','Rocket i','The letter i takes off, with a star for its dot.','#0f2c66','#fff'],['planet','Planet O','A round, friendly planet with a bright ring.','#33d6ca','#1b1238'],['comet','Comet','A star racing up with three color trails.','#ffe3e6','#1b1238']];
+const pic=k=>`<svg viewBox="0 0 200 200" aria-hidden="true">${LOGOS[k]}</svg>`;
+document.getElementById('m').innerHTML=L.map(([k,n,d,bg,fg],i)=>`<section style="--bg:${bg};--fg:${fg}"><div><h2>${i+1}. ${n}</h2><p>${d}</p></div><div class="hero">${pic(k)}<b>IchuOs</b></div><div class="sm">${pic(k).repeat(3)}</div></section>`).join('');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# What a family did and chose stays on their computer
+app/data/
+*.key
+*.pem
+.env
+
+# The AppStore is its own repository: https://github.com/IchuOs/AppStore
+AppStore/
+
+# Made by the tools
+node_modules/
+__pycache__/
+system/out/
+system/laptop.json
+system/build.log
+
+# Old tries
+archive/
+.DS_Store
+Thumbs.db
+.claude/settings.local.json

@@ -1,0 +1,12 @@
+#!/bin/sh
+# On a new disk or stick, the data partition grows to fill the space that is left. It is the last partition.
+p=/dev/disk/by-partuuid/$(cat /etc/ichuos-data)
+for i in $(seq 50); do [ -e "$p" ] && break; sleep .2; done
+part=$(basename "$(readlink -f "$p")"); n=$(cat /sys/class/block/$part/partition); disk=$(basename "$(readlink -f /sys/class/block/$part/..)")
+end=$(( $(cat /sys/class/block/$part/start) + $(cat /sys/class/block/$part/size) )); free=$(( $(cat /sys/class/block/$disk/size) - end ))
+if [ "$free" -gt 204800 ]; then # more than 100 MB left over
+  sfdisk --relocate gpt-bak-std /dev/$disk
+  echo ', +' | sfdisk --no-reread --force -N "$n" /dev/$disk
+  partx -u /dev/$disk; udevadm settle
+fi
+e2fsck -fp /dev/$part; resize2fs /dev/$part

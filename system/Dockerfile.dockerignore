@@ -1,0 +1,8 @@
+*
+!app
+!shell/engines/electron
+!system
+shell/engines/electron/node_modules
+system/out
+app/data
+**/__pycache__

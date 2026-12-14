@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IchuOs feature ideas</title>
+<meta name="claude:search" content="A colourful idea board of 40 features for IchuOs, a children's computer system: coding, thinking games, reading and math, AI, creative play and tools for parents, with ten ideas based on Code.org lessons. Try small working demos, filter by the skill you want to grow, pick favourites and copy the list. Also a sample week, a build order and rules for AI. A feature roadmap or wish list.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Unbounded:wght@700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--k:#1b1238;--bg:light-dark(#fff,#150d2c);--ink:light-dark(#1b1238,#f6f2ff);--soft:light-dark(#f1edf8,#251a47);--mut:light-dark(#574d78,#bdb2dc);--line:light-dark(#ddd6ec,#3b2d66)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}
+h1,h2{font:800 clamp(30px,4vw,48px)/1.08 Unbounded,Lexend,sans-serif;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(26px,3.2vw,40px)}h3{font:700 18px/1.25 Lexend,sans-serif}
+button{font:700 16px/1.2 Lexend,sans-serif;color:inherit;border:0;cursor:pointer;min-height:44px;border-radius:14px;padding:0 16px;touch-action:manipulation}
+:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px #1b1238}
+svg{display:block}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.lead{font-size:17px;max-width:60ch;margin-top:12px}
+.panel{background:#fff;color:var(--k);border-radius:28px;padding:clamp(16px,2vw,26px);box-shadow:0 18px 44px #1b123840}
+.dark{background:var(--k);color:#fff}.ghost{background:#ece7f6;color:var(--k)}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.say{font-weight:600;min-height:3em}
+
+#top{position:relative;background:linear-gradient(#2cc3cb,#8fe3dd);color:var(--k);overflow:hidden;padding-bottom:clamp(70px,10vw,130px)}
+#top>svg{position:absolute;left:0;bottom:-1px;width:100%;height:62%}
+#top .in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,60px);align-items:center}
+.brand{display:flex;align-items:center;gap:10px;font:800 18px Unbounded,sans-serif;margin-bottom:22px}.brand svg{width:42px}
+#top .pitch{background:#ffffffe6;border-radius:28px;padding:clamp(20px,3vw,36px)}
+#board{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:5px;background:#0b7f8c;padding:8px;border-radius:20px}
+#board i{aspect-ratio:1;border-radius:11px;background:#c9f2ee}#board i:nth-child(even){background:#b4e9e5}
+#board svg{width:100%;height:100%}
+#bot{position:absolute;pointer-events:none}#bot.go{transition:transform .32s}#bot.go svg{transition:rotate .25s}
+#prog{display:flex;flex-wrap:wrap;gap:6px;min-height:52px;margin:12px 0;padding:6px;border-radius:16px;background:#ece7f6}
+#prog button{min-width:44px;padding:0;display:grid;place-items:center}
+.F{background:#1c5fe0;color:#fff}.L{background:#ffd23f;color:var(--k)}.R{background:#d6246a;color:#fff}
+#prog .now{outline:4px solid var(--k)}
+.ar{width:24px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.top2{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+
+#pick{background:#a01440;color:#fff}
+#chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}#chips button{background:#ffffff24;color:#fff}#chips [aria-pressed=true]{background:#ffd23f;color:var(--k)}
+#count{margin-top:14px;font-weight:600}
+
+.g{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:clamp(22px,4vw,56px);margin-top:28px;align-items:start}
+.g>.panel{position:sticky;top:20px}
+.f{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:4px 16px;padding:18px 0;border-top:2px solid color-mix(in srgb,currentColor 20%,transparent)}
+.f:first-child{border:0;padding-top:0}
+.f>svg{width:56px;height:56px;grid-row:1/4}.f p{grid-column:2/4}.f h3{align-self:center}
+.f .m{font-size:14px;opacity:.86}.f .m b{font-weight:700}
+.add{background:var(--k);color:#fff;font-size:14px;min-width:84px}.add[aria-pressed=true]{background:#ffd23f;color:var(--k)}
+[hidden]{display:none!important}
+#code{background:#45cdcb;color:var(--k)}#corg{background:#1c5fe0;color:#fff}#corg .m,#corg .note{opacity:1}#think{background:#ffd23f;color:var(--k)}#learn{background:#b8163f;color:#fff}#ai{background:#1b1238;color:#fff}#play{background:#ff9a55;color:var(--k)}#home{background:var(--bg)}
+#think .add[aria-pressed=true]{background:#fff}#corg .add,#learn .add,#ai .add{background:#fff;color:var(--k)}#corg .add[aria-pressed=true],#learn .add[aria-pressed=true],#ai .add[aria-pressed=true]{background:#ffd23f}
+#home .add{background:var(--ink);color:var(--bg)}#home .add[aria-pressed=true]{background:#ffd23f;color:var(--k)}#home .panel,#ai .panel{box-shadow:none}
+#home .panel{background:#ffd23f}
+
+label{display:block;font-weight:600;margin-top:12px}input[type=range]{width:100%;height:44px;accent-color:#d6246a;margin:0}
+pre{margin:14px 0 0;background:var(--k);color:#fff;border-radius:16px;padding:14px 16px;font:600 15px/1.6 ui-monospace,Consolas,monospace;overflow-x:auto}
+.bead{display:flex;align-items:center;gap:5px;margin-top:14px}.bead b{width:34px;font:800 24px Unbounded}.bead i{flex:1;max-width:38px;aspect-ratio:1;border-radius:50%;border:3px solid #1b1238;background:#fff}.bead i.on{background:#1b1238}
+#ini{width:100%;height:56px;border:3px solid #1b1238;border-radius:14px;padding:0 14px;font:800 24px Unbounded,sans-serif;background:#fff;color:#1b1238;text-transform:uppercase}
+.lad{margin-top:44px}.lad li{display:grid;grid-template-columns:210px 150px minmax(0,1fr);gap:4px 20px;padding:12px 0;border-top:1px solid #ffffff55}.lad h3{margin-bottom:14px;font-size:22px}.lad a{color:#fff;font-weight:700;text-underline-offset:3px}
+#draw{width:100%;height:auto;max-height:300px;background:#e9fbf9;border-radius:20px}
+.pat{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.pat>*{width:58px;height:58px;padding:7px;border-radius:15px;background:#f1edf8}.pat svg{width:100%;height:100%}.pat .q{border:3px dashed #8d80b5;display:grid;place-items:center;font:800 22px Unbounded}
+.opts button{width:72px;height:72px;padding:10px;background:#ece7f6}.opts button svg{width:100%}
+.price{font:800 44px/1 Unbounded,sans-serif;margin:12px 0}
+.coin{border-radius:50%;padding:0;background:radial-gradient(circle at 35% 30%,#fff,#c3c9d6 70%);box-shadow:inset 0 0 0 3px #8d95a8;color:var(--k)}.coin.c{background:radial-gradient(circle at 35% 30%,#ffd9b8,#d98a52 70%);box-shadow:inset 0 0 0 3px #a65f2e}
+#tray{min-height:60px;background:#f1edf8;border-radius:16px;padding:8px;margin:12px 0;display:flex;flex-wrap:wrap;gap:5px;align-items:center}#tray .coin{width:44px;height:44px;font-size:14px;min-height:0;display:grid;place-items:center;font-weight:700}
+#mon{width:min(100%,230px);margin:8px auto}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.mini div{background:#f1edf8;border-radius:16px;padding:8px 10px;min-height:92px}.mini b{font-size:14px}.mini span{display:flex;flex-wrap:wrap;gap:2px}.mini svg{width:34px}
+#beat{display:grid;grid-template-columns:58px repeat(8,minmax(0,1fr));gap:5px;align-items:center;margin:14px 0;font-size:14px;font-weight:600}
+#beat button{padding:0;border-radius:9px;background:#ece7f6}#beat button.hit{box-shadow:0 0 0 3px var(--k)}
+.letter p{margin-top:10px}.sk{display:grid;grid-template-columns:92px 1fr;gap:8px 12px;align-items:center;margin-top:16px;font-weight:600;font-size:15px}.sk i{height:16px;border-radius:9px;background:#1b12382b;overflow:hidden}.sk i b{display:block;height:100%;background:#d6246a;border-radius:9px}
+.note{font-size:14px;margin-top:14px;opacity:.85}
+
+#week{background:var(--soft)}
+.d{display:grid;grid-template-columns:110px minmax(0,1fr) 100px;gap:14px;align-items:center;margin-top:8px}.d>b{font-size:17px}.d div{display:flex;gap:5px}.d span{border-radius:12px;padding:11px 12px;font-weight:600;font-size:15px;line-height:1.25;color:var(--k)}.d em{font-style:normal;color:var(--mut);font-size:14px}
+#first{background:#0a5c68;color:#fff}.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:28px}.steps h3{font-size:22px;margin-bottom:8px}.steps li li{padding:10px 0;border-top:1px solid #ffffff40}.steps li li b{display:block}.steps ul{margin:14px 0 18px}.steps button{background:#ffd23f;color:var(--k)}
+#rules ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px clamp(24px,5vw,70px);margin-top:26px}#rules p{color:var(--mut);margin-top:4px}
+#bar{position:sticky;bottom:12px;z-index:5;width:min(680px,calc(100% - 32px));margin:0 auto 12px;background:#1b1238;color:#fff;border-radius:20px;padding:10px 10px 10px 20px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 12px 34px #0008,0 0 0 2px #ffffff30}#bar button{background:#ffd23f;color:var(--k)}#bar #clear{background:#ffffff22;color:#fff}
+#out{width:100%;min-height:210px;font:16px/1.5 Lexend,sans-serif;border-radius:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:14px;margin-top:14px}
+@media(max-width:860px){#top .in,.g{grid-template-columns:minmax(0,1fr)}.g>.panel{position:static}.steps,#rules ol{grid-template-columns:minmax(0,1fr)}#top>svg{height:45%}}
+@media(max-width:700px){.lad li{grid-template-columns:minmax(0,1fr) auto}.lad li span:last-child{grid-column:1/3}}
+@media(max-width:520px){.f{grid-template-columns:44px minmax(0,1fr) auto;column-gap:12px}.f>svg{width:44px;height:44px;grid-row:1}.f p{grid-column:1/4}.d{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;margin-top:16px}.d div{grid-column:1/3;grid-row:2}#bar{padding-left:14px;font-size:14px}#beat{grid-template-columns:46px repeat(8,minmax(0,1fr));gap:3px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+
+<header id="top" class="band"><svg viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0 190Q180 60 400 170T800 120T1200 170V400H0Z" fill="#ffb79a"/><path d="M0 250Q240 120 480 230T960 190T1200 230V400H0Z" fill="#ff8a74"/><path d="M0 300Q200 210 520 290T1200 270V400H0Z" fill="#f0343c"/><path d="M0 350Q300 270 640 340T1200 320V400H0Z" fill="#a01440"/></svg>
+<div class="in"><div class="pitch"><div class="brand"><svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="196" rx="56" fill="#fff" stroke="#cfc8e6" stroke-width="5"/><circle cx="59" cy="40" r="15" fill="#ffb400"/><rect x="46" y="59" width="26" height="36" rx="5" fill="#f0343c"/><path d="M158 52A21 21 0 1 0 158 80" fill="none" stroke="#1c5fe0" stroke-width="20"/><path d="M36 112h24v22h10a24 24 0 0 1 24 24v18H70v-16a5 5 0 0 0-5-5h-5v21H36Z" fill="#0aa58f"/><path d="M110 126h24v21a7 7 0 0 0 14 0v-21h24v24a31 26 0 0 1-62 0Z" fill="#d6246a"/></svg>IchuOs</div>
+<h1>40 things IchuOs could do next</h1>
+<p class="lead">For your child: coding, thinking, reading, numbers, AI and play. For you: a clear view of what is growing and what to try next.</p>
+<p class="lead">Try the small demos, tap <b>Add</b> on the ones you like, then copy your list and send it to Claude.</p></div>
+<div class="panel"><div class="top2"><h3>Robo Coder</h3><div class="row" id="lv" role="group" aria-label="Level"></div></div>
+<div id="board"></div><div id="prog" aria-label="Your program"></div>
+<div class="row"><button class="F" data-c="F">Forward</button><button class="L" data-c="L">Left</button><button class="R" data-c="R">Right</button><button class="dark" id="run">Run</button><button class="ghost" id="wipe">Clear</button></div>
+<p class="say" id="say" aria-live="polite" style="margin-top:12px">Run it. The robot stops too early. Which blocks are missing?</p></div></div></header>
+
+<section id="pick" class="band"><div class="in"><h2>What do you want to grow in your child?</h2><p class="lead">Choose one and the page shows only the ideas that build it.</p><div id="chips" role="group" aria-label="Skill to grow"></div><p id="count" aria-live="polite"></p></div></section>
+
+<main>
+<section id="code" class="band"><div class="in"><h2>Coding: give clear steps, then fix them</h2><p class="lead">No typing and no reading needed at the start. Blocks first, real code later.</p><div class="g"><div class="panel"><h3>Change the numbers, change the picture</h3><svg id="draw" viewBox="-110 -110 220 220" role="img" aria-label="Shape drawn by the code" style="margin-top:12px"></svg><label for="n">How many times: <span id="nv"></span></label><input type="range" id="n" min="3" max="12" value="5"><label for="t">Turns around: <span id="tv"></span></label><input type="range" id="t" min="1" max="3" value="2"><pre id="src"></pre></div><ul></ul></div></div></section>
+<section id="corg" class="band"><div class="in"><h2>Ten more, from what Code.org teaches</h2><p class="lead">Code.org starts at kindergarten and has no pre-K course. These are new versions of its early lessons, made for IchuOs. Two suit age 4.</p><div class="g"><div class="panel"><h3>Secret Bracelet</h3><p>Computers keep letters as ones and zeros. Type up to four letters, then thread the beads: dark is 1, light is 0.</p><label for="ini">Letters</label><input id="ini" maxlength="4" value="ABC" autocomplete="off" spellcheck="false"><div id="beads" aria-live="polite"></div><p class="say" style="margin-top:14px">Look at the last beads in A, B and C. What is changing?</p></div><ul></ul></div>
+<div class="lad"><h3>What Code.org has for young children, free</h3><ol><li><a href="https://studio.code.org/courses/pre-express-2025/units/1">Pre-reader Express</a><span>Kindergarten to grade 3</span><span>11 lessons at the child’s own pace: steps in order, loops, then “when this happens, do that”.</span></li><li><a href="https://studio.code.org/courses/coursea-2025/units/1">Course A</a><span>Kindergarten to grade 1</span><span>13 lessons. Adds online safety and paper activities, and ends with the child’s own game or story.</span></li><li><a href="https://studio.code.org/courses/courseb-2025/units/1">Course B</a><span>Grades 1 to 2</span><span>13 lessons. Harder mazes, drawing with loops, and designing an app on paper.</span></li><li><a href="https://studio.code.org/courses/coursec-2025/units/1">Course C</a><span>Grades 2 to 3</span><span>17 lessons. Finding mistakes, a flappy game, and how computers store data.</span></li><li><a href="https://studio.code.org/courses/k5-unplugged/units/1">Unplugged</a><span>Kindergarten to grade 5</span><span>20 activities, nearly all done without a computer. Good ones to do with you.</span></li></ol><p class="note">Checked December 13, 2026. Code.org now calls itself CodeAI. IchuOs is not connected to it.</p></div></div></section>
+<section id="think" class="band"><div class="in"><h2>Thinking: notice, guess, check</h2><p class="lead">These build the analytical side: patterns, clues, planning ahead and fair tests.</p><div class="g"><div class="panel"><h3>What comes next?</h3><div class="pat" id="pat"></div><div class="row opts" id="opts"></div><p class="say" id="psay" aria-live="polite" style="margin-top:14px"></p></div><ul></ul></div></div></section>
+<section id="learn" class="band"><div class="in"><h2>Learning: reading, writing, numbers, the world</h2><p class="lead">These go further than the Math, Clock, Calendar and Spelling apps IchuOs has now.</p><div class="g"><div class="panel"><h3>Little Shop: pay for the toy rocket</h3><p class="price" id="price"></p><div class="row" id="coins"></div><div id="tray" aria-label="Coins paid"></div><div class="row"><button class="dark" id="pay">Pay</button><button class="ghost" id="back">Take one back</button></div><p class="say" id="shop" aria-live="polite" style="margin-top:12px"></p></div><ul></ul></div></div></section>
+<section id="ai" class="band"><div class="in"><h2>AI: learn how it works, and when not to trust it</h2><p class="lead">No open chat for a 6-year-old. The child learns what AI is, and you stay between the AI and the child.</p><div class="g"><div class="panel"><h3>Teach the Robot</h3><p>Invent a rule, such as “big eyes are nice”. Sort four monsters by your rule, then see if the robot worked it out.</p><div id="mon"></div><p class="say" id="msay" aria-live="polite"></p><div class="row" style="margin-top:8px"><button class="F" data-y="0">Nice</button><button class="R" data-y="1">Grumpy</button><button class="ghost" id="forget">Start over</button></div><div class="mini"><div><b>Nice</b><span id="y0"></span></div><div><b>Grumpy</b><span id="y1"></span></div></div></div><ul></ul></div></div></section>
+<section id="play" class="band"><div class="in"><h2>Play: make things, move, take turns</h2><p class="lead">The child makes something here, so it feels different from watching.</p><div class="g"><div class="panel"><h3>Beat Maker</h3><div id="beat"></div><div class="row"><button class="dark" id="go">Play</button><button class="ghost" id="quiet">Clear</button></div><p class="say" style="margin-top:12px">Tap squares to add sounds. Every row is a pattern, which is also counting to eight.</p></div><ul></ul></div></div></section>
+<section id="home" class="band"><div class="in"><h2>You and your child: see it, guide it, join in</h2><p class="lead">Less checking numbers, more knowing what to do on Saturday.</p><div class="g"><div class="panel letter"><h3>Your Sunday letter</h3><p>This week Robo Coder was the favorite. Your child fixed four programs without help.</p><p><b>Getting easier:</b> adding up to 10, and reading “sh” words.</p><p><b>Still tricky:</b> telling left from right when the robot faces down.</p><p><b>Try together:</b> be the robot. Your child gives the steps and you walk to the kitchen, exactly as told.</p><div class="sk" id="sk"></div><p class="note">An example letter, not your child’s results.</p></div><ul></ul></div></div></section>
+</main>
+
+<section id="week" class="band"><div class="in"><h2>A good week is about 25 minutes a day</h2><p class="lead">One thing to practice, then one thing to make or play. You can change the days and minutes.</p><div id="days" style="margin-top:24px"></div></div></section>
+<section id="first" class="band"><div class="in"><h2>Where I would start</h2><p class="lead">The first five need no internet, no camera and no paid service, and they build the widest mix of skills.</p><ol class="steps" id="steps"></ol></div></section>
+<section id="rules" class="band"><div class="in"><h2>Rules for AI in IchuOs</h2><ol>
+<li><h3>You read it first</h3><p>AI writes drafts of stories and answers. Nothing reaches your child until you approve it, like apps today.</p></li>
+<li><h3>No friend that chats back</h3><p>The robot is a toy and a tool. It never pretends to be a person or asks to keep talking.</p></li>
+<li><h3>Private by default</h3><p>No name, photo or voice goes to an AI service unless you turn it on yourself.</p></li>
+<li><h3>Think first, then help</h3><p>Hints come after a try. The answer is never the first thing on the screen.</p></li>
+<li><h3>It can say “I don’t know”</h3><p>Hard or sad questions go to you, with a kind message: “Let’s ask your grown-up.”</p></li>
+<li><h3>You know the cost</h3><p>AI ideas marked “paid AI” charge for each use. You would set a monthly limit first.</p></li></ol>
+<h2 style="margin-top:56px">Your list</h2><p class="lead">Copy this and paste it to Claude to say what to build.</p><textarea id="out" readonly aria-label="Your list of ideas"></textarea></div></section>
+<div id="bar"><b id="bn" aria-live="polite"></b><div class="row"><button id="clear">Clear</button><button id="copy">Copy list</button></div></div>
+
+<script>{
+const $=s=>document.querySelector(s),A=s=>[...document.querySelectorAll(s)],load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* ---- the 40 ideas: id, name, text, skills, age, size, needs, icon ---- */
+const S={read:'Reading and writing',num:'Numbers',logic:'Logic',code:'Coding',make:'Creativity',world:'Science and the world',focus:'Focus and patience',us:'Time together'};
+const w='#fff',y='#ffd23f',r='#f0343c',b='#1c5fe0',t='#0aa5b5',k='#1b1238',p='#d6246a',g='#12a06a';
+const L=(d,c=w,s=6)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${s}" stroke-linecap="round" stroke-linejoin="round"/>`,P=(d,c=w)=>`<path d="${d}" fill="${c}"/>`,C=(x,Y,q,c=w)=>`<circle cx="${x}" cy="${Y}" r="${q}" fill="${c}"/>`,B=(x,Y,W,H,c=w,q=5)=>`<rect x="${x}" y="${Y}" width="${W}" height="${H}" rx="${q}" fill="${c}"/>`;
+const D={
+code:[
+['robo','Robo Coder','Stack arrow blocks to guide a robot to a star. Later levels add “repeat” and “if there is a wall”.','code logic focus',5,'Medium','',b,B(26,30,48,42)+B(33,39,34,20,k,9)+C(43,49,4,y)+C(57,49,4,y)+L('M50 28V18')+C(50,16,5,r)],
+['bug','Bug Hunt','A program almost works. Find the one wrong block and fix it. Mistakes become puzzles.','code logic focus',6,'Small','',r,P('M50 26q20 0 20 28t-20 26q-20 2-20-26t20-28',y)+L('M50 30V78M28 44l-10-6M27 58H15M72 44l10-6M73 58h12',k,5)+C(50,26,10,k)],
+['story','Story Blocks','Pick a character and give it blocks: walk, jump, speak. Build a tiny cartoon with your own voice lines.','code make read',5,'Big','',p,B(16,24,68,46)+C(38,48,9,y)+L('M56 42h16M56 54h10',k,5)+P('M38 70h16l-12 14z')],
+['level','Level Maker','Draw a level for a robot or dinosaur game, then ask you or a friend to beat it.','code make us',6,'Medium','',g,B(16,64,24,18,y)+B(40,50,20,32)+B(60,36,24,46,y)+L('M72 34V14l14 6-14 6',r,5)],
+['real','Blocks to Code','Flip any block program over and see the same steps in real Python. Change one number and run it.','code num read',8,'Medium','',k,L('M34 32L16 50l18 18M66 32l18 18-18 18',y)+L('M56 24L44 76',w)]],
+corg:[
+['drag','Drag and Drop Warm-Up','Feed the animals, build a face, finish a puzzle. Teaches the touchpad and touch screen before any coding.','focus',4,'Small','',r,B(18,44,32,32,y)+`<rect x="54" y="20" width="28" height="28" rx="5" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="7 6"/>`+L('M40 58L62 38',k,5),'Learn to Drag and Drop'],
+['paper','Paper Maps','Draw a map on real paper and lay down arrow cards to reach the fruit. Then build the same map on screen and test it.','code logic us',4,'Small','A printer, or paper and a pen',g,P('M16 26l22-8 24 8 22-8v56l-22 8-24-8-22 8z')+L('M28 62q6-24 22-14t22-16',r,5)+C(72,32,6,y),'Happy Maps'],
+['button','Button Magic','“When I tap the cat, it jumps.” Join a tap, a key or a sound to something that happens.','code make',5,'Medium','',p,B(20,50,60,28,k,10)+B(28,36,44,28,y,10)+L('M50 12v12M26 18l8 10M74 18l-8 10',w,5),'The Big Event Jr.'],
+['dance','Dance Code','Put clap, spin and jump in order, then add “repeat 4”. The robot dances it, and so does your child.','code make focus',5,'Medium','',k,C(50,20,10,y)+L('M50 34v24M50 40L28 26M50 40l24 10M50 58L34 82M50 58l20 10-4 16',w),'Getting Loopy'],
+['garden','Garden Artist','Use a repeat block to draw a petal, a flower, then a whole garden. Change one number and see it grow.','code num make',6,'Medium','',g,[0,72,144,216,288].map(a=>`<ellipse cx="50" cy="28" rx="10" ry="16" fill="#fff" transform="rotate(${a} 50 48)"/>`).join('')+C(50,48,9,y)+L('M50 72v14',y),'Drawing Gardens with Loops'],
+['cups','Cup Robot','You are the robot. Your child writes arrows for how to stack real cups, and you do exactly what they say.','code logic us',6,'Small','Plastic cups',t,P('M16 78l5-28h22l5 28z')+P('M52 78l5-28h22l5 28z')+P('M34 46l5-28h22l5 28z',y),'My Robotic Friends Jr.'],
+['bracelet','Secret Bracelet','Turn initials into dark and light beads, make a real bracelet, and send secret words to the family.','num logic make',7,'Small','Beads, or paper and a pen',p,`<circle cx="50" cy="50" r="27" fill="none" stroke="#fff" stroke-width="4"/>`+[0,60,120,180,240,300].map((a,i)=>C(50+27*Math.cos(a*Math.PI/180),50+27*Math.sin(a*Math.PI/180),9,i%2?k:y)).join(''),'Binary Bracelets'],
+['flappy','Flappy Maker','Build a flying game from blocks: tap to flap, hit a wall and it ends. Choose the speed, the gaps and the points.','code make logic',7,'Medium','',r,B(64,12,18,28,y)+B(64,60,18,28,y)+C(36,50,17)+C(42,45,4,k)+P('M50 50l14 5-14 6z',y),'Build a Flappy Game'],
+['safe','Safe Online Street','Walk down a pretend street of websites: green to go, yellow to ask, red to stop. Practice telling you when something feels odd.','world us logic',5,'Small','',k,B(32,12,36,76,w,14)+C(50,28,9,r)+C(50,50,9,y)+C(50,72,9,g),'Safety in My Online Neighborhood'],
+['corner','Code.org Corner','One tap opens the real Pre-reader Express in the IchuOs Browser, so your child can do the original lessons too.','code logic focus',5,'Small','Internet, and your OK for the website. Tested in IchuOs, and the lessons work',g,B(14,20,72,60,w,9)+B(14,20,72,15,y,7)+L('M42 46L30 57l12 11M58 46l12 11-12 11',k,5),'Pre-reader Express']],
+think:[
+['pattern','Pattern Lab','Finish patterns made of shapes, colors, sounds and numbers, then make one for someone else.','logic num',5,'Small','',b,C(24,50,11,y)+B(42,39,22,22)+C(82,50,11,y)],
+['clue','Detective Desk','Who took the cookie? Read or hear three clues and cross out suspects until one is left.','logic read focus',6,'Medium','',r,`<circle cx="44" cy="44" r="21" fill="#bff1fa" stroke="#fff" stroke-width="8"/>`+L('M61 61l19 19',k,11)],
+['chess','Chess Steps','Learn one piece at a time in mini games. Full chess comes last. Play a simple robot, or you.','logic focus us',6,'Big','',k,C(50,28,12)+P('M42 38h16l6 30H36z')+B(28,70,44,12,y)],
+['test','Test It','Will it sink or float? Guess, try it with real things at home, then mark what happened.','world logic us',5,'Small','',t,P('M40 18h20v24l18 34q2 8-6 8H28q-8 0-6-8l18-34z')+P('M33 58h34l10 20q0 4-5 4H28q-5 0-5-4z',r)],
+['chart','My Charts','Count something each day, such as birds, weather or lost teeth, and watch a chart grow.','num logic world',6,'Small','',g,B(18,54,16,28)+B(42,36,16,46,y)+B(66,20,16,62)]],
+learn:[
+['sound','Sound It Out','Slide letters together and hear them turn into a word. Follows a clear phonics order.','read',5,'Medium','',b,`<text x="50" y="66" text-anchor="middle" font-family="Lexend" font-weight="700" font-size="46" fill="#fff">sh</text>`+L('M22 80h56',y)],
+['book','Read Together','Picture books where each word lights up as it is spoken. You can record the voice yourself.','read us focus',4,'Medium','Microphone, only to record you',t,P('M50 30Q34 18 14 24v50q20-6 36 6z')+P('M50 30Q66 18 86 24v50q-20-6-36 6z',y)],
+['write','Finger Writing','Fold the laptop into a tablet and trace letters and numbers. It shows which way to start.','read focus',5,'Small','',g,L('M28 78L48 24l20 54M36 58h24')+C(28,78,7,y)],
+['shop','Little Shop','Run a toy shop: count coins, give change, and choose what to save for.','num logic',6,'Small','',y,P('M18 40h64l-6 42H24z',r)+L('M36 46V32a14 14 0 0 1 28 0v14',k)],
+['globe','World Explorer','Spin a globe, land on a country, and collect its animal, flag, food and a hello.','world read',5,'Big','',b,C(50,50,32)+P('M30 34q14-12 22 0t-6 18-18-2zM56 56q14-8 18 4t-16 14z',g)]],
+ai:[
+['why','Ask Why','Your child asks “why is the sky blue?” AI writes a short answer with a picture. It waits for your OK, then is read aloud.','world read us',5,'Medium','Internet and paid AI',b,P('M16 22h68v44H48L32 82V66H16z')+`<text x="50" y="57" text-anchor="middle" font-family="Lexend" font-weight="700" font-size="34" fill="#d6246a">?</text>`],
+['teach','Teach the Robot','Show the robot examples and see what it learns. Teach it badly and it gets things wrong.','code logic',6,'Small','',p,B(24,28,52,38)+C(40,46,5,k)+C(60,46,5,k)+L('M30 80h40',y)+L('M50 26V16',y)],
+['star','Story Star','Your child picks a hero, a place and a problem. AI drafts the story, you check it, and it becomes tonight’s book.','read make us',5,'Medium','Internet and paid AI',t,P('M50 14l10 22 24 3-18 17 5 24-21-12-21 12 5-24-18-17 24-3z',y)],
+['wrong','Robot Got It Wrong','The robot says “fish live in trees.” Catch its mistakes. The best early lesson about trusting AI.','logic read world',5,'Small','',r,B(16,20,68,42,w,12)+L('M38 30l24 22M62 30L38 52',r,8)+P('M40 60h20L46 80z')],
+['coach','Reading Coach','Your child reads aloud and the laptop gently helps with a stuck word. Speech stays on the laptop.','read focus',6,'Big','Microphone',g,B(38,14,24,44,w,12)+L('M26 48a24 24 0 0 0 48 0M50 74v12',y)]],
+play:[
+['beats','Beat Maker','Build a song from drums and bells, save it, and play it for the family.','make num',4,'Small','',p,C(32,72,12)+C(70,64,12)+L('M42 72V26l38-8v46',w)],
+['movie','Stop-Motion Studio','Move a toy, take a picture, repeat. Play it back as a movie. Pictures never leave the laptop.','make focus world',6,'Big','Camera, which is blocked today',k,B(14,30,52,42)+P('M70 46l18-12v36L70 58z',y)+C(40,51,12,r)],
+['two','Two Player','Lay the screen flat and play across it: dots and boxes, quick math, matching. You against your child.','us logic num',5,'Medium','',b,C(32,38,12,y)+C(68,38,12)+P('M12 80q0-24 20-24t20 24z',y)+P('M48 80q0-24 20-24t20 24z')],
+['town','Tiny Town','Build roads, houses and parks. People ask for things, and coins are limited, so your child has to plan.','make logic num',6,'Big','',g,P('M14 48l18-16 18 16v34H14z')+B(56,22,28,60,y)+B(63,32,6,8,k,1)+B(72,32,6,8,k,1)+B(63,48,6,8,k,1)+B(72,48,6,8,k,1)+B(27,60,10,22,r,2)],
+['move','Move Break','After 20 minutes: ten frog jumps, a stretch, or look at something far away. Then back to the game.','focus us',4,'Small','',r,C(54,20,9,y)+L('M52 34L44 56l16 8-4 20M44 56L26 76M52 38l20 8M50 38L32 44')]],
+home:[
+['letter','Sunday Letter','One page a week: what got easier, what is tricky, and one thing to try together. No charts to study.','us',0,'Small','Paid AI for free writing. A simpler one needs none',p,B(14,26,72,50)+L('M16 30l34 26 34-26',p,6)],
+['map','Skill Map','A picture of every skill, from counting to coding. Islands light up as your child learns them.','us focus',0,'Medium','',t,L('M24 74L44 48l18 10 16-30',w)+C(24,74,9,y)+C(44,48,9,y)+C(62,58,9)+C(78,28,9)],
+['review','Smart Review','Things your child missed come back the next day, then later that week, then next week, inside normal games.','focus num read',0,'Small','',b,L('M76 50a26 26 0 1 1-9-20',w,8)+P('M60 34l22 2-4-22z',y)],
+['phone','From Your Phone','Add 10 minutes, pause, or send “Dinner!” from your phone when you are on your home Wi-Fi.','us',0,'Medium','A new door on home Wi-Fi, locked with your PIN',k,B(30,12,40,76,w,9)+B(36,22,28,48,t,3)+C(50,79,4,k)],
+['mission','Family Missions','A weekend job away from the screen: cook by steps, make a map, count cars. Mark it done together.','us world make',4,'Small','',g,L('M28 86V18')+P('M30 18h46L64 34l12 16H30z',y)]]};
+const all=Object.values(D).flat(),byId=id=>all.find(f=>f[0]===id);
+let picks=load('ichu-picks',[]).filter(byId),skill='';
+for(const s in D)$(`#${s} .g>ul`).innerHTML=D[s].map(([id,n,d,sk,age,size,need,c,art,src])=>`<li class="f" id="f-${id}" data-s="${sk}"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="28" fill="${c}"/>${art}</svg><h3>${n}</h3><button class="add" data-id="${id}" aria-label="Add ${n}"></button><p>${d}</p><p class="m"><b>Builds:</b> ${sk.split(' ').map(x=>S[x].toLowerCase()).join(', ')}. ${age?`<b>From about age ${age}.</b>`:'<b>For parents.</b>'} ${size} build.${need?` <b>Needs:</b> ${need}.`:''}${src?` <b>From Code.org’s</b> ${src.replace(/\.$/,'')}.`:''}</p></li>`).join('');
+function list(){
+ A('.add').forEach(e=>{const on=picks.includes(e.dataset.id);e.setAttribute('aria-pressed',on);e.textContent=on?'Added':'Add'});
+ $('#bar').hidden=!picks.length;$('#bn').textContent=picks.length===1?'1 idea picked':`${picks.length} ideas picked`;
+ $('#out').value=picks.length?'Please build these for IchuOs:\n'+picks.map(i=>`- ${byId(i)[1]}`).join('\n'):'Nothing picked yet. Tap Add on any idea above.';save('ichu-picks',picks)}
+function filter(){
+ $('#chips').innerHTML=[['','Everything'],...Object.entries(S)].map(([i,n])=>`<button data-k="${i}" aria-pressed="${i===skill}">${n}</button>`).join('');
+ let n=0;A('.f').forEach(e=>{const on=!skill||e.dataset.s.split(' ').includes(skill);e.hidden=!on;n+=on});
+ for(const s in D)$('#'+s).hidden=!$(`#${s} .f:not([hidden])`);
+ $('#count').textContent=skill?`${n} ideas build ${S[skill].toLowerCase()}.`:`All ${n} ideas are showing.`}
+$('#chips').onclick=e=>{const c=e.target.closest('button');if(c){skill=c.dataset.k;filter();$(`#chips [data-k="${skill}"]`).focus()}};
+document.addEventListener('click',e=>{const c=e.target.closest('.add');if(c){const i=c.dataset.id;picks=picks.includes(i)?picks.filter(x=>x!==i):[...picks,i];list()}});
+$('#clear').onclick=()=>{picks=[];list()};
+$('#copy').onclick=async()=>{const o=$('#out');try{await navigator.clipboard.writeText(o.value);$('#copy').textContent='Copied'}catch{o.scrollIntoView({block:'center'});o.focus();o.select();$('#copy').textContent='Press Ctrl+C'}setTimeout(()=>$('#copy').textContent='Copy list',2200)};
+/* ---- week and build order ---- */
+const N=i=>byId(i)[1],col={robo:'#45cdcb',sound:'#8fb6ff',shop:y,beats:'#ff9a55',write:'#8fb6ff',clue:y,book:'#8fb6ff',test:y,town:'#ff9a55',mission:'#7fdcae',two:'#ff9a55',review:'#8fb6ff'};
+$('#days').innerHTML=[['Monday',['sound',10],['robo',15]],['Tuesday',['shop',10],['beats',15]],['Wednesday',['write',10],['clue',15]],['Thursday',['book',15],['test',10]],['Friday',['robo',10],['town',15]],['Saturday',['mission',25]],['Sunday',['two',25]]].map(([d,...a])=>`<div class="d"><b>${d}</b><div>${a.map(([i,m])=>`<span style="flex:${m} 1 0;background:${col[i]}">${N(i)}</span>`).join('')}</div><em>${a.map(x=>x[1]).join(' + ')} min</em></div>`).join('');
+const R=[['Start here','Strong learning, nothing to turn on or pay for.',[['robo','The clearest first step into coding'],['review','Makes every app you have teach better'],['shop','Adding up with a real reason'],['teach','How AI learns, with no AI service'],['mission','Puts you in it from week one']]],['Then go deeper','More to read, plan and make.',[['sound','Steady steps to reading'],['clue','Careful reading and logic'],['map','Shows where your child is'],['two','Uses the fold-flat touch screen'],['story','From moving a robot to making a cartoon']]],['Needs your OK first','Good ideas that use a service, camera or microphone.',[['why','Paid AI, and you approve each answer'],['star','Paid AI, and you read it first'],['coach','Microphone'],['movie','Camera'],['phone','A locked door on your home Wi-Fi']]]];
+$('#steps').innerHTML=R.map(([h,d,a],i)=>`<li><h3>${h}</h3><p>${d}</p><ul>${a.map(([f,z])=>`<li><b>${N(f)}</b>${z}</li>`).join('')}</ul><button data-r="${i}">Add these five</button></li>`).join('');
+$('#steps').onclick=e=>{const i=e.target.dataset.r;if(i){picks=[...new Set([...picks,...R[i][2].map(x=>x[0])])];list()}};
+$('#sk').innerHTML=[['Reading',62],['Numbers',74],['Logic',55],['Coding',38]].map(([n,v])=>`<span>${n}</span><i role="img" aria-label="${v} of 100"><b style="width:${v}%"></b></i>`).join('');
+filter();list();
+/* ---- Robo Coder ---- */
+const LV=[{s:[0,3,1],e:[2,0],x:['3,3','1,2','1,1','3,1'],p:'FFLF'},{s:[0,0,1],e:[4,3],x:['3,1','1,1','2,2','1,3'],p:''},{s:[0,3,1],e:[4,0],x:['2,3','2,2','0,1','2,0','4,1','3,2'],p:''}],ARW={F:'M12 20V4M5 11l7-7 7 7',L:'M20 20v-7a4 4 0 0 0-4-4H4M9 4L4 9l5 5',R:'M4 20v-7a4 4 0 0 1 4-4h12M15 4l5 5-5 5'},WORD={F:'Forward',L:'Left',R:'Right'};
+let lv=0,prog=[...LV[0].p],pos=[...LV[0].s],turn=90,busy=0;
+const tell=m=>$('#say').textContent=m;
+function place(){const c=$('#board i'),q=$('#bot');q.style.width=c.offsetWidth+'px';q.style.height=c.offsetWidth+'px';q.style.transform=`translate(${pos[0]*(c.offsetWidth+5)}px,${pos[1]*(c.offsetWidth+5)}px)`;q.firstChild.style.rotate=turn+'deg'}
+function reset(){pos=[...LV[lv].s];turn=pos[2]*90;place()}
+function draw(){const v=LV[lv];$('#board').innerHTML=Array.from({length:20},(_,i)=>{const c=`${i%5},${i/5|0}`;return`<i>${c===v.e.join()?`<svg viewBox="0 0 100 100"><path d="M50 12l11 25 27 3-20 18 6 27-24-14-24 14 6-27-20-18 27-3z" fill="#ffd23f" stroke="#e08a00" stroke-width="5" stroke-linejoin="round"/></svg>`:v.x.includes(c)?`<svg viewBox="0 0 100 100"><path d="M12 80Q8 40 38 26T84 44Q94 62 88 80z" fill="#7a6ba8"/><path d="M12 80Q8 40 38 26q16-4 26 2Q34 40 36 80z" fill="#a396cc"/></svg>`:''}</i>`}).join('')+`<div id="bot" style="left:8px;top:8px"><svg viewBox="0 0 100 100"><rect x="8" y="30" width="14" height="44" rx="7" fill="#1b1238"/><rect x="78" y="30" width="14" height="44" rx="7" fill="#1b1238"/><rect x="18" y="20" width="64" height="66" rx="22" fill="#f0343c"/><rect x="26" y="26" width="48" height="26" rx="13" fill="#1b1238"/><circle cx="40" cy="38" r="6" fill="#5ff0ee"/><circle cx="60" cy="38" r="6" fill="#5ff0ee"/><path d="M50 2l13 14H37z" fill="#1b1238"/></svg></div>`;
+ $('#lv').innerHTML=LV.map((_,i)=>`<button data-l="${i}" aria-pressed="${i===lv}" class="${i===lv?'dark':'ghost'}" aria-label="Level ${i+1}">${i+1}</button>`).join('');reset()}
+const show=(now=-1)=>$('#prog').innerHTML=prog.map((c,i)=>`<button class="${c}${i===now?' now':''}" data-i="${i}" aria-label="${WORD[c]}, remove"><svg class="ar" viewBox="0 0 24 24"><path d="${ARW[c]}"/></svg></button>`).join('');
+A('[data-c]').forEach(e=>e.onclick=()=>{if(busy||prog.length>13)return;prog.push(e.dataset.c);show();reset()});
+$('#prog').onclick=e=>{const c=e.target.closest('button');if(c&&!busy){prog.splice(c.dataset.i,1);show();reset()}};
+$('#wipe').onclick=()=>{if(!busy){prog=[];show();reset();tell('Add blocks to build a new program.')}};
+$('#lv').onclick=e=>{const l=e.target.dataset.l;if(l&&!busy){lv=+l;prog=[...LV[lv].p];draw();show();tell('Plan the way to the star, then press Run.')}};
+$('#run').onclick=async()=>{if(busy)return;if(!prog.length)return tell('Add a block first.');busy=1;reset();const v=LV[lv];let crash=0;$('#bot').offsetWidth;$('#bot').classList.add('go');
+ for(let i=0;i<prog.length;i++){show(i);await new Promise(f=>setTimeout(f,calm?200:420));if(prog[i]==='F'){const q=((turn/90)%4+4)%4,nx=pos[0]+[0,1,0,-1][q],ny=pos[1]+[-1,0,1,0][q];if(nx<0||ny<0||nx>4||ny>3||v.x.includes(`${nx},${ny}`)){crash=i+1;break}pos=[nx,ny]}else turn+=prog[i]==='L'?-90:90;place()}
+ await new Promise(f=>setTimeout(f,calm?100:400));show(crash-1);busy=0;$('#bot').classList.remove('go');tell(crash?`Bump! Block ${crash} walks into something. Tap it to take it out.`:pos[0]===v.e[0]&&pos[1]===v.e[1]?`You made it with ${prog.length} blocks!${lv<2?' Try the next level.':''}`:'Not there yet. Which block comes next?')};
+draw();show();const bro=new ResizeObserver(place);bro.observe($('#board'));
+/* ---- shapes from code ---- */
+function shape(){const n=+$('#n').value,q=+$('#t').value,a=360*q/n;let x=0,Y=0,h=0;const pt=[[0,0]];for(let i=0;i<n;i++){x+=Math.cos(h);Y+=Math.sin(h);pt.push([x,Y]);h+=a*Math.PI/180}
+ const X=pt.map(v=>v[0]),Z=pt.map(v=>v[1]),cx=(Math.min(...X)+Math.max(...X))/2,cy=(Math.min(...Z)+Math.max(...Z))/2,z=185/Math.max(Math.max(...X)-Math.min(...X),Math.max(...Z)-Math.min(...Z),.01);
+ $('#draw').innerHTML=`<polyline points="${pt.map(v=>`${((v[0]-cx)*z).toFixed(1)},${((v[1]-cy)*z).toFixed(1)}`).join(' ')}" fill="#ffd23f" fill-rule="evenodd" stroke="#d6246a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>`;
+ $('#nv').textContent=n;$('#tv').textContent=q;$('#src').textContent=`for step in range(${n}):\n    forward(100)\n    right(${+a.toFixed(1)})`}
+$('#n').oninput=$('#t').oninput=shape;shape();
+/* ---- letters as beads: the eight bits of each letter ---- */
+const bits=()=>$('#beads').innerHTML=[...$('#ini').value.toUpperCase().replace(/[^A-Z]/g,'')].map(c=>{const n=c.charCodeAt(0).toString(2).padStart(8,'0');return`<div class="bead" role="img" aria-label="${c}: ${n}"><b>${c}</b>${[...n].map(x=>`<i class="${x==='1'?'on':''}"></i>`).join('')}</div>`}).join('')||'<p class="say" style="margin-top:14px">Type a letter from A to Z.</p>';
+$('#ini').oninput=bits;bits();
+/* ---- patterns ---- */
+const rnd=n=>Math.floor(Math.random()*n),SH=[c=>C(50,50,42,c),c=>B(10,10,80,80,c,14),c=>P('M50 8l44 80H6z',c),c=>P('M50 4l46 46-46 46L4 50z',c)],CO=[r,b,g,'#f08a12'],sh=([s,c])=>`<svg viewBox="0 0 100 100">${SH[s](CO[c])}</svg>`;let ans,first=1;
+function pattern(){const z=[0,1,2,3].sort(()=>Math.random()-.5),c=[0,1,2,3].sort(()=>Math.random()-.5),u=[0,1,2].map(i=>[z[i],c[i]]),rule=[[0,1],[0,1,2],[0,0,1],[0,1,1]][first?2:rnd(4)],at=i=>u[rule[i%rule.length]],n=rule.length*2+(first?1:rnd(rule.length));first=0;ans=at(n).join();
+ $('#pat').innerHTML=Array.from({length:n},(_,i)=>`<div>${sh(at(i))}</div>`).join('')+'<div class="q">?</div>';$('#opts').innerHTML=[...u].sort(()=>Math.random()-.5).map(o=>`<button data-o="${o}" aria-label="${['Circle','Square','Triangle','Diamond'][o[0]]}">${sh(o)}</button>`).join('');$('#psay').textContent='Say the pattern out loud. Then tap the shape that comes next.'}
+$('#opts').onclick=e=>{const c=e.target.closest('button');if(!c||ans===null)return;if(c.dataset.o===ans){ans=null;$('#pat .q').outerHTML=`<div>${c.innerHTML}</div>`;$('#psay').textContent='Yes, that is the pattern! Here comes another one.';setTimeout(pattern,1700)}else $('#psay').textContent='Not that one. Look at where the pattern starts again.'};pattern();
+/* ---- shop ---- */
+let cost=37,paid=[];const sumc=()=>paid.reduce((a,c)=>a+c,0);
+$('#coins').innerHTML=[25,10,5,1].map(c=>`<button class="coin${c===1?' c':''}" data-v="${c}" style="width:${[64,52,58,54][[25,10,5,1].indexOf(c)]}px;height:${[64,52,58,54][[25,10,5,1].indexOf(c)]}px" aria-label="Add ${c} cents">${c}¢</button>`).join('');
+function till(m){$('#price').textContent=cost+'¢';$('#tray').innerHTML=paid.map(c=>`<span class="coin${c===1?' c':''}">${c}</span>`).join('');$('#shop').textContent=m||(paid.length?`You have put down ${sumc()}¢.`:'Tap coins to put them on the counter.')}
+$('#coins').onclick=e=>{const v=+e.target.dataset.v;if(v&&paid.length<16){paid.push(v);till()}};$('#back').onclick=()=>{paid.pop();till()};
+$('#pay').onclick=()=>{const d=sumc()-cost;if(!d){const m=`Exactly right, with ${paid.length} coins! The next toy costs more or less.`;cost=11+rnd(80);paid=[];till(m)}else till(d<0?`Almost. You need ${-d}¢ more.`:`That is ${d}¢ too much. Take one back, or work out the change.`)};paid=[25,10];till();
+/* ---- teach the robot: it copies the closest example it was shown ---- */
+let seen=[],cur;const mk=()=>({e:rnd(3),h:rnd(3),c:rnd(4),s:rnd(2)}),mo=m=>{const c=['#8f6bff','#12b5a5','#ff7aa8','#ff9a3d'][m.c],q=[8,13,19][m.e];return`<svg viewBox="0 0 200 180" aria-hidden="true">${[[],[100],[62,138]][m.h].map(x=>`<path d="M${x-13} 50L${x} 8l13 42z" fill="#ffd23f"/>`).join('')}<path d="${m.s?'M24 168Q14 36 100 36t76 132q-13-14-25 0t-25 0-26 0-25 0-25 0-26 0z':'M100 34q80 0 80 70t-80 68-80-68 80-70z'}" fill="${c}"/><circle cx="70" cy="88" r="${q+5}" fill="#fff"/><circle cx="130" cy="88" r="${q+5}" fill="#fff"/><circle cx="72" cy="90" r="${q*.62}" fill="#1b1238"/><circle cx="128" cy="90" r="${q*.62}" fill="#1b1238"/><path d="M76 130q24 16 48 0" fill="none" stroke="#1b1238" stroke-width="7" stroke-linecap="round"/></svg>`};
+const far=(a,q)=>Math.abs(a.e-q.e)*.6+Math.abs(a.h-q.h)*.6+(a.c!==q.c)*.9+(a.s!==q.s)*.7;
+const guess=m=>{const v=[0,0];for(const o of seen)v[o.y]+=1/(.15+far(o.m,m)**2);return v[1]>v[0]?1:0};let g0=null;
+function meet(m=''){do cur=mk();while(seen.slice(-1)[0]&&!far(seen.slice(-1)[0].m,cur));$('#mon').innerHTML=mo(cur);g0=seen.length>3?guess(cur):null;[0,1].forEach(i=>$('#y'+i).innerHTML=seen.filter(s=>s.y===i).slice(-12).map(s=>mo(s.m)).join(''));
+ $('#msay').textContent=m+(g0===null?`Teach me: is this one nice or grumpy? ${4-seen.length} to go before I guess.`:`I think this one is ${['nice','grumpy'][g0]}. What do you say?`)}
+A('[data-y]').forEach(e=>e.onclick=()=>{const v=+e.dataset.y,m=g0===null?'':g0===v?'I got it right! ':'Oops, I learned something. ';seen.push({m:cur,y:v});meet(m)});$('#forget').onclick=()=>{seen=[];meet('All forgotten. ')};meet();
+/* ---- beat maker ---- */
+const RW=[['Bell',y],['Hat',t],['Clap',p],['Drum',b]];let grid=[[1,0,0,1,0,0,1,0],[1,0,1,0,1,0,1,0],[0,0,1,0,0,0,1,0],[1,0,0,0,1,1,0,0]],ctx,tm,st=0;
+function beat(){$('#beat').innerHTML=RW.map(([n,c],i)=>`<span>${n}</span>`+grid[i].map((v,j)=>`<button data-b="${i},${j}" aria-pressed="${!!v}" aria-label="${n}, beat ${j+1}" style="${v?`background:${c}`:''}"></button>`).join('')).join('')}
+function hit(i){const n=ctx.currentTime,v=ctx.createGain();v.connect(ctx.destination);v.gain.setValueAtTime([.16,.1,.25,.6][i],n);v.gain.exponentialRampToValueAtTime(.001,n+[.5,.06,.16,.28][i]);let o;if(i===1||i===2){const q=ctx.createBuffer(1,ctx.sampleRate*.2,ctx.sampleRate),d=q.getChannelData(0);for(let a=0;a<d.length;a++)d[a]=Math.random()*2-1;o=ctx.createBufferSource();o.buffer=q;const f=ctx.createBiquadFilter();f.type=i===1?'highpass':'bandpass';f.frequency.value=i===1?7000:1500;o.connect(f);f.connect(v)}else{o=ctx.createOscillator();o.frequency.setValueAtTime(i?150:[784,880,1047,1175][st%4],n);if(i)o.frequency.exponentialRampToValueAtTime(45,n+.2);o.connect(v)}o.start(n);o.stop(n+.5)}
+$('#beat').onclick=e=>{const c=e.target.dataset.b;if(c){const[i,j]=c.split(',');grid[i][j]^=1;beat();$(`[data-b="${c}"]`).focus()}};$('#quiet').onclick=()=>{grid=grid.map(a=>a.map(()=>0));beat()};
+$('#go').onclick=()=>{if(tm){clearInterval(tm);tm=0;$('#go').textContent='Play';beat();return}try{ctx??=new AudioContext();ctx.resume()}catch{return}$('#go').textContent='Stop';st=0;tm=setInterval(()=>{A('#beat .hit').forEach(x=>x.classList.remove('hit'));for(let i=0;i<4;i++){if(grid[i][st])hit(i);$(`[data-b="${i},${st}"]`).classList.add('hit')}st=(st+1)%8},230)};beat();
+}</script></body></html>

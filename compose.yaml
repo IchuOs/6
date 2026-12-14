@@ -1,0 +1,18 @@
+name: ichuos
+services:
+  ichuos:
+    build: app
+    image: ichuos
+    container_name: ichuos
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    # IchuOs itself is reachable from this PC only. 4791 is the door for the parent's phone; nothing answers there until it is opened in Parents.
+    ports: ["127.0.0.1:4780:4780", "4791:4791"]
+    environment:
+      ICHUOS_ADDRESS: ${ICHUOS_ADDRESS:-}
+    volumes:
+      - data:/data
+volumes:
+  data:
